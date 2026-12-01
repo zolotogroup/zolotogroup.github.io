@@ -363,7 +363,7 @@ b,strong{font-weight:400}
 <button type="button" id="biogo" hidden>Войти по отпечатку</button>
 <p class="pub"><button type="button" id="pubback">Открытые разделы</button><i>Регламенты, шрифты, ссылки, справочник исходных данных, библиотека, схема проезда, промты и названия файлов</i></p>
 </form><style>
-/* Вход: плашка «Что нового» под формой — до 30.11.2026 включительно, крестик прячет на этом устройстве */
+/* Вход: плашка «Что нового» под формой — до 10.12.2026 включительно, крестик прячет на этом устройстве */
 .lock form{position:relative}
 html.lkn-on .lock form{margin-bottom:104px}
 html.booting.lkn-on .lock form{margin-bottom:0}
@@ -375,7 +375,7 @@ html.booting .lock .lkn{display:none}
 .lock .lkn:hover b{text-decoration:underline;text-underline-offset:3px}
 .lock .lkn .x{position:absolute;right:4px;top:2px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.6;cursor:pointer}
 .lock .lkn .x:hover{opacity:1}
-</style><script>(function(){var a=document.getElementById('lkn');if(!a)return;var off=Date.now()>=Date.parse('2026-12-01T00:00:00+03:00'),shut=false;try{shut=localStorage.getItem('zg-lkn-osen26')==='1'}catch(e){}if(off||shut)return;a.hidden=false;document.documentElement.classList.add('lkn-on');a.querySelector('.x').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();a.hidden=true;document.documentElement.classList.remove('lkn-on');try{localStorage.setItem('zg-lkn-osen26','1')}catch(_){}})})();</script></div>
+</style><script>(function(){var a=document.getElementById('lkn');if(!a)return;var off=Date.now()>=Date.parse('2026-12-11T00:00:00+03:00'),shut=false;try{shut=localStorage.getItem('zg-lkn-osen26')==='1'}catch(e){}if(off||shut)return;a.hidden=false;document.documentElement.classList.add('lkn-on');a.querySelector('.x').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();a.hidden=true;document.documentElement.classList.remove('lkn-on');try{localStorage.setItem('zg-lkn-osen26','1')}catch(_){}})})();</script></div>
 <section class="home" aria-label="Разделы">
 <div class="hd"><p class="eb">ЗОЛОТОГРУПП · управленческие данные 2026</p><h1>Что открыть?</h1><p class="lead" id="homelead">Регламенты — свод правил компании: зоны ответственности, дизайн и делопроизводство. Реестр промтов — шаблоны запросов в форматах ЗОЛОТОГРУПП. Названия файлов — генератор имён по регламенту.</p></div>
 <div class="cards three" style="display:none">

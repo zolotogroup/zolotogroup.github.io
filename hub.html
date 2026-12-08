@@ -1942,7 +1942,7 @@ if((frame&&frame.dataset.sec)==='subs') css+='html body .tabs{flex-wrap:wrap!imp
   });
   const bwBtn=doc.createElement('button');
   bwBtn.type='button'; bwBtn.className='zg-mode'; bwBtn.dataset.zg='bw'; bwBtn.textContent='Ч/б версия';
-  mode.append(colorBtn,picks,bwBtn);
+  mode.append(colorBtn,picks,bwBtn); if(sec==='svodka'){ /* «Обновить сводку» — только в «Моей сводке» ГД: веб-приложение Apps Script «ZG_будильник сводки» (доступ — только la@), 08.12.2026 */ const up=doc.createElement('a'); up.className='zg-mode zg-svupd'; up.href='https://script.google.com/macros/s/AKfycbyHmB8jL-Rb8F7ijTp7ASSjEzrWkkrfwgVf_AG4HH1jNiOlYxI-8B4pqAFWFJBL5uy7pg/exec'; up.target='_blank'; up.rel='noopener'; up.textContent='Обновить сводку'; up.title='Запустить сборку сводки сейчас (15–20 минут)'; up.style.cssText='text-decoration:none;display:inline-flex;align-items:center;justify-content:center'; up.hidden=true; mode.append(up); const own=()=>{ try{ const w=doc.getElementById('zgin').contentWindow; const team=w.eval('typeof DATA!=="undefined"?(DATA.team?1:0):-1'); if(team===-1) return false; up.hidden=!!team; return true; }catch(e){ try{ const d=doc.getElementById('zgin').contentDocument; if(!d||!d.body||d.body.innerText.length<300) return false; up.hidden=/Копия для команды/.test(d.body.innerText); return true; }catch(e2){ return false; } } }; if(!own()){ let k=0; const iv=setInterval(()=>{ if(own()||++k>60) clearInterval(iv); },500); } }
  }
  const paint=opt=>{ try{ window.zgPaint((frame&&frame.dataset&&frame.dataset.sec)||sec, opt); }catch(e){} };
  const colorBtnLive=mode.querySelector('[data-zg="color"]');

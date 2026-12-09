@@ -3349,6 +3349,8 @@ async function unlock(pw){
  window.__zgPaycal=!!ring.paycal;
  /* «Контакты заказчиков» — карточка 20 всем, у кого ключ contacts в связке (слот группы карточку не хранит) */
  if(ring.contacts&&AL&&AL.indexOf(20)<0){ AL=AL.concat(20); MAXLVL=AL; }
+ /* группа projsv: ключ «Премии и переработки» в ENCPR есть, карточки 11 в слоте нет — её сняли 04.12 */
+ if(pay.g==='projsv'&&AL&&AL.indexOf(11)<0){ AL=AL.concat(11); MAXLVL=AL; }
  /* «Промты» — карточка 5 только тем, у кого ключ prompts в связке (базовый пароль — без) */
  if(AL){ if(ring.prompts&&AL.indexOf(5)<0) AL=AL.concat(5); if(!ring.prompts&&AL.indexOf(5)>=0) AL=AL.filter(x=>x!==5); MAXLVL=AL; }
  const keep={};

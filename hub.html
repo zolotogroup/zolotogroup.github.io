@@ -1,34 +1,56 @@
 <!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html><head><meta charset=utf8><script>/* вход уже был в этой вкладке — форму пароля не показываем, пока разделы открываются заново */try{if(sessionStorage.getItem('zgSess'))document.documentElement.classList.add('booting')}catch(e){}</script><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="55",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-html.zg-all.zg-list .home{max-width:none!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:14px 28px 24px!important;gap:12px!important}
-html.zg-all.zg-list .home .hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;row-gap:4px;margin:0!important;padding:0!important}
-html.zg-all.zg-list .home .hd h1{order:-1;margin:0!important;font-size:30px!important;line-height:1!important}
-html.zg-all.zg-list .home .hd .eb{margin:0!important}
-html.zg-all.zg-list .home .hd .lead{display:none!important}
-html.zg-all.zg-list #gsets{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px!important;align-items:start}
-html.zg-all.zg-list .home #gsets .cards{display:flex!important;flex-direction:column;gap:6px!important;margin:0!important}
+html.zg-all.zg-list body .home:not(#zg-x){max-width:none!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:8px 28px 24px!important;gap:0!important}
+html.zg-all.zg-list .home .hd{display:none!important}
+html.zg-all.zg-list #gsets{gap:14px!important;height:var(--ovh,auto)}
 html.zg-all.zg-list .home #gsets .cards[hidden]{display:none!important}
-html.zg-all.zg-list .home .gh{font-size:20px!important;column-gap:8px!important;row-gap:6px!important;margin:0 0 2px!important;white-space:nowrap}
-html.zg-all.zg-list .home .gh .zg-pico{width:22px!important;height:22px!important}
-html.zg-all.zg-list .home .gh::after{height:4px!important}
-html.zg-all.zg-list .home .card{min-height:0!important;height:auto!important;padding:8px 10px!important;gap:8px!important;align-items:flex-start!important}
-html.zg-all.zg-list .home .card .zg-pico,html.zg-all.zg-list .home .card .d,html.zg-all.zg-list .home .card .tags{display:none!important}
-html.zg-all.zg-list .home .card>div:first-child{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"title" "meta"!important;row-gap:2px!important}
-html.zg-all.zg-list .home .card>div:last-child{display:none!important}
-html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .cards.three .t{font-size:16px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important}
-html.zg-all.zg-list .home .card .k{font-size:10px!important;letter-spacing:.06em!important;gap:8px!important}
+html.zg-all.zg-list .home #gsets .cards:not([hidden]){margin:0!important;min-height:0}
+html.zg-all.zg-list .home .gh{font-size:22px!important;column-gap:10px!important;row-gap:8px!important;margin:0!important;white-space:nowrap}
+html.zg-all.zg-list .home .gh .zg-pico{width:24px!important;height:24px!important}
+html.zg-all.zg-list .home .gh::after{height:5px!important}
+html.zg-all.zg-list .home .card{min-height:0!important;height:auto!important;padding:10px 12px!important;gap:8px!important;align-items:stretch!important;overflow:hidden}
+html.zg-all.zg-list .home .card .zg-pico,html.zg-all.zg-list .home .card .d,html.zg-all.zg-list .home .card .tags,html.zg-all.zg-list .home .card>div:last-child{display:none!important}
+html.zg-all.zg-list .home .card>div:first-child{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:6px!important;height:100%;min-width:0}
+html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .cards.three .t{order:-1;font-size:18px!important;line-height:1.18!important;white-space:normal!important;overflow:visible!important}
+html.zg-all.zg-list .home .card .k{font-size:10px!important;letter-spacing:.06em!important;gap:8px!important;flex-wrap:wrap!important;white-space:normal!important}
 html.zg-all.zg-list .home .card .k span:last-child:not(:first-child){margin-left:auto}
 html.zg-all #grpbtn{display:none!important}
-@media (max-width:1100px){html.zg-all.zg-list #gsets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html:not(.zg-all) .ovsw{display:none!important}
+html.zg-all body .top:not(#zg-x){max-width:none!important;padding-left:28px!important;padding-right:28px!important}
+html.zg-all.zg-list .home .card,html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .card .k{text-align:left!important;justify-content:flex-start}
+html.zg-all.zg-list .home .card>div:first-child{align-items:stretch!important}
+html.zg-all.zg-list .home .card .t{word-break:normal!important;overflow-wrap:normal!important;hyphens:auto}
+html.zg-all.zg-ov-cols.zg-list #gsets{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto repeat(7,minmax(0,1fr));gap:6px!important}
+html.zg-all.zg-ov-bento.zg-list #gsets{display:grid!important;grid-auto-rows:minmax(0,1fr);gap:8px!important}
+html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:210px repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch!important;gap:8px!important}
+html.zg-all.zg-ov-bento.zg-list .home .gh{grid-column:auto!important;display:flex!important;align-items:center;gap:12px;padding:0 16px;background:var(--ink);color:var(--paper,#fff)!important;white-space:normal;font-size:21px!important}
+html.zg-all.zg-ov-bento.zg-list .home .gh .zg-pico{color:inherit!important;width:28px!important;height:28px!important;flex:none}
+html.zg-all.zg-ov-bento.zg-list .home .gh::after{display:none!important}
+html.zg-all.zg-ov-tile.zg-list #gsets{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px!important}
+html.zg-all.zg-ov-tile.zg-list .home #gsets .cards:not([hidden]){display:contents!important}
+html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;display:flex!important;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px 16px;background:var(--ink);color:var(--paper,#fff)!important;white-space:normal;font-size:24px!important}
+html.zg-all.zg-ov-tile.zg-list .home .gh .zg-pico{color:inherit!important;width:36px!important;height:36px!important}
+html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
+html.zg-all.zg-ov-tile.zg-list .home .card>div:first-child{flex-direction:column-reverse!important}
+html.zg-all.zg-ov-tile.zg-list .home .card .t{order:0;font-size:19px!important}
+html.zg-all.zg-ov-tile.zg-list .home .card{padding:12px 14px!important}
+@media (max-width:1100px){html.zg-all.zg-list #gsets{height:auto!important}html.zg-all.zg-ov-cols.zg-list #gsets{grid-template-columns:repeat(3,minmax(0,1fr))}html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:auto;grid-auto-rows:minmax(64px,auto)}html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-columns:160px repeat(4,minmax(0,1fr));grid-auto-rows:minmax(72px,auto)}html.zg-all.zg-ov-tile.zg-list #gsets{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:120px}}
 @media (max-width:700px){
-html.zg-all.zg-list .home{padding:10px 16px 20px!important}
-html.zg-all.zg-list .home .hd .eb{display:none!important}
-html.zg-all.zg-list .home .hd h1{font-size:22px!important}
-html.zg-all.zg-list #gsets{grid-template-columns:minmax(0,1fr);gap:16px!important}
-html.zg-all.zg-list .home #gsets .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
-html.zg-all.zg-list .home .gh{grid-column:1/-1;font-size:18px!important}
-html.zg-all.zg-list .home .card .k span:last-child:not(:first-child){display:none}
-html.zg-all.zg-list .home .card .t{font-size:14.5px!important}
+html.zg-all.zg-list.zg-groups body .home:not(#zg-x){padding:10px 16px 20px!important}
+html.zg-all.zg-list.zg-groups #gsets{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:16px!important}
+html.zg-all.zg-list.zg-groups .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:6px!important}
+html.zg-all.zg-list.zg-groups .home .gh{grid-column:1/-1!important;font-size:18px!important;padding:0!important;background:none!important;color:var(--on)!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+html.zg-all.zg-list.zg-groups .home .gh .zg-pico{width:22px!important;height:22px!important;color:inherit!important}
+html.zg-all.zg-list.zg-groups .home .gh::after{display:block!important;flex:1 0 100%;height:4px!important}
+html.zg-all.zg-ov-tile.zg-list #gsets{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:104px!important;gap:6px!important}
+html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;background:var(--ink)!important;color:var(--paper,#fff)!important;padding:10px 12px!important;flex-direction:column!important;align-items:flex-start!important}
+html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
+html.zg-all.zg-ov-tile.zg-list.zg-groups .home #gsets .cards:not([hidden]){display:contents!important}
+html.zg-all.zg-list.zg-groups .home .card .k span:last-child:not(:first-child){display:none}
+html.zg-all.zg-list.zg-groups .home .card .t{font-size:15px!important}
+html.zg-all body .top:not(#zg-x){padding-left:16px!important;padding-right:16px!important}
 }
+@media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
 <meta name="description" content="Регламенты, реестр промтов и названия файлов ЗОЛОТОГРУПП. Остальные разделы открываются по паролю.">
@@ -379,7 +401,7 @@ b,strong{font-weight:400}
 <div class="pagebar" id="pagebar"></div>
 <a class="testbtn" id="testbtn" href="opros.html?v=4">Тест</a>
 <a class="testbtn" id="pfbtn" href="#pf" hidden>Тест ПФ</a>
-<div class="viewsw" id="viewsw" role="group" aria-label="Вид главной"><button type="button" data-view="all" class="on" aria-pressed="true">Обзор</button><button type="button" data-view="list" aria-pressed="false">Список</button><button type="button" data-view="cards" aria-pressed="false">Карточки</button></div>
+<div class="viewsw" id="viewsw" role="group" aria-label="Вид главной"><button type="button" data-view="all" class="on" aria-pressed="true">Обзор</button><button type="button" data-view="list" aria-pressed="false">Список</button><button type="button" data-view="cards" aria-pressed="false">Карточки</button></div><div class="viewsw ovsw" id="ovsw" role="group" aria-label="Вид обзора"><button type="button" data-ov="cols" class="on" aria-pressed="true">Колонки</button><button type="button" data-ov="bento" aria-pressed="false">Бенто</button><button type="button" data-ov="tile" aria-pressed="false">Плитка</button></div>
 <button class="grpbtn" id="grpbtn" type="button" aria-pressed="false">Группы</button> <button class="animbtn" id="animbtn" type="button" aria-pressed="false">Анимация</button>
 <a class="updbtn" id="updbtn" href="osen-2026.html" target="_blank" rel="noopener" title="Что изменилось в регламентах">Обновления</a> <button class="biobtn" id="biobtn" type="button" hidden>Отпечаток</button><style>/* Шапка: салатовая «Обновления» рядом с «Выйти» для всех паролей, «Отпечаток» скрыт */ .updbtn{display:none} html.open .top #updbtn{display:inline-flex!important;align-items:center;order:5;align-self:center;height:34px;padding:0 12px;border:1px solid var(--ink);background:var(--accent);color:var(--ink);font:400 15px/1 Stratos,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box;margin-left:auto!important} html.open .top #updbtn:hover{background:var(--paper)} html body .top #animbtn:not(#zg-x){border:1px solid var(--on)!important;background:transparent!important;color:var(--on)!important;text-decoration:none!important;opacity:1!important} html body .top #animbtn.on:not(#zg-x),html body .top #animbtn:not(#zg-x):hover{background:var(--paper)!important;color:var(--ink)!important} @media(min-width:761px){html body .top #animbtn:not(#zg-x){margin-left:-23px!important}} html.open .top #updbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} html.open .top #biobtn{display:none!important} @media(min-width:761px){html.open body .top #exitbtn:not(#zg-x){margin-left:-14px!important}} @media(max-width:480px){html.open .top #updbtn{height:30px;padding:0 8px;font-size:13px}} @media(max-width:760px){html.open .top #headmenu #updbtn{display:flex!important;width:100%;margin:0!important;height:44px!important;justify-content:center;font-size:16px!important}}</style>
 <button class="exitbtn" id="exitbtn" type="button" title="Закрыть доступ и вернуться к вводу пароля">Выйти</button>
@@ -1557,7 +1579,8 @@ function hronikiButtonWhen(doc, id){
 function putTabDate(btn, when){
  const text=shortWhen(when);
  let el=btn.querySelector(':scope > .zg-tabdate');
- if(!text){ if(el) el.remove(); return; }
+ const own=(btn.textContent||'').replace(el?el.textContent:'','');
+ if(!text||own.indexOf(text)>=0||own.indexOf(text.slice(0,5))>=0&&/\d{2}\.\d{2}/.test(own)){ if(el) el.remove(); return; }
  if(!el){ el=btn.ownerDocument.createElement('span'); el.className='zg-tabdate'; btn.appendChild(el); }
  if(el.textContent!==text) el.textContent=text;
 }
@@ -2773,11 +2796,24 @@ function parkGroups(on){
  foldRows();
 }
 let homeView='all';
+let homeOv='cols';
+function ovFit(){
+ const d=document.documentElement,g=document.getElementById('gsets');
+ if(!g||!d.classList.contains('zg-all')) return;
+ const top=g.getBoundingClientRect().top+(window.scrollY||0);
+ if(top<=0) return;
+ d.style.setProperty('--ovh', Math.max(560, Math.round(innerHeight-top-24))+'px');
+}
+addEventListener('resize', ()=>requestAnimationFrame(ovFit));
+try{ new ResizeObserver(()=>requestAnimationFrame(ovFit)).observe(document.body); }catch(e){}
 let homeGroups=false;
 function applyHomeView(save){
  const view=homeView==='list'||homeView==='all'?homeView:'cards';
  const grpOn=homeGroups||view==='all';
  document.documentElement.classList.toggle('zg-all', view==='all');
+ ['cols','bento','tile'].forEach(k=>document.documentElement.classList.toggle('zg-ov-'+k, view==='all'&&homeOv===k));
+ const ovb=document.getElementById('ovsw');
+ if(ovb) ovb.querySelectorAll('button[data-ov]').forEach(b=>{ const on=b.dataset.ov===homeOv; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
  document.documentElement.classList.toggle('zg-list', view!=='cards');
  document.documentElement.classList.toggle('zg-groups', grpOn);
  if(grpOn) parkGroups(true);
@@ -2786,6 +2822,7 @@ function applyHomeView(save){
  if(save){
   try{
    localStorage.setItem('zgHomeView2', view);
+   localStorage.setItem('zgOv', homeOv);
    localStorage.setItem('zgHomeView', view==='all'?'cards':view);
    localStorage.setItem('zgHomeGroups', homeGroups?'1':'0');
   }catch(e){}
@@ -2802,6 +2839,7 @@ function applyHomeView(save){
   if(grp.getAttribute('aria-pressed')!==(homeGroups?'true':'false')) grp.setAttribute('aria-pressed', homeGroups?'true':'false');
  }
  if(view!=='cards') document.querySelectorAll('.home .card').forEach(c=>{ if(c.style.minHeight) c.style.minHeight=''; });
+ if(view==='all') requestAnimationFrame(ovFit);
  else if(document.documentElement.classList.contains('open')&&document.documentElement.dataset.mode==='home') evenCards();
 }
 const PICO={
@@ -2863,6 +2901,8 @@ function applyAnim(on, save){
  try{
   const saved=localStorage.getItem('zgHomeView2');
   if(saved==='list'||saved==='cards'||saved==='all') homeView=saved;
+  const ov=localStorage.getItem('zgOv');
+  if(ov==='cols'||ov==='bento'||ov==='tile') homeOv=ov;
   const grouped=localStorage.getItem('zgHomeGroups');
   if(grouped==='1') homeGroups=true;
   if(grouped==='0') homeGroups=false;
@@ -2876,6 +2916,14 @@ function applyAnim(on, save){
   const b=ev.target.closest('button[data-view]');
   if(!b||b.dataset.view===homeView) return;
   homeView=b.dataset.view==='list'||b.dataset.view==='all'?b.dataset.view:'cards';
+  applyHomeView(true);
+ });
+ const ovbox=document.getElementById('ovsw');
+ if(ovbox) ovbox.addEventListener('click', ev=>{
+  const b=ev.target.closest('button[data-ov]');
+  if(!b) return;
+  homeOv=b.dataset.ov;
+  if(homeView!=='all') homeView='all';
   applyHomeView(true);
  });
  const grpbtn=document.getElementById('grpbtn');

@@ -425,6 +425,7 @@ html.booting .lock .lkn{display:none}
 <button class="card" type="button" data-go="contacts" style="display:none"><div><div class="k"><span>Люди</span><span>обновлено 11.12</span></div><p class="t">Контакты <br>заказчиков</p><p class="d">Люди со стороны заказчиков по компаниям: должность, телефон и почта. Поиск по имени, компании и номеру.</p></div><div><div class="tags"><span>Заказчики</span><span>Телефоны</span><span>Почты</span></div><div class="go" style="margin-top:18px"><span>Открыть контакты</span><b>→</b></div></div></button> <button class="card" type="button" data-go="ofis" style="display:none"><div><div class="k"><span>Люди</span><span>СКУД до 16.10</span></div><p class="t">Посещаемость <br>офиса</p><p class="d">Сколько рабочих дней сотрудники провели в офисе без отпусков, удалёнки и выездов, время в здании и выходы в течение дня. По СКУД, календарям и кадрам за год.</p></div><div><div class="tags"><span>% в офисе</span><span>Отделы</span><span>Календарь</span></div><div class="go" style="margin-top:18px"><span>Открыть разбор</span><b>→</b></div></div></button>
 </div>
 <div class="gsets" id="gsets">
+<div class="cards three" data-set="main"><p class="gh"><span class="zg-pico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M4 4h18v18H4zm22 0h18v18H26zM4 26h18v18H4zm22 0h18v18H26z"/></svg></span><span class="gh-t">Основное</span></p></div>
 <div class="cards three" data-set="week"><p class="gh"><span class="zg-pico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M12 2h6v8h-6zm18 0h6v8h-6z"/><path fill="currentColor" fill-rule="evenodd" d="M4 12h40v32H4V12zm6 12h8v6h-8zm12 0h8v6h-8zM10 32h8v6h-8zm12 0h8v6h-8z"/></svg></span><span class="gh-t">На неделю</span></p></div>
 <div class="cards three" data-set="people"><p class="gh"><span class="zg-pico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="16" cy="12" r="6" fill="currentColor"/><circle cx="32" cy="12" r="6" fill="currentColor"/><path fill="currentColor" d="M4 40c1.4-10 6.5-14 12-14s10.6 4 12 14H4zm16 0c1.2-8 5.4-12 10-12s8.8 4 10 12H20z"/></svg></span><span class="gh-t">Люди</span></p></div>
 <div class="cards three" data-set="rules"><p class="gh"><span class="zg-pico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M8 4h22l10 10v30H8V4zm20 2v8h8M16 22h16v4H16zm0 8h16v4H16zm0 8h10v4H16z"/></svg></span><span class="gh-t">Стандарты</span></p></div>
@@ -2681,7 +2682,8 @@ function listBreaks(on){
  });
 }
 const HOME_SETS={
- week:['week','svodka','pult','fin','tasks'],
+ main:['pult','fin'],
+ week:['week','svodka','tasks'],
  people:['orgdoc','ten','ofis','prem','lessons','tests'],
  rules:['regs','prompts','names','books','links','srcdata','fonts'],
  work:['graf','rp','hroniki','sdacha','navsum','prod','kp'],

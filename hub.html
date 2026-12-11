@@ -1,13 +1,13 @@
 <!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html lang="ru"><head><meta charset=utf8><script>/* вход уже был в этой вкладке — форму пароля не показываем, пока разделы открываются заново */try{if(sessionStorage.getItem('zgSess'))document.documentElement.classList.add('booting')}catch(e){}</script><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="55",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 html.zg-all.zg-list body .home:not(#zg-x){max-width:none!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:8px 28px 24px!important;gap:0!important}
 html.zg-all.zg-list .home .hd{display:none!important}
-html.zg-all.zg-list #gsets{gap:14px!important;height:var(--ovh,auto)}
+html.zg-all.zg-list #gsets{gap:14px!important;min-height:var(--ovh,auto)}
 html.zg-all.zg-list .home #gsets .cards[hidden]{display:none!important}
 html.zg-all.zg-list .home #gsets .cards:not([hidden]){margin:0!important;min-height:0}
 html.zg-all.zg-list .home .gh{font-size:22px!important;column-gap:10px!important;row-gap:8px!important;margin:0!important;white-space:nowrap}
 html.zg-all.zg-list .home .gh .zg-pico{width:24px!important;height:24px!important}
 html.zg-all.zg-list .home .gh::after{height:5px!important}
-html.zg-all.zg-list .home .card{min-height:0!important;height:auto!important;padding:10px 12px!important;gap:8px!important;align-items:stretch!important;overflow:hidden}
+html.zg-all.zg-list .home .card{min-height:0!important;height:auto!important;padding:10px 12px!important;gap:8px!important;align-items:stretch!important;overflow:visible!important}
 html.zg-all.zg-list .home .card .zg-pico,html.zg-all.zg-list .home .card .d,html.zg-all.zg-list .home .card .tags,html.zg-all.zg-list .home .card>div:last-child{display:none!important}
 html.zg-all.zg-list .home .card>div:first-child{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:6px!important;height:100%;min-width:0}
 html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .cards.three .t{order:-1;font-size:18px!important;line-height:1.18!important;white-space:normal!important;overflow:visible!important}
@@ -15,32 +15,54 @@ html.zg-all.zg-list .home .card .k{font-size:10px!important;letter-spacing:.06em
 html.zg-all.zg-list .home .card .k span:last-child:not(:first-child){margin-left:auto}
 html.zg-all #grpbtn{display:none!important}
 html:not(.zg-all) .ovsw{display:none!important}
-html.zg-all.zg-list .home .card .k{display:flex!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:10px!important;white-space:nowrap!important;overflow:hidden;margin:0!important;width:100%}
+html.zg-all.zg-list .home .card .k{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 10px!important;white-space:normal!important;overflow:visible!important;margin:0!important;width:100%}
 html.zg-all.zg-list .home .card .k>span{display:none!important}
-html.zg-all.zg-list .home .card .k>span:first-child{display:block!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-html.zg-all.zg-list .home .card .k>span.zg-carddate,html.zg-all.zg-list .home .card .k:not(:has(.zg-carddate))>span:nth-child(2):not(:empty){display:block!important;flex:0 1 auto;min-width:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;margin-left:auto!important;font:400 11px/1.3 "Aeroport Mono",ui-monospace,monospace!important;letter-spacing:.04em!important;text-transform:uppercase}
+html.zg-all.zg-list .home .card .k>span:first-child{display:block!important;flex:1 1 auto;min-width:0;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html.zg-all.zg-list .home .card .k>span.zg-carddate,html.zg-all.zg-list .home .card .k:not(:has(.zg-carddate))>span:nth-child(2):not(:empty){display:block!important;flex:0 0 auto;min-width:0;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;margin-left:auto!important;font:400 11px/1.3 "Aeroport Mono",ui-monospace,monospace!important;letter-spacing:.04em!important;text-transform:uppercase}
 html.zg-all.zg-list .home .card .t{-webkit-hyphens:auto;hyphens:auto}
 html.zg-all.zg-ov-tile.zg-list .home .card .t,html.zg-all.zg-ov-bento.zg-list .home .card .t{font-size:clamp(14px,1.2vw,19px)!important}
 html.zg-all.zg-list .home .card>div:first-child>.k{margin-top:auto!important}
 html.zg-list #animbtn,html.zg-list body #animbtn:not(#zg-x){display:none!important}
 html.zg-all .ovsw{margin-right:10px}
-html.zg-all body .top:not(#zg-x){max-width:none!important;padding-left:28px!important;padding-right:28px!important}
+html.zg-all[data-mode="home"] body .top:not(#zg-x){max-width:none!important;padding-left:28px!important;padding-right:28px!important}
+@media (min-width:1101px){
+html.zg-all.open[data-mode="home"] body .top:not(#zg-x){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:14px!important;row-gap:0!important;align-items:stretch!important;padding-top:14px!important;padding-bottom:14px!important}
+html.zg-all.zg-ov-bento.open[data-mode="home"] body .top:not(#zg-x){grid-template-columns:210px repeat(7,minmax(0,1fr));column-gap:8px!important}
+html.zg-all.zg-ov-tile.open[data-mode="home"] body .top:not(#zg-x){grid-template-columns:repeat(8,minmax(0,1fr));column-gap:8px!important}
+html.zg-all.open[data-mode="home"] body .top>*{grid-row:2;grid-column:1/-1}
+html.zg-all.open[data-mode="home"] body .top #logo:not(#zg-x){grid-row:1;grid-column:1;align-self:center;justify-self:start;margin:0!important}
+html.zg-all.open[data-mode="home"] body .top #testbtn:not(#zg-x){grid-row:1;grid-column:2;justify-self:start;align-self:center;margin:0!important}
+html.zg-all.open[data-mode="home"] body .top #pfbtn:not(#zg-x){grid-row:1;grid-column:2;justify-self:end;align-self:center;margin:0!important}
+html.zg-all.open[data-mode="home"] body .top :is(#viewsw,#ovsw,#updbtn,#exitbtn):not(#zg-x){grid-row:1;margin:0!important;height:44px!important;width:auto!important;justify-self:stretch!important;align-self:center!important;box-sizing:border-box!important;order:0!important}
+html.zg-all.open[data-mode="home"] body .top :is(#updbtn,#exitbtn):not(#zg-x){display:flex!important;align-items:center!important;justify-content:center!important;padding:0 8px!important}
+html.zg-all.open[data-mode="home"] body .top :is(#viewsw,#ovsw):not(#zg-x){display:flex!important}
+html.zg-all.open[data-mode="home"] body .top :is(#viewsw,#ovsw) button{flex:1 1 0;min-width:0;padding:0 6px!important;white-space:nowrap}
+html.zg-all.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column:3}
+html.zg-all.open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:4}
+html.zg-all.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column:5}
+html.zg-all.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column:6}
+html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column:3/5}
+html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:5/7}
+html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column:7}
+html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column:8}
+}
+
 html.zg-all.zg-list .home .card,html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .card .k{text-align:left!important;justify-content:flex-start}
 html.zg-all.zg-list .home .card>div:first-child{align-items:stretch!important}
-html.zg-all.zg-list .home .card .t{word-break:normal!important;overflow-wrap:normal!important;hyphens:auto}
+html.zg-all.zg-list .home .card .t{word-break:normal!important;overflow-wrap:break-word!important;hyphens:auto}
 html.zg-all.zg-ov-cols.zg-list #gsets{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
-html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto repeat(7,minmax(0,1fr));gap:6px!important}
-html.zg-all.zg-ov-bento.zg-list #gsets{display:grid!important;grid-auto-rows:minmax(0,1fr);gap:8px!important}
-html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:210px repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch!important;gap:8px!important}
+html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto repeat(7,1fr);gap:6px!important}
+html.zg-all.zg-ov-bento.zg-list #gsets{display:grid!important;grid-auto-rows:1fr;gap:8px!important}
+html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){display:grid!important;grid-template-columns:210px repeat(7,minmax(0,1fr));grid-template-rows:1fr;align-items:stretch!important;gap:8px!important}
 html.zg-all.zg-ov-bento.zg-list .home .gh{grid-column:auto!important;display:flex!important;align-items:center;gap:12px;padding:0 16px;background:var(--ink);color:var(--paper,#fff)!important;white-space:normal;font-size:21px!important}
 html.zg-all.zg-ov-bento.zg-list .home .gh .zg-pico{color:inherit!important;width:28px!important;height:28px!important;flex:none}
 html.zg-all.zg-ov-bento.zg-list .home .gh::after{display:none!important}
-html.zg-all.zg-ov-tile.zg-list #gsets{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px!important}
+html.zg-all.zg-ov-tile.zg-list #gsets{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:1fr;gap:8px!important}
 html.zg-all.zg-ov-tile.zg-list .home #gsets .cards:not([hidden]){display:contents!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;display:flex!important;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px 16px;background:var(--ink);color:var(--paper,#fff)!important;white-space:normal;font-size:24px!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh .zg-pico{color:inherit!important;width:36px!important;height:36px!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
-html.zg-all.zg-ov-tile.zg-list .home .card .t{order:0;font-size:19px!important}
+html.zg-all.zg-ov-tile.zg-list .home .card .t{font-size:19px!important}
 html.zg-all.zg-ov-tile.zg-list .home .card{padding:12px 14px!important}
 @media (max-width:1100px){html.zg-all.zg-list #gsets{height:auto!important}html.zg-all.zg-ov-cols.zg-list #gsets{grid-template-columns:repeat(3,minmax(0,1fr))}html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:auto;grid-auto-rows:minmax(64px,auto)}html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-columns:160px repeat(4,minmax(0,1fr));grid-auto-rows:minmax(72px,auto)}html.zg-all.zg-ov-tile.zg-list #gsets{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:120px}}
 @media (max-width:700px){
@@ -55,7 +77,7 @@ html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;background:v
 html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
 html.zg-all.zg-ov-tile.zg-list.zg-groups .home #gsets .cards:not([hidden]){display:contents!important}
 html.zg-all.zg-list.zg-groups .home .card .t{font-size:15px!important}
-html.zg-all body .top:not(#zg-x){padding-left:16px!important;padding-right:16px!important}
+html.zg-all[data-mode="home"] body .top:not(#zg-x){padding-left:16px!important;padding-right:16px!important}
 }
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>

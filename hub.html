@@ -15,6 +15,13 @@ html.zg-all.zg-list .home .card .k{font-size:10px!important;letter-spacing:.06em
 html.zg-all.zg-list .home .card .k span:last-child:not(:first-child){margin-left:auto}
 html.zg-all #grpbtn{display:none!important}
 html:not(.zg-all) .ovsw{display:none!important}
+html.zg-all.zg-list .home .card .k{display:flex!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:10px!important;white-space:nowrap!important;overflow:hidden;margin:0!important;width:100%}
+html.zg-all.zg-list .home .card .k>span{display:none!important}
+html.zg-all.zg-list .home .card .k>span:first-child{display:block!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.zg-all.zg-list .home .card .k>span.zg-carddate,html.zg-all.zg-list .home .card .k:not(:has(.zg-carddate))>span:nth-child(2):not(:empty){display:block!important;flex:0 1 auto;min-width:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;margin-left:auto!important;font:400 11px/1.3 "Aeroport Mono",ui-monospace,monospace!important;letter-spacing:.04em!important;text-transform:uppercase}
+html.zg-all.zg-list .home .card .t{-webkit-hyphens:auto;hyphens:auto}
+html.zg-list #animbtn,html.zg-list body #animbtn:not(#zg-x){display:none!important}
+html.zg-all .ovsw{margin-right:10px}
 html.zg-all body .top:not(#zg-x){max-width:none!important;padding-left:28px!important;padding-right:28px!important}
 html.zg-all.zg-list .home .card,html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .card .k{text-align:left!important;justify-content:flex-start}
 html.zg-all.zg-list .home .card>div:first-child{align-items:stretch!important}
@@ -31,7 +38,6 @@ html.zg-all.zg-ov-tile.zg-list .home #gsets .cards:not([hidden]){display:content
 html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;display:flex!important;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px 16px;background:var(--ink);color:var(--paper,#fff)!important;white-space:normal;font-size:24px!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh .zg-pico{color:inherit!important;width:36px!important;height:36px!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
-html.zg-all.zg-ov-tile.zg-list .home .card>div:first-child{flex-direction:column-reverse!important}
 html.zg-all.zg-ov-tile.zg-list .home .card .t{order:0;font-size:19px!important}
 html.zg-all.zg-ov-tile.zg-list .home .card{padding:12px 14px!important}
 @media (max-width:1100px){html.zg-all.zg-list #gsets{height:auto!important}html.zg-all.zg-ov-cols.zg-list #gsets{grid-template-columns:repeat(3,minmax(0,1fr))}html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:auto;grid-auto-rows:minmax(64px,auto)}html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-columns:160px repeat(4,minmax(0,1fr));grid-auto-rows:minmax(72px,auto)}html.zg-all.zg-ov-tile.zg-list #gsets{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:120px}}
@@ -46,7 +52,6 @@ html.zg-all.zg-ov-tile.zg-list #gsets{grid-template-columns:repeat(2,minmax(0,1f
 html.zg-all.zg-ov-tile.zg-list .home .gh{grid-column:auto!important;background:var(--ink)!important;color:var(--paper,#fff)!important;padding:10px 12px!important;flex-direction:column!important;align-items:flex-start!important}
 html.zg-all.zg-ov-tile.zg-list .home .gh::after{display:none!important}
 html.zg-all.zg-ov-tile.zg-list.zg-groups .home #gsets .cards:not([hidden]){display:contents!important}
-html.zg-all.zg-list.zg-groups .home .card .k span:last-child:not(:first-child){display:none}
 html.zg-all.zg-list.zg-groups .home .card .t{font-size:15px!important}
 html.zg-all body .top:not(#zg-x){padding-left:16px!important;padding-right:16px!important}
 }
@@ -3711,7 +3716,7 @@ function gutter(doc,sec){
  var slot=st.parentElement;if(!slot)return;
  var w=doc.defaultView;var W=doc.documentElement.clientWidth;
  var gs=doc.getElementById('zg-gut');if(!gs){gs=doc.createElement('style');gs.id='zg-gut';(doc.head||doc.documentElement).appendChild(gs);}
- if(gs.nextSibling)(doc.head||doc.documentElement).appendChild(gs);
+ var gn=gs.nextSibling;while(gn&&(gn.nodeType!==1||gn.id==='zg-unify'))gn=gn.nextSibling;if(gn)(doc.head||doc.documentElement).appendChild(gs);
  slot.setAttribute('data-zg-slot','');
  var base='html body [data-zg-slot]:not(#zg-x){max-width:none!important;margin-left:0!important;margin-right:0!important;width:auto!important;box-sizing:border-box!important;';
  function set(l,r){var c=base+'padding-left:'+Math.max(0,Math.round(l))+'px!important;padding-right:'+Math.max(0,Math.round(r))+'px!important}';if(gs.textContent!==c)gs.textContent=c;}
@@ -3888,7 +3893,7 @@ function unify(doc,frame){
  if(!st){st=doc.createElement('style');st.id='zg-unify';(doc.head||doc.documentElement).appendChild(st);}
  var css=SEC_CSS+(PER[sec]||'');
  if(st.textContent!==css)st.textContent=css;
- if(st.nextSibling){(doc.head||doc.documentElement).appendChild(st);}
+ var un=st.nextSibling;while(un&&(un.nodeType!==1||un.id==='zg-gut'))un=un.nextSibling;if(un){(doc.head||doc.documentElement).appendChild(st);}
  if(!doc.__zgLight){doc.__zgLight=1;try{var bs=doc.querySelectorAll('.zg-plaque button');for(var i=0;i<bs.length;i++){if(/Светлая/.test(bs[i].textContent)){bs[i].click();break;}}}catch(e){}}
  try{fixStack(doc,sec)}catch(e){}
  if(!doc.__zgRe){doc.__zgRe=1;[250,700,1500,3000].forEach(function(t){setTimeout(function(){try{doc.__zgT=0;unify(doc,frame)}catch(e){}},t)});

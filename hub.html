@@ -38,6 +38,7 @@ html:not(.open) .lock{display:flex;flex:1;align-items:center;justify-content:cen
 html.booting .lock form{background:transparent;border:0;padding:0}
 html.booting .lock h1,html.booting .lock .row,html.booting .lock .err,html.booting .lock .pub{display:none}
 html.booting .lock #lksub{margin:0}
+html.booting .lock{visibility:hidden}
 html.booting .lock #lksub{font-size:0}html.booting .lock #lksub:after{content:"Открываю…";font-size:15px}
 .lock form{background:#46c1c3;border:1px solid var(--ink);padding:32px;width:100%;max-width:420px;box-sizing:border-box}
 .lock h1{margin:0 0 6px;font:400 30px/1.05 "Stratos",sans-serif;letter-spacing:-.01em}
@@ -1571,7 +1572,9 @@ function paintTabNotes(doc){
   const later=visible.slice(visible.indexOf(bar)+1).some(b=>[...b.children].some(x=>x.querySelector&&x.querySelector(':scope > .zg-tabdate')&&x.querySelector(':scope > .zg-tabdate').textContent));
   const on=later?null:[...bar.children].find(b=>b.tagName==='BUTTON'&&(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.hasAttribute('aria-current')||b.classList.contains('on')||b.classList.contains('active')));
   const d=on&&on.querySelector(':scope > .zg-tabdate');
-  const text=d&&d.textContent?'Обновлено '+d.textContent:'';
+  // дата уже стоит на плашке раздела («Данные на …») — под вкладками её не повторяем
+  const stp=(doc.querySelector('.zg-plaque .zg-stamp')||{}).textContent||'';
+  const text=d&&d.textContent&&!stp.includes(d.textContent.trim())?'Обновлено '+d.textContent:'';
   let note=bar.nextElementSibling;
   if(!note||!note.classList.contains('zg-tabnote')){
    if(!text) return;

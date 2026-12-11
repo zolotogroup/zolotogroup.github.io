@@ -1,4 +1,4 @@
-<!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html><head><meta charset=utf8><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="54",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
+<!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html><head><meta charset=utf8><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="55",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
 <meta name="description" content="Регламенты, реестр промтов и названия файлов ЗОЛОТОГРУПП. Остальные разделы открываются по паролю.">
 <style>
@@ -3128,12 +3128,15 @@ function paintBio(){
 }
 function remember(pw){
  heldPw=pw||'';
+ /* вход помним до закрытия вкладки: перезагрузка страницы пароль не спрашивает (решение Л. Агрона 11.12.2026, для всех паролей) */
+ try{ if(heldPw) sessionStorage.setItem('zgSess',heldPw); }catch(e){}
  try{sessionStorage.removeItem('zltpw2');sessionStorage.removeItem('zltpw3')}catch(e){}
  paintBio();
 }
 function forgetPw(){
  heldPw='';
  heldKey=null;
+ try{sessionStorage.removeItem('zgSess')}catch(e){}
  try{sessionStorage.removeItem('zltpw2');sessionStorage.removeItem('zltpw3')}catch(e){}
 }
 async function enrollBio(pw){
@@ -3541,6 +3544,8 @@ document.addEventListener('drop', e=>{
 (async()=>{
  window.__zgPubReady=loadPublic();
  try{sessionStorage.removeItem('zltpw2');sessionStorage.removeItem('zltpw3')}catch(e){}
+ { let s0=''; try{s0=sessionStorage.getItem('zgSess')||''}catch(e){}
+   if(s0){ try{ try{await window.__zgPubReady}catch(e){} await unlock(s0); remember(s0); document.documentElement.classList.remove('booting'); return; }catch(e){ try{sessionStorage.removeItem('zgSess')}catch(e2){} } } }
  document.documentElement.classList.remove('open','guest','booting');
  const sub=document.getElementById('lksub'); if(sub) sub.textContent='Свой пароль — свои разделы';
  const b=document.getElementById('lkb'); if(b) b.disabled=false;

@@ -150,6 +150,18 @@ html:is(.zg-all).zg-list.open[data-mode="home"] body .top #updbtn:not(#zg-x){gri
 html:is(.zg-all).zg-list.open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:3/-1!important;margin-left:calc(var(--vsw,240px) + 12px)!important}
 html:is(.zg-all).zg-list.open[data-mode="home"] body .top #pfbtn:not(#zg-x){margin-left:66px!important}
 }
+/* меню на телефоне: раскрывается в потоке и сдвигает страницу, ничего не загораживает; без «Отпечатка»; «Группы» и «Анимация» только где работают */
+@media(max-width:760px){
+html.open body .top:has(#headmenu:not([hidden])):not(#zg-x){height:auto!important;max-height:none!important;flex-wrap:wrap!important}
+html.open body .top #headmenu:not([hidden]):not(#zg-x){position:static!important;flex:1 0 100%!important;order:9!important;width:100%!important;margin:4px 0 0!important;padding:4px 0 6px!important;border-bottom:0!important;background:transparent!important;z-index:auto!important}
+html.open body .top #headmenu #biobtn:not(#zg-x){display:none!important}
+html.zg-all.open body .top #headmenu #grpbtn:not(#zg-x),html.zg-list.open body .top #headmenu #animbtn:not(#zg-x){display:none!important}
+html.open body .top #headmenu:not(#zg-x) :is(#viewsw,#ovsw) button,html.open body .top #headmenu:not(#zg-x) :is(#updbtn,#exitbtn,#testbtn,#pfbtn,#grpbtn,#animbtn){font-size:16px!important}
+html.open body .top #headmenu:not(#zg-x) #ovsw{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;height:44px!important;border:0!important;margin:0!important}
+html.open body .top #headmenu:not(#zg-x) #ovsw button{height:44px!important;border:1px solid var(--on)!important;margin:0!important;padding:0 4px!important}
+html.open body .top #headmenu:not(#zg-x) #viewsw{grid-template-columns:repeat(3,1fr)!important}
+html:not(.zg-all) body .top #headmenu #ovsw{display:none!important}
+}
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
@@ -2906,6 +2918,9 @@ function ovFit(){
  d.style.setProperty('--ovh', Math.max(560, Math.round(innerHeight-top-24))+'px');
 }
 addEventListener('resize', ()=>requestAnimationFrame(ovFit));
+function ovStick(){ const vw=document.getElementById('viewsw'),ov=document.getElementById('ovsw'); if(vw&&ov&&ov.previousElementSibling!==vw) vw.after(ov); }
+addEventListener('resize', ()=>setTimeout(ovStick,0));
+document.addEventListener('click', ev=>{ if(ev.target&&ev.target.closest&&ev.target.closest('#menubtn')) setTimeout(ovStick,0); }, true);
 try{ new ResizeObserver(()=>requestAnimationFrame(ovFit)).observe(document.body); }catch(e){}
 let homeGroups=false;
 function applyHomeView(save){
@@ -2942,6 +2957,7 @@ function applyHomeView(save){
  if(view!=='cards') document.querySelectorAll('.home .card').forEach(c=>{ if(c.style.minHeight) c.style.minHeight=''; });
  else if(document.documentElement.classList.contains('open')&&document.documentElement.dataset.mode==='home') evenCards();
  if(view==='all') requestAnimationFrame(ovFit);
+ try{ ovStick(); }catch(e){}
  try{ paintMetrics(); }catch(e){}
 }
 function zgEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}

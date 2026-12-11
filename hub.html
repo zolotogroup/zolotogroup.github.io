@@ -2882,9 +2882,9 @@ function applyHomeView(save){
   if(grp.getAttribute('aria-pressed')!==(homeGroups?'true':'false')) grp.setAttribute('aria-pressed', homeGroups?'true':'false');
  }
  if(view!=='cards') document.querySelectorAll('.home .card').forEach(c=>{ if(c.style.minHeight) c.style.minHeight=''; });
+ else if(document.documentElement.classList.contains('open')&&document.documentElement.dataset.mode==='home') evenCards();
  if(view==='all') requestAnimationFrame(ovFit);
  try{ paintMetrics(); }catch(e){}
- else if(document.documentElement.classList.contains('open')&&document.documentElement.dataset.mode==='home') evenCards();
 }
 function zgEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 /* крупные цифры на плашках «Обзора»: зашифрованы ключом раздела (data/m/<файл>.bin), видны только паролям с этим разделом */

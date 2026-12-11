@@ -1,4 +1,4 @@
-<!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html><head><meta charset=utf8><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="51",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
+<!doctype html><!-- 4.15.43: повторная публикация, прошлый деплой Pages оборвался по таймауту --><html><head><meta charset=utf8><script>/* Хаб открылся в рамке своего же раздела — рамку увела ссылка. Второй хаб не рисуем: рамке возвращается её раздел, хаб снаружи долистает к якорю. */(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe||!fe.hasAttribute('srcdoc'))return;var id=location.hash.slice(1);try{window.stop()}catch(e){}try{if(parent.__zgHeal){parent.__zgHeal(fe,id);return}}catch(e){}fe.setAttribute('srcdoc',fe.getAttribute('srcdoc'))})();</script><script>/* v=50: коллега с закэшированным хабом получает новый адрес, кэш github.io (10 минут) его не подменяет. */(function(){try{if(window.frameElement)return;var V="52",u=new URL(location.href);if(u.searchParams.get("v")===V)return;u.searchParams.set("v",V);location.replace(u.toString());}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache"><link rel="icon" href="favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=3" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
 <meta name="description" content="Регламенты, реестр промтов и названия файлов ЗОЛОТОГРУПП. Остальные разделы открываются по паролю.">
 <style>
@@ -2866,6 +2866,7 @@ function showLock(back){
 /* Раздел в адресе без побочных эффектов readHash: им решаем, пушить историю или только поправить хеш. */
 function sectionHere(){
  const h=(location.hash||'').slice(1);
+ if(h==='prompts') return 'prompts_test'; if(h==='prompts_old') return 'prompts';
  if(!h) return 'home';
  if(h==='week'||h.startsWith('week/')) return 'week';
  if(h==='regs'||h.startsWith('regs/')) return 'regs';
@@ -2881,7 +2882,7 @@ function sectionHere(){
 function sectionAddr(k){
  const base=location.pathname+location.search;
  if(k==='home') return base;
- return base+(k==='week'&&window.__zgWeekRole?'#week/'+window.__zgWeekRole:'#'+k);
+ return base+(k==='week'&&window.__zgWeekRole?'#week/'+window.__zgWeekRole:'#'+(k==='prompts_test'?'prompts':k==='prompts'?'prompts_old':k));
 }
 /* Смена раздела — новый шаг, чтобы «Назад» в браузере вернуло предыдущий. Тот же раздел или отказ в доступе адрес только поправляют. */
 function rememberSection(k, asked){
@@ -3083,6 +3084,7 @@ async function loadSec(name, ring){
 }
 function readHash(){
  const h=(location.hash||'').slice(1);
+ if(h==='prompts') return 'prompts_test'; if(h==='prompts_old'){ window.__zgOldGo=Date.now(); return 'prompts'; }
  const m=/^week\/([a-z]+)(?:\/(\d+-\d+))?$/.exec(h);
  if(m){
   window.__zgWeekAt=m[2]?{role:m[1],id:m[1]+'-'+m[2]}:null;
@@ -3365,7 +3367,7 @@ async function unlock(pw){
  window.__zgSec={};
  const bgSec=n=>(window.__zgSec[n]=window.__zgSec[n]||loadSec(n, ring).catch(()=>{}));
  filesFor(AL).forEach(bgSec);
- const firstSec=(()=>{ const x=(location.hash||'').slice(1).split('/')[0]; return PAGEOF[x]||x; })();
+ const firstSec=(()=>{ let x=(location.hash||'').slice(1).split('/')[0]; if(x==='prompts') x='prompts_test'; else if(x==='prompts_old') x='prompts'; return PAGEOF[x]||x; })();
  await Promise.all(['svodka','sdacha','graf','pf','fonts','links','srcdata','books','route','prompts_test'].filter(n=>ring[n]).map(bgSec).concat(window.__zgSec[firstSec]?[window.__zgSec[firstSec]]:[]));
  if(window.__zgSubsOK&&!PAGES.subs){ try{ await loadSec('subs', ring.subs?ring:await ringOf(office)); }catch(e){} }
  if(!AL||AL.indexOf(10)>=0){

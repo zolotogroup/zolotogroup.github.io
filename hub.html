@@ -93,6 +93,26 @@ html.zg-all.zg-ov-tile.zg-list.zg-groups .home #gsets .cards:not([hidden]){displ
 html.zg-all.zg-list.zg-groups .home .card .t{font-size:15px!important}
 html.zg-all[data-mode="home"] body .top:not(#zg-x){padding-left:16px!important;padding-right:16px!important}
 }
+/* Обзор: всё на один экран ноутбука — плашки высотой по экрану, без подписи раздела, цифра компактная */
+@media (min-width:1101px){
+html.zg-all.zg-list #gsets{height:var(--ovh,auto)!important;min-height:0!important}
+html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:auto repeat(7,minmax(0,1fr))!important}
+html.zg-all.zg-ov-bento.zg-list #gsets{grid-auto-rows:minmax(0,1fr)!important}
+html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:minmax(0,1fr)!important}
+html.zg-all.zg-ov-tile.zg-list #gsets{grid-auto-rows:minmax(0,1fr)!important}
+html.zg-all.zg-list .home .card{padding:8px 10px!important;min-height:0!important}
+}
+html.zg-all.zg-list .home .card .t,html.zg-all.zg-list .home .cards.three .t,html.zg-all.zg-ov-tile.zg-list .home .card .t,html.zg-all.zg-ov-bento.zg-list .home .card .t{font-size:clamp(13px,1.05vw,17px)!important;line-height:1.15!important}
+html.zg-all.zg-list .home .card .k>span:first-child{display:none!important}
+html.zg-all.zg-list .home .card .k>span.zg-carddate{margin-left:0!important}
+html.zg-all.zg-list .home .card .k>span.zg-carddate,html.zg-all.zg-list .home .card .k:not(:has(.zg-carddate))>span:nth-child(2):not(:empty){font-size:10px!important}
+html.zg-all.zg-list .home .card .zg-metric{margin:4px 0 2px!important;gap:1px!important}
+html.zg-all.zg-list .home .card .zg-metric b{font-size:clamp(20px,1.9vw,32px)!important}
+html.zg-all.zg-list .home .card .zg-metric i{font-size:9px!important;line-height:1.25!important}
+html.zg-all.zg-ov-cols.zg-list .home .card.zg-m{position:relative}
+html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric{position:absolute;right:10px;top:8px;margin:0!important;align-items:flex-end;text-align:right;max-width:46%}
+html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .t{padding-right:48%}
+html.zg-all.zg-list .home .gh{font-size:19px!important}
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>

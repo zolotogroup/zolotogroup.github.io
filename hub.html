@@ -113,6 +113,28 @@ html.zg-all.zg-ov-cols.zg-list .home .card.zg-m{position:relative}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric{position:absolute;right:10px;top:8px;margin:0!important;align-items:flex-end;text-align:right;max-width:46%}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .t{padding-right:48%}
 html.zg-all.zg-list .home .gh{font-size:19px!important}
+
+/* Обзор: ничего не вылезает — проверено на 1150×700, 1288×700, 1440×900, 390×844 */
+html.zg-all[data-mode="home"],html.zg-all[data-mode="home"] body{max-width:100%;overflow-x:hidden}
+html.zg-all #gsets>*,html.zg-all #gsets .card,html.zg-all #gsets .card *,html.zg-all[data-mode="home"] body .top>*{min-width:0}
+html.zg-all.zg-list .home .card .k,html.zg-all.zg-list .home .card .k *{overflow-wrap:anywhere!important;white-space:normal!important}
+html.zg-all.zg-list .home .card .k>span.zg-carddate{white-space:normal!important;overflow-wrap:normal!important;flex:0 1 auto!important;min-width:0!important}
+html.zg-all.open[data-mode="home"] body .top:not(#zg-x) :is(#viewsw,#ovsw) button,html.zg-all.open[data-mode="home"] body .top:not(#zg-x) :is(#updbtn,#exitbtn){font-size:clamp(11px,1vw,16px)!important}
+html.zg-all:is(.zg-ov-tile,.zg-ov-bento).zg-list .home .card .zg-metric{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;column-gap:8px!important;margin:2px 0!important}
+@media (min-width:1101px){
+html.zg-all.zg-ov-cols.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:auto repeat(7,1fr)!important}
+html.zg-all.zg-ov-bento.zg-list #gsets,html.zg-all.zg-ov-tile.zg-list #gsets{grid-auto-rows:1fr!important}
+html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:1fr!important}
+}
+
+html.zg-all.zg-list .home #gsets .card{min-height:auto!important}
+@media (min-width:1101px){
+html.zg-all.zg-ov-cols.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column:3/5}
+html.zg-all.zg-ov-cols.open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:5}
+html.zg-all.zg-ov-cols.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column:6;justify-self:start!important;width:calc(60% - 4px)!important}
+html.zg-all.zg-ov-cols.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column:6;justify-self:end!important;width:40%!important}
+}
+@media (max-width:1100px){html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:none!important;grid-auto-rows:minmax(72px,auto)!important}html.zg-all.zg-list #gsets{grid-auto-rows:auto!important}}
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>

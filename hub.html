@@ -137,6 +137,19 @@ html.zg-all.zg-ov-cols.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid
 @media (max-width:1100px){html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){grid-template-rows:none!important;grid-auto-rows:minmax(72px,auto)!important}html.zg-all.zg-list #gsets{grid-auto-rows:auto!important}}
 html.zg-all.zg-ov-bento.zg-list .home #gsets .cards:not([hidden]){min-height:auto!important}
 html.zg-all.zg-ov-tile.zg-list .home #gsets .gh{font-size:clamp(16px,1.6vw,24px)!important;overflow-wrap:anywhere}
+/* шапка Обзора: кнопки по содержимому, начало — по колонкам, «Обновления» и «Выйти» справа */
+@media (min-width:1101px){
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top :is(#viewsw,#ovsw):not(#zg-x){justify-self:start!important;width:auto!important;height:40px!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top :is(#viewsw,#ovsw) button{flex:0 0 auto!important;padding:0 14px!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column:3/-1!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:5/-1!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column:-2/-1!important;justify-self:end!important;width:auto!important;height:40px!important;padding:0 14px!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column:-2/-1!important;justify-self:end!important;width:auto!important;height:40px!important;padding:0 14px!important;margin-right:var(--exw,84px)!important}
+}
+@media (min-width:1101px){
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #ovsw:not(#zg-x){grid-column:3/-1!important;margin-left:calc(var(--vsw,240px) + 12px)!important}
+html:is(.zg-all).zg-list.open[data-mode="home"] body .top #pfbtn:not(#zg-x){margin-left:66px!important}
+}
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
@@ -2887,6 +2900,7 @@ let homeOv='cols';
 function ovFit(){
  const d=document.documentElement,g=document.getElementById('gsets');
  if(!g||!d.classList.contains('zg-all')) return;
+ try{ const tp=document.querySelector('.top'),vw=document.getElementById('viewsw'); if(tp&&vw&&vw.offsetWidth) tp.style.setProperty('--vsw', vw.offsetWidth+'px'); }catch(e){}
  const top=g.getBoundingClientRect().top+(window.scrollY||0);
  if(top<=0) return;
  d.style.setProperty('--ovh', Math.max(560, Math.round(innerHeight-top-24))+'px');

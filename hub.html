@@ -3833,7 +3833,7 @@ document.addEventListener('drop', e=>{
 /* Единый каркас хаба: 1200 px, без дубля «Данные на…» в верхней строке */
 html body .top:not(#zg-x),html body .home:not(#zg-x){max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}
 html body #fr>iframe:not([hidden]){display:block;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important}
-html body #fr>iframe[data-sec="plan"]:not([hidden]){max-width:none!important}
+html body #fr>iframe:is([data-sec="plan"],[data-sec="tasks"]):not([hidden]){max-width:none!important}
 html.open body #swn{display:none!important}
 html.open body .top .biobtn:not([hidden]):not(#zg-x):not(#zg-y){margin-left:auto!important}
 html.open body .top .biobtn[hidden]+.exitbtn:not(#zg-x):not(#zg-y){margin-left:auto!important}

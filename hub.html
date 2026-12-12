@@ -2614,6 +2614,26 @@ function natH(frame,doc){
  if(window.scrollY!==y) window.scrollTo(window.scrollX,y);
  return h;
 }
+/* «Лицензии» внутри «Подписок и техники»: без окна в окне — без рамки, без второго логотипа и заголовка, вкладки как у раздела */
+function dressLicEmbed(f, outer){
+ try{
+  f.style.setProperty('border','0','important'); f.style.setProperty('background','transparent','important');
+  const d=f.contentDocument; if(!d||!d.head) return;
+  const pick=(el,ks)=>{ if(!el) return ''; const cs=outer.defaultView.getComputedStyle(el); return ks.map(k=>k+':'+cs.getPropertyValue(k)+'!important').join(';'); };
+  const K=['font-family','font-size','font-weight','letter-spacing','text-transform','line-height','padding-top','padding-right','padding-bottom','padding-left','border-top','border-right','border-bottom','border-left','border-radius','background-color','color','height','min-height'];
+  const tabs=[...outer.querySelectorAll('button,a,[role=tab]')].filter(b=>!b.closest('#pane-lic')&&/^\s*(Подписки|Техника|Лицензии)/.test(b.textContent||''));
+  const on=tabs.find(b=>/Лицензии/.test(b.textContent||''))||null, off=tabs.find(b=>!/Лицензии/.test(b.textContent||''))||null;
+  const gap=on&&on.parentElement?outer.defaultView.getComputedStyle(on.parentElement).getPropertyValue('gap'):'';
+  let css='html,body{background:transparent!important;margin:0!important}'
+   +'header.mast{position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 18px!important;min-height:0!important}'
+   +'header.mast .in{display:none!important}'
+   +'header.mast nav.tabs{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;flex-wrap:wrap!important;'+(gap&&gap!=='normal'?'gap:'+gap+'!important;':'gap:8px!important;')+'}';
+  if(off) css+='header.mast nav.tabs button{'+pick(off,K)+';box-shadow:none!important;margin:0!important;cursor:pointer}';
+  if(on) css+='header.mast nav.tabs button[aria-selected="true"]{'+pick(on,K)+';box-shadow:none!important}';
+  let st=d.getElementById('zg-lic-in'); if(!st){ st=d.createElement('style'); st.id='zg-lic-in'; d.head.appendChild(st); }
+  if(st.textContent!==css) st.textContent=css;
+ }catch(e){}
+}
 function growSubsEmbeds(doc){
  if(!doc) return;
  doc.querySelectorAll('#pane-lic iframe').forEach(f=>{
@@ -2628,6 +2648,7 @@ function growSubsEmbeds(doc){
    }catch(e){}
   };
   const hook=()=>{
+   dressLicEmbed(f, doc);
    try{
     const d=f.contentDocument;
     if(!d||d.__zgGrowClicks) return;

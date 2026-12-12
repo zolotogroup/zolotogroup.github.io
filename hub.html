@@ -169,6 +169,34 @@ html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top:not(#z
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric:not(#zg-x){position:static!important;align-items:flex-start!important;text-align:left!important;max-width:none!important;margin:6px 0 2px!important}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .t:not(#zg-x){padding-right:0!important}}
 @media (max-width:760px){html.open .top #headmenu .viewsw.ovsw,html.zg-all.open .top #headmenu .viewsw{grid-template-columns:repeat(3,1fr)!important}}
+/* шапка «Список» и «Карточки» — как у «Обзора»: те же места и размеры кнопок (правила продублированы с zg-all на zg-hd) */
+html.zg-hd[data-mode="home"] body .top:not(#zg-x){max-width: none !important; padding-left: 28px !important; padding-right: 28px !important;}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top:not(#zg-x){grid-template-columns: repeat(6, minmax(0px, 1fr)); display: grid !important; gap: 0px 14px !important; align-items: stretch !important; padding-top: 14px !important; padding-bottom: 14px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top > *{grid-area: 2 / 1 / auto / -1;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #logo:not(#zg-x){grid-area: 1 / 1; place-self: center start; margin: 0px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #testbtn:not(#zg-x){grid-area: 1 / 2; place-self: center start; margin: 0px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #pfbtn:not(#zg-x){grid-area: 1 / 2; place-self: center start; margin: 0px 0px 0px 84px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top :is(#viewsw, #updbtn, #exitbtn):not(#zg-x){grid-row: 1; margin: 0px !important; height: 44px !important; width: auto !important; place-self: center stretch !important; box-sizing: border-box !important; order: 0 !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top :is(#updbtn, #exitbtn):not(#zg-x){display: flex !important; align-items: center !important; justify-content: center !important; padding: 0px 8px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw:not(#zg-x){display: flex !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw button{flex: 1 1 0px; min-width: 0px; white-space: nowrap; padding: 0px 4px !important; font-size: clamp(12px, 1.15vw, 16px) !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top :is(#updbtn, #exitbtn):not(#zg-x){font-size: clamp(12px, 1.15vw, 16px) !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column: 3;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column: 5;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column: 6;}}
+@media (max-width: 700px){html.zg-hd[data-mode="home"] body .top:not(#zg-x){padding-left: 16px !important; padding-right: 16px !important;}}
+html.zg-hd[data-mode="home"] body .top > *{min-width: 0px;}
+html.zg-hd.open[data-mode="home"] body .top:not(#zg-x) #viewsw button,html.zg-hd.open[data-mode="home"] body .top:not(#zg-x) :is(#updbtn, #exitbtn){font-size: clamp(11px, 1vw, 16px) !important;}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column: 3 / 5;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column: 6; justify-self: start !important; width: calc(60% - 4px) !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column: 6; justify-self: end !important; width: 40% !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw:not(#zg-x){justify-self: start !important; width: auto !important; height: 40px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw button{flex: 0 0 auto !important; padding: 0px 14px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #viewsw:not(#zg-x){grid-column: 3 / -1 !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #exitbtn:not(#zg-x){grid-column: -2 / -1 !important; justify-self: end !important; width: auto !important; height: 40px !important; padding: 0px 14px !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column: -2 / -1 !important; justify-self: end !important; width: auto !important; height: 40px !important; padding: 0px 14px !important; margin-right: var(--exw,84px) !important;}}
+@media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #pfbtn:not(#zg-x){margin-left: 66px !important;}}
+@media (min-width:1101px){html.zg-hd.open[data-mode="home"] body .top :is(#grpbtn,#animbtn):not(#zg-x){grid-row:1;grid-column:3/-1!important;justify-self:start!important;align-self:center!important;height:40px!important;margin:0 0 0 calc(var(--vsw,240px) + 12px)!important;padding:0 14px!important;box-sizing:border-box!important;order:0!important}html.zg-hd.open[data-mode="home"] body .top #animbtn:not(#zg-x){margin-left:calc(var(--vsw,240px) + var(--grw,0px) + 20px)!important}}
 </style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
 <meta name="description" content="Регламенты, реестр промтов и названия файлов ЗОЛОТОГРУПП. Остальные разделы открываются по паролю.">
@@ -2917,8 +2945,8 @@ let homeView='all';
 let homeOv='cols';
 function ovFit(){
  const d=document.documentElement,g=document.getElementById('gsets');
+ try{ const tp=document.querySelector('.top'),vw=document.getElementById('viewsw'),gb=document.getElementById('grpbtn'); if(tp&&vw&&vw.offsetWidth) tp.style.setProperty('--vsw', vw.offsetWidth+'px'); if(tp) tp.style.setProperty('--grw', (gb&&gb.offsetWidth&&getComputedStyle(gb).display!=='none'?gb.offsetWidth:0)+'px'); }catch(e){}
  if(!g||!d.classList.contains('zg-all')) return;
- try{ const tp=document.querySelector('.top'),vw=document.getElementById('viewsw'); if(tp&&vw&&vw.offsetWidth) tp.style.setProperty('--vsw', vw.offsetWidth+'px'); }catch(e){}
  const top=g.getBoundingClientRect().top+(window.scrollY||0);
  if(top<=0) return;
  d.style.setProperty('--ovh', Math.max(560, Math.round(innerHeight-top-24))+'px');
@@ -2933,6 +2961,7 @@ function applyHomeView(save){
  const view=homeView==='list'||homeView==='all'?homeView:'cards';
  const grpOn=homeGroups||view==='all';
  document.documentElement.classList.toggle('zg-all', view==='all');
+ document.documentElement.classList.toggle('zg-hd', view!=='all');
  ['cols','bento','tile'].forEach(k=>document.documentElement.classList.toggle('zg-ov-'+k, view==='all'&&homeOv===k));
  const ovb=document.getElementById('ovsw');
  if(ovb) ovb.querySelectorAll('button[data-ov]').forEach(b=>{ const on=b.dataset.ov===homeOv; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
@@ -2962,7 +2991,7 @@ function applyHomeView(save){
  }
  if(view!=='cards') document.querySelectorAll('.home .card').forEach(c=>{ if(c.style.minHeight) c.style.minHeight=''; });
  else if(document.documentElement.classList.contains('open')&&document.documentElement.dataset.mode==='home') evenCards();
- if(view==='all') requestAnimationFrame(ovFit);
+ requestAnimationFrame(ovFit);
  try{ ovStick(); }catch(e){}
  try{ paintMetrics(); }catch(e){}
 }

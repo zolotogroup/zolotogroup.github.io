@@ -162,6 +162,8 @@ html.open body .top #headmenu:not(#zg-x) #ovsw button{height:44px!important;bord
 html.open body .top #headmenu:not(#zg-x) #viewsw{grid-template-columns:repeat(3,1fr)!important}
 html:not(.zg-all) body .top #headmenu #ovsw{display:none!important}
 }
+/* шапка Обзора одна для всех вариантов (Колонки/Бенто/Плитка): кнопки не прыгают */
+html.zg-all:is(.zg-ov-bento,.zg-ov-tile).open[data-mode="home"] body .top:not(#zg-x){grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:14px!important}
 /* телефон: меню свёрнуто по умолчанию, открывается кнопкой ☰; цифры на плашках не налезают на текст */
 @media (max-width:760px){html.open body .top #headmenu[hidden]:not(#zg-x){display:none!important}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric:not(#zg-x){position:static!important;align-items:flex-start!important;text-align:left!important;max-width:none!important;margin:6px 0 2px!important}

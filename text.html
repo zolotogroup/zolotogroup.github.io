@@ -15,16 +15,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Stratos,system
 </main>
 <script>
 /* Текст открытого в хабе раздела без вложенных окон — для чтения помощниками (Claude в Chrome) и копирования.
-   Берёт текст только из вкладки хаба, которая открыла эту страницу (кнопка «Текст ↗»); сам ничего не загружает и не хранит. */
+   Берёт текст из вкладки хаба: той, что открыла эту страницу (кнопка «Текст ↗»), или любой открытой вкладки хаба с входом (BroadcastChannel, только этот сайт). Сама ничего не загружает и не хранит. */
 (function(){
  const t=document.getElementById('t'),stamp=document.getElementById('stamp'),nm=document.getElementById('name');
- function pull(){
-  let s='';
-  try{const o=window.opener;if(o&&!o.closed){if(o.__zgSecText)o.__zgSecText();const b=o.document.getElementById('zg-sec-text');s=b?b.textContent:''}}catch(e){}
-  if(!s){t.textContent='Нет текста. Откройте раздел в хабе и нажмите «Текст ↗» в шапке хаба — эта страница берёт текст из открытой вкладки хаба после входа.';stamp.textContent='—';return}
+ let bc=null;try{bc=new BroadcastChannel('zg-sec-text')}catch(e){}
+ function show(s){
+  if(!s){t.textContent='Нет текста. Откройте хаб (zolotogroup.github.io/hub.html) с входом и нужный раздел, например hub.html#svodka, — эта страница берёт текст из открытой вкладки хаба и обновляется сама.';stamp.textContent='—';nm.textContent='Текст раздела';return}
   const m=/^Раздел: (.*)\n/.exec(s);nm.textContent=m?m[1]:'Текст раздела';document.title=(m?m[1]:'Текст раздела')+' · текст';
   t.textContent=m?s.slice(m[0].length).replace(/^\n/,''):s;
   stamp.textContent='Выгружено '+new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ }
+ function ask(){
+  return new Promise(res=>{
+   if(!bc)return res('');
+   const id=Math.random().toString(36).slice(2);let done=false;
+   const h=e=>{const d=e.data||{};if(d.a==='text'&&d.id===id&&!done){done=true;bc.removeEventListener('message',h);res(d.s||'')}};
+   bc.addEventListener('message',h);bc.postMessage({q:'text',id});
+   setTimeout(()=>{if(!done){done=true;bc.removeEventListener('message',h);res('')}},2000);
+  });
+ }
+ async function pull(){
+  let s='';
+  try{const o=window.opener;if(o&&!o.closed){if(o.__zgSecText)o.__zgSecText();const b=o.document.getElementById('zg-sec-text');s=b?b.textContent:''}}catch(e){}
+  if(!s)s=await ask();
+  show(s);
  }
  pull();setInterval(pull,10000);
 })();

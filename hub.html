@@ -3866,14 +3866,13 @@ html.open body #swn{display:none!important}
 html.open body .top .biobtn:not([hidden]):not(#zg-x):not(#zg-y){margin-left:auto!important}
 html.open body .top .biobtn[hidden]+.exitbtn:not(#zg-x):not(#zg-y){margin-left:auto!important}
 html body .top #testbtn,html body .top #pfbtn,html body .top #animbtn{background:transparent!important;border-color:transparent!important;text-decoration:underline;text-underline-offset:3px;opacity:.75}
-/* Регламенты и Реестр промтов 2.0 — главные разделы. Обзор (Колонки/Бенто/Плитка): салатовая заливка без рамки, обычный шрифт, небольшая иконка в углу; в Бенто/Плитке ширина в две плитки, в Колонках двойная высота; при наведении чуть темнеет. Список и Карточки — салатовая заливка вполовину, при наведении ярче */
+/* Регламенты и Реестр промтов 2.0 — главные разделы. Обзор (Колонки/Бенто/Плитка): салатовая заливка без рамки, обычный шрифт, небольшая иконка в углу; в Бенто/Плитке ширина в две плитки, в Колонках обычный размер; при наведении чуть темнеет. Список и Карточки — салатовая заливка вполовину, при наведении ярче */
 html.zg-all .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y){background:var(--accent,#b7cd00)!important;color:#1d1d1b!important;box-shadow:none!important;position:relative}
 html.zg-all .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y):is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent,#b7cd00) 82%,#1d1d1b)!important}
 html.zg-all .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y) .zg-pico{display:block!important;position:absolute!important;right:14px!important;bottom:14px!important;top:auto!important;left:auto!important;margin:0!important;width:44px!important;height:44px!important;opacity:1!important;color:#1d1d1b!important}
 html.zg-all .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y) .zg-pico svg{width:100%;height:100%}
 html.zg-all.zg-ov-bento .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y) .zg-pico{width:30px!important;height:30px!important;bottom:10px!important}
 html.zg-all:is(.zg-ov-bento,.zg-ov-tile) .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y){grid-column:span 2!important}
-html.zg-all.zg-ov-cols .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(#zg-y){min-height:200px!important}
 /* Бенто: название группы в чёрной плашке не упирается в правый край на узком экране */
 html.zg-all.zg-ov-bento .home .gh:not(#zg-x){font-size:clamp(14px,1.55vw,21px)!important}
 html:not(.zg-all) .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x):not(:hover):not(:focus-visible){background:color-mix(in srgb,var(--accent,#b7cd00) 50%,#fff)!important}

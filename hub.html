@@ -4153,4 +4153,31 @@ setInterval(()=>scan(document,0),1500);})();
 <script>/* липкие заголовки колонок в разделах-рамках: рамка растёт по содержимому и листается вся страница, поэтому CSS sticky внутри рамки не работает — заголовок сдвигаем сами. Раздел → селектор заголовка. */
 (function(){const SEL={prompts:'.cards>.chead'};let raf=0;const bg=(d,el)=>{for(let e=el;e&&e.nodeType===1;e=e.parentElement){const c=d.defaultView.getComputedStyle(e).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c))return c}return '#fff'};function run(){raf=0;document.querySelectorAll('iframe[data-sec]').forEach(f=>{const s=SEL[f.dataset.sec];if(!s||f.offsetParent===null)return;let d;try{d=f.contentDocument}catch(e){return}if(!d)return;const ft=f.getBoundingClientRect().top;d.querySelectorAll(s).forEach(h=>{const box=h.parentElement;const r=box.getBoundingClientRect();const hh=h.offsetHeight;let y=-(ft+r.top);if(y<0||!r.height)y=0;y=Math.min(y,Math.max(0,r.height-hh-40));if(y>0){h.style.transform='translateY('+y+'px)';h.style.position='relative';h.style.zIndex='6';h.style.background=bg(d,box);h.style.boxShadow='0 6px 10px -8px rgba(0,0,0,.25)'}else if(h.style.transform){h.style.transform='';h.style.boxShadow=''}})})}function q(){if(!raf)raf=requestAnimationFrame(run)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);document.addEventListener('toggle',q,true);setInterval(q,1500)})();
 </script>
+<script id="zg-sec-text-js">
+/* Текст открытого раздела — копия в самой странице хаба (визуально скрыта). Разделы открываются во вложенном окне, и внешние помощники (например, Claude в Chrome) видят только внешнюю страницу; так текст раздела доступен им при открытом и залогиненном хабе. Ничего не отправляется наружу. */
+(function(){
+ if(document.getElementById('zg-sec-text'))return;
+ const box=document.createElement('div');box.id='zg-sec-text';box.setAttribute('role','region');box.setAttribute('aria-label','Текст открытого раздела');
+ box.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:pre-wrap;pointer-events:none';
+ document.body.appendChild(box);
+ let last='',tm=0;
+ function cur(){return [...document.querySelectorAll('#fr>iframe')].find(f=>!f.hidden&&f.offsetParent!==null)}
+ function upd(){
+  let s='';
+  try{
+   if(document.documentElement.dataset.mode!=='home'){
+    const f=cur(),d=f&&f.contentDocument;
+    if(d&&d.body){const h=(d.title||f.getAttribute('data-sec')||'').trim();s=(h?'Раздел: '+h+'\n\n':'')+d.body.innerText}
+   }
+  }catch(e){}
+  s=s.slice(0,300000);
+  if(s!==last){last=s;box.textContent=s}
+ }
+ function soon(){clearTimeout(tm);tm=setTimeout(upd,500)}
+ document.addEventListener('click',soon,true);
+ window.addEventListener('hashchange',soon);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')soon()});
+ setInterval(()=>{if(document.visibilityState==='visible')upd()},4000);
+})();
+</script>
 </body></html>

@@ -3866,6 +3866,9 @@ html.open body #swn{display:none!important}
 html.open body .top .biobtn:not([hidden]):not(#zg-x):not(#zg-y){margin-left:auto!important}
 html.open body .top .biobtn[hidden]+.exitbtn:not(#zg-x):not(#zg-y){margin-left:auto!important}
 html body .top #testbtn,html body .top #pfbtn,html body .top #animbtn{background:transparent!important;border-color:transparent!important;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+/* Регламенты и Реестр промтов 2.0 — главные разделы: в Обзоре (Колонки/Бенто/Плитка) толстая салатовая рамка внутри чёрной, в Списке и Карточках — салатовая заливка вполовину */
+html.zg-all .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x){box-shadow:inset 0 0 0 6px var(--accent,#b7cd00)!important}
+html:not(.zg-all) .home .card:is([data-go="regs"],[data-go="prompts"]):not(#zg-x){background:color-mix(in srgb,var(--accent,#b7cd00) 50%,#fff)!important}
 </style>
 <script id="zg-unify-js">
 (function(){

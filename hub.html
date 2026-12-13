@@ -4154,7 +4154,7 @@ setInterval(()=>scan(document,0),1500);})();
 (function(){const SEL={prompts:'.cards>.chead'};let raf=0;const bg=(d,el)=>{for(let e=el;e&&e.nodeType===1;e=e.parentElement){const c=d.defaultView.getComputedStyle(e).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c))return c}return '#fff'};function run(){raf=0;document.querySelectorAll('iframe[data-sec]').forEach(f=>{const s=SEL[f.dataset.sec];if(!s||f.offsetParent===null)return;let d;try{d=f.contentDocument}catch(e){return}if(!d)return;const ft=f.getBoundingClientRect().top;d.querySelectorAll(s).forEach(h=>{const box=h.parentElement;const r=box.getBoundingClientRect();const hh=h.offsetHeight;let y=-(ft+r.top);if(y<0||!r.height)y=0;y=Math.min(y,Math.max(0,r.height-hh-40));if(y>0){h.style.transform='translateY('+y+'px)';h.style.position='relative';h.style.zIndex='6';h.style.background=bg(d,box);h.style.boxShadow='0 6px 10px -8px rgba(0,0,0,.25)'}else if(h.style.transform){h.style.transform='';h.style.boxShadow=''}})})}function q(){if(!raf)raf=requestAnimationFrame(run)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);document.addEventListener('toggle',q,true);setInterval(q,1500)})();
 </script>
 <script id="zg-sec-text-js">
-/* Текст открытого раздела — копия в самой странице хаба (визуально скрыта) + кнопки «Текст ↗» и «Скопировать» в шапке рядом с «Обновления».
+/* Текст открытого раздела — копия в самой странице хаба (визуально скрыта, собирается по запросу) + кнопки «Текст ↗» и «Скопировать» в шапке рядом с «Обновления».
    Разделы открываются во вложенном окне, и внешние помощники (Claude в Chrome) их не читают. «Текст ↗» открывает text.html —
    обычную страницу без вложенных окон: она берёт текст из этой вкладки хаба (нужен вход; text.html можно открыть и прямой ссылкой — тогда она спрашивает открытую вкладку хаба), с датой выгрузки, и обновляется сама.
    Ничего не сохраняется и не отправляется наружу. */
@@ -4172,19 +4172,35 @@ setInterval(()=>scan(document,0),1500);})();
  if(ub&&ub.parentElement===top)ub.before(bar);else if(top)top.appendChild(bar);else document.body.appendChild(bar);
  let last='',tm=0;
  function cur(){return [...document.querySelectorAll('#fr>iframe')].find(f=>!f.hidden&&f.offsetParent!==null)}
+ /* текст раздела целиком: и вложенные окна внутри раздела (вкладки сводки и т.п.), и скрытые вкладки/свёрнутые блоки — чтобы помощнику не нужно было ничего переключать */
+ const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|svg|SVG|BUTTON|SELECT|OPTION)$/,BLK=/^(DIV|P|LI|UL|OL|TR|TABLE|TBODY|THEAD|SECTION|ARTICLE|HEADER|FOOTER|MAIN|NAV|ASIDE|H1|H2|H3|H4|H5|H6|DETAILS|SUMMARY|BLOCKQUOTE|PRE|DL|DT|DD|FIGURE|FORM|FIELDSET|HR|BR)$/;
+ function walk(root){
+  const out=[];
+  (function go(n,depth){
+   if(n.nodeType===3){out.push(n.data);return}
+   if(n.nodeType!==1||SKIP.test(n.tagName)||n.id==='zg-sec-text')return;
+   if(n.tagName==='IFRAME'){if(depth<4){try{const b=n.contentDocument&&n.contentDocument.body;if(b){out.push('\n');go(b,depth+1);out.push('\n')}}catch(e){}}return}
+   const blk=BLK.test(n.tagName);if(blk)out.push('\n');else if(n.tagName==='TD'||n.tagName==='TH')out.push(' \t ');
+   for(let c=n.firstChild;c;c=c.nextSibling)go(c,depth);
+   if(blk)out.push('\n');
+  })(root,0);
+  return out.join('').replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ }
  function upd(){
   let s='';
   try{
    if(document.documentElement.dataset.mode!=='home'){
     const f=cur(),d=f&&f.contentDocument;
-    if(d&&d.body){const h=(d.title||f.getAttribute('data-sec')||'').trim();s=(h?'Раздел: '+h+'\n\n':'')+d.body.innerText}
+    if(d&&d.body){const h=(d.title||f.getAttribute('data-sec')||'').trim();s=(h?'Раздел: '+h+'\n\n':'')+walk(d.body)}
    }
   }catch(e){}
-  s=s.slice(0,300000);
+  s=s.slice(0,1500000);
   if(s!==last){last=s;box.textContent=s}
   bar.hidden=!s;document.documentElement.classList.toggle('zg-sectools',!!s);
   return s;
  }
+ /* лёгкая проверка для кнопок: открыт ли раздел (полный текст собирается только по запросу) */
+ function vis(){let on=false;try{const f=document.documentElement.dataset.mode!=='home'&&cur();on=!!(f&&f.contentDocument&&f.contentDocument.body)}catch(e){}bar.hidden=!on;document.documentElement.classList.toggle('zg-sectools',on)}
  window.__zgSecText=upd;
  /* text.html, открытая отдельно (не кнопкой), просит текст по BroadcastChannel — канал виден только страницам этого же сайта */
  try{const bc=new BroadcastChannel('zg-sec-text');bc.onmessage=e=>{const q=e.data||{};if(q.q!=='text')return;const s=upd();if(s)bc.postMessage({a:'text',id:q.id,s:s})}}catch(e){}
@@ -4194,11 +4210,11 @@ setInterval(()=>scan(document,0),1500);})();
   try{await navigator.clipboard.writeText(s)}catch(_){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
   const o=b.textContent;b.textContent='Скопировано';setTimeout(()=>{b.textContent=o},1500);
  });
- function soon(){clearTimeout(tm);tm=setTimeout(upd,500)}
+ function soon(){clearTimeout(tm);tm=setTimeout(vis,500)}
  document.addEventListener('click',soon,true);
  window.addEventListener('hashchange',soon);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')soon()});
- setInterval(()=>{if(document.visibilityState==='visible')upd()},4000);
+ setInterval(()=>{if(document.visibilityState==='visible')vis()},2000);
 })();
 </script>
 </body></html>

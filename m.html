@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Встреча · Золото Групп</title>
+<style>
+:root{--ink:#1d1d1b;--mut:#6b6b66;--line:#d9d9d2;--acc:#b7cd00;--bg:#fff;--soft:#f3f5e4}
+@media (prefers-color-scheme:dark){:root{--ink:#ecece6;--mut:#a3a39b;--line:#3a3a36;--bg:#161615;--soft:#23261a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.brand{font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px}.brand span{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px}
+.meta{margin:28px 0 4px;font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1{margin:0 0 16px;font-size:28px;line-height:1.2}
+h2{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.mp{margin:10px 0}.mp b{display:block}
+.task{background:var(--soft);padding:10px 12px;margin:8px 0;border-left:3px solid var(--acc)}
+.who{display:inline-block;background:var(--ink);color:var(--bg);font:600 11px/1.6 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;padding:0 6px;margin-right:6px}
+.due{color:var(--mut);font-size:13px;white-space:nowrap}
+.bar{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 12px;cursor:pointer}button:hover{background:var(--acc);color:#1d1d1b}
+.note{color:var(--mut);font-size:13px;margin-top:36px}
+.err{margin-top:40px;padding:16px;border:1px solid var(--line)}
+</style></head><body><main>
+<div class="brand">Золото Групп<span>итоги встречи</span></div>
+<div id="app"><p class="meta">Загрузка…</p></div>
+</main>
+<script>
+(async function(){
+ const app=document.getElementById('app');
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const fail=t=>{app.innerHTML='<div class="err">'+esc(t)+'</div>'};
+ try{
+  const h=(location.hash||'').slice(1).trim();
+  if(!/^[A-Za-z0-9_-]{43}$/.test(h))return fail('Ссылка неполная. Попросите прислать её ещё раз целиком.');
+  const raw=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24);
+  const r=await fetch('m/'+hx+'.bin',{cache:'no-store'});
+  if(!r.ok)return fail('Встреча не найдена: ссылка устарела или ещё не опубликована. Попробуйте позже.');
+  const b=new Uint8Array(await r.arrayBuffer());
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))));
+  document.title=D.title+' · Золото Групп';
+  const T=[];let H='<p class="meta">'+esc(D.when)+(D.att?' · '+D.att+' уч.':'')+'</p><h1>'+esc(D.title)+'</h1><div class="bar"><button type="button" id="cp">Скопировать текст</button></div>';
+  T.push(D.title+(D.when?' — '+D.when:''));
+  const sum=Array.isArray(D.sum)?D.sum:String(D.sum||'').split(/\n+/).map(s=>s.replace(/^\s*[-—•]\s*/,'').trim()).filter(Boolean);
+  if(sum.length){H+='<h2>Итоги</h2>'+(sum.length>1?'<ul>'+sum.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p>'+esc(sum[0])+'</p>');T.push('','Итоги:',...sum.map(s=>'— '+s))}
+  if(D.mp&&D.mp.length){H+='<h2>По мастер-проектам</h2>'+D.mp.map(p=>'<div class="mp"><b>'+esc((p.n?p.n+' ':'')+p.name)+'</b><ul>'+p.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');T.push('','По мастер-проектам:');D.mp.forEach(p=>{T.push((p.n?p.n+' ':'')+p.name);p.items.forEach(x=>T.push('— '+x))})}
+  if(D.ent&&D.ent.length){H+='<h2>По направлениям</h2>'+D.ent.map(e=>'<div class="mp"><b>'+esc(e.e)+'</b><ul>'+e.items.map(([n,t])=>'<li>'+esc((n?n+' ':'')+t)+'</li>').join('')+'</ul></div>').join('');T.push('','По направлениям:');D.ent.forEach(e=>{T.push(e.e);e.items.forEach(([n,t])=>T.push('— '+(n?n+' ':'')+t))})}
+  if(D.gen&&D.gen.length){H+='<h2>Общее</h2><ul>'+D.gen.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';T.push('','Общее:',...D.gen.map(x=>'— '+x))}
+  if(D.dec&&D.dec.length){H+='<h2>Решения</h2><ul>'+D.dec.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';T.push('','Решения:',...D.dec.map(x=>'— '+x))}
+  if(D.tasks&&D.tasks.length){const ok=s=>s&&!/не назнач/i.test(s);H+='<h2>Поручения · '+D.tasks.length+'</h2>'+D.tasks.map(t=>'<div class="task">'+(ok(t.who)?'<span class="who">'+esc(t.who)+'</span>':'<span class="who">кто?</span>')+esc(t.t)+(ok(t.due)?' <span class="due">· до '+esc(t.due)+'</span>':'')+'</div>').join('');
+   T.push('','Поручения:',...D.tasks.map(t=>'— '+t.t+' — '+(ok(t.who)?t.who:'ответственный не назначен')+(ok(t.due)?', срок: '+t.due:'')))}
+  H+='<p class="note">Итоги составлены автоматически по записи встречи. Страница открывается только по этой ссылке.</p>';
+  app.innerHTML=H;
+  document.getElementById('cp').onclick=async e=>{const s=T.join('\n');try{await navigator.clipboard.writeText(s)}catch(x){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(y){}ta.remove()}e.target.textContent='Скопировано ✓';setTimeout(()=>e.target.textContent='Скопировать текст',1600)};
+ }catch(e){fail('Не удалось открыть встречу. Проверьте, что ссылка скопирована целиком.')}
+})();
+</script>
+</body></html>

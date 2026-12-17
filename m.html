@@ -19,6 +19,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 .bar{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 12px;cursor:pointer}button:hover{background:var(--acc);color:#1d1d1b}
 .note{color:var(--mut);font-size:13px;margin-top:36px}
 .err{margin-top:40px;padding:16px;border:1px solid var(--line)}
+.bar a.hb{display:inline-block;margin-left:8px;border:1px solid currentColor;padding:6px 12px;color:inherit;text-decoration:none;font-size:13px}.bar a.hb:hover{background:#b7cd00;color:#1d1d1b;border-color:#b7cd00}
 </style></head><body><main>
 <div class="brand">Золото Групп<span>итоги встречи</span></div>
 <div id="app"><p class="meta">Загрузка…</p></div>
@@ -39,7 +40,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   const D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))));
   document.title=D.title+' · Золото Групп';
-  const T=[];let H='<p class="meta">'+esc(D.when)+(D.att?' · '+D.att+' уч.':'')+'</p><h1>'+esc(D.title)+'</h1><div class="bar"><button type="button" id="cp">Скопировать текст</button></div>';
+  const T=[];let H='<p class="meta">'+esc(D.when)+(D.att?' · '+D.att+' уч.':'')+'</p><h1>'+esc(D.title)+'</h1><div class="bar"><button type="button" id="cp">Скопировать текст</button>'+(D.id?'<a class="hb" href="hub.html?meet='+encodeURIComponent(D.id)+'#svodka" target="_blank" rel="noopener" title="Расшифровка и полная карточка встречи — в хабе, вход по вашему паролю">Открыть в хабе (по паролю) ↗</a>':'')+'</div>';
   T.push(D.title+(D.when?' — '+D.when:''));
   const sum=Array.isArray(D.sum)?D.sum:String(D.sum||'').split(/\n+/).map(s=>s.replace(/^\s*[-—•]\s*/,'').trim()).filter(Boolean);
   if(sum.length){H+='<h2>Итоги</h2>'+(sum.length>1?'<ul>'+sum.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p>'+esc(sum[0])+'</p>');T.push('','Итоги:',...sum.map(s=>'— '+s))}

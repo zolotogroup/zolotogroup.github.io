@@ -3290,6 +3290,8 @@ function show(k){
    }
    if(k==='kp'&&window.__zgKpTabs) html=html.replace(/<\/body>\s*<\/html>\s*$/i,'<script>(function(t){var n=document.querySelector("nav.tabs");if(!n)return;n.querySelectorAll("[data-kp]").forEach(function(b){if(t.indexOf(b.dataset.kp)<0){var p=document.getElementById("kp-"+b.dataset.kp);if(p)p.hidden=true;b.remove();}});var f=n.querySelector("[data-kp]");if(f)f.click();if(n.querySelectorAll("[data-kp]").length<2)n.hidden=true;})('+JSON.stringify(window.__zgKpTabs)+');<\/script></body></html>');
    if(SECTION[k]) html=html.replace(/<\/body>\s*<\/html>\s*$/i,'<script>document.documentElement.classList.remove("zg-locked");window.__zgGateOK=true;if(window.__zgShowSection)window.__zgShowSection("'+SECTION[k]+'");<\/script></body></html>');
+   /* «Хроники 2.0» (17.12.2026): вкладки часов по дереву МП — только паролям с ключом hro2 (gd, projsv) */
+   if(k==='hroniki'&&PAGES.hro2){ const x=PAGES.hro2, re=/<\/body>\s*<\/html>\s*$/i; html=re.test(html)?html.replace(re,()=>x+'</body></html>'):html+x; }
    f.dataset.role=k==='week'?(window.__zgWeekRole||''):'';
    if(k==='week'&&window.__zgWeekPack&&window.__zgWeekPack.archive){
     const arch=window.__zgWeekPack.archive;
@@ -3686,7 +3688,7 @@ async function unlock(pw){
  const bgSec=n=>(window.__zgSec[n]=window.__zgSec[n]||loadSec(n, ring).catch(()=>{}));
  filesFor(AL).forEach(bgSec);
  const firstSec=(()=>{ let x=(location.hash||'').slice(1).split('/')[0]; if(x==='prompts') x='prompts_test'; else if(x==='prompts_old') x='prompts'; return PAGEOF[x]||x; })();
- await Promise.all(['svodka','sdacha','graf','upd','pf','fonts','links','srcdata','books','route','prompts_test'].filter(n=>ring[n]).map(bgSec).concat(window.__zgSec[firstSec]?[window.__zgSec[firstSec]]:[]));
+ await Promise.all(['svodka','sdacha','graf','upd','pf','fonts','links','srcdata','books','route','prompts_test','hro2'].filter(n=>ring[n]).map(bgSec).concat(window.__zgSec[firstSec]?[window.__zgSec[firstSec]]:[]));
  if(window.__zgSubsOK&&!PAGES.subs){ try{ await loadSec('subs', ring.subs?ring:await ringOf(office)); }catch(e){} }
  if(!AL||AL.indexOf(10)>=0){
  try{

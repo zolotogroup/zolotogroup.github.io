@@ -3671,6 +3671,8 @@ async function unlock(pw){
  if(ring.plan&&AL&&AL.indexOf(22)<0){ AL=AL.concat(22); MAXLVL=AL; }
  /* группа projsv: ключ «Премии и переработки» в ENCPR есть, карточки 11 в слоте нет — её сняли 04.12 */
  if(pay.g==='projsv'&&AL&&AL.indexOf(11)<0){ AL=AL.concat(11); MAXLVL=AL; }
+ /* группа projsv (директор по эффективности): рассылка — все 10 писем. Ключ week в связке есть, а карточки 3 и letters=all в слоте нет — 17.12.2026 раздел снова пропал */
+ if(pay.g==='projsv'&&ring.week){ window.__zgLetters='all'; if(AL&&AL.indexOf(3)<0){ AL=AL.concat(3); MAXLVL=AL; } }
  /* «Промпты» — карточка 5 только тем, у кого ключ prompts в связке (базовый пароль — без) */
  window.__zgOldPrompts=!!ring.prompts&&(pay.g==='gd'||pay.g==='projsv');
  if(AL){ if(ring.prompts&&AL.indexOf(5)<0) AL=AL.concat(5); if(!ring.prompts&&AL.indexOf(5)>=0) AL=AL.filter(x=>x!==5); MAXLVL=AL; }

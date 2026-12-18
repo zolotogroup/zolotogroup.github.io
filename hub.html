@@ -112,6 +112,8 @@ html.zg-all.zg-list .home .card .zg-metric i{font-size:9px!important;line-height
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m{position:relative}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric{position:absolute;right:10px;top:8px;margin:0!important;align-items:flex-end;text-align:right;max-width:46%}
 html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .t{padding-right:48%}
+html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .zg-metric i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.zg-all.zg-ov-cols.zg-list .home .card.zg-m .t{-webkit-hyphens:manual!important;hyphens:manual!important}
 html.zg-all.zg-list .home .gh{font-size:19px!important}
 
 /* Обзор: ничего не вылезает — проверено на 1150×700, 1288×700, 1440×900, 390×844 */
@@ -3050,6 +3052,7 @@ function paintMetrics(){
   if(!el){ el=document.createElement('div'); el.className='zg-metric'; (c.firstElementChild||c).appendChild(el); }
   const html='<b>'+zgEsc(x.n)+'</b><i>'+zgEsc(x.l||'')+(x.s?' · '+zgEsc(x.s):'')+'</i>';
   if(el.innerHTML!==html) el.innerHTML=html;
+  el.title=String(x.l||'')+(x.s?' · '+x.s:'');
   c.classList.add('zg-m');
   c.classList.toggle('zg-m-hot', x.tone==='hot');
  });

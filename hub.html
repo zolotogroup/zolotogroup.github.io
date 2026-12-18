@@ -4227,4 +4227,115 @@ setInterval(()=>scan(document,0),1500);})();
  setInterval(()=>{if(document.visibilityState==='visible')vis()},2000);
 })();
 </script>
+<style id="zg-updband-css">
+/* 18.12.2026: «Обновления» — крупная полоса под шапкой главной вместо салатовой кнопки; во всех видах главной и на телефоне */
+#zg-updband{display:none;margin:18px 0 6px;color:#fff;text-decoration:none;border-radius:0!important}
+html.open[data-mode="home"] #zg-updband.on{display:flex}
+#zg-updband{background:#1d1d1b;align-items:stretch;min-height:112px;box-sizing:border-box;width:100%;grid-column:1/-1}
+#zg-updband .ut{padding:20px 26px;display:flex;flex-direction:column;justify-content:center;min-width:240px;flex:0 0 auto}
+#zg-updband .ut b{font:400 36px/1 "Zoloto Display","Stratos",sans-serif;color:#b7cd00;letter-spacing:.01em}
+#zg-updband .ut span{font:400 12px "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;color:#fff;opacity:.75}
+#zg-updband .ui{flex:1 1 0;min-width:0;border-left:1px solid #3a3a38;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
+#zg-updband .ui .h{display:flex;align-items:baseline;gap:10px}
+#zg-updband .ui .h b{font:400 34px/1 "Zoloto Display","Stratos",sans-serif;color:#b7cd00}
+#zg-updband .ui .h span{font:400 12px "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.85}
+#zg-updband .ui i{font:400 15px/1.3 "Stratos",sans-serif;font-style:normal;color:#fff;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#zg-updband .ui.z b{color:#fff;opacity:.35}
+#zg-updband .ui.z i{opacity:.55}
+#zg-updband .ug{background:#b7cd00;color:#1d1d1b;font:400 19px "Stratos",sans-serif;padding:0 28px;display:flex;align-items:center;white-space:nowrap;flex:0 0 auto}
+#zg-updband:hover .ug{background:#fff}
+#zg-updband.read{min-height:0;background:transparent;color:#1d1d1b;border:1px solid #1d1d1b}
+#zg-updband.read .ut{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:14px;padding:12px 22px;min-width:0;flex:1}
+#zg-updband.read .ut b{font-size:20px;color:#1d1d1b}
+#zg-updband.read .ut span{color:#1d1d1b;margin:0}
+#zg-updband.read .ui{display:none}
+#zg-updband.read .ug{background:transparent;border-left:1px solid #1d1d1b;font-size:16px;padding:0 22px}
+#zg-updband.read:hover .ug{background:#b7cd00}
+@media (max-width:760px){
+ #zg-updband{flex-direction:column}
+ #zg-updband .ut{padding:16px 18px}
+ #zg-updband .ut b{font-size:28px}
+ #zg-updband .ui{border-left:0;border-top:1px solid #3a3a38;padding:12px 18px}
+ #zg-updband .ug{padding:14px 18px;justify-content:center}
+ #zg-updband.read{flex-direction:row}
+ #zg-updband.read .ut span{display:none}
+}
+</style>
+<script id="zg-updband-js">
+(function(){
+  var KEY='zg-upd-seen', SRC='https://zolotogroup.github.io/osen-2026.html', regs=null, regsAsked=false, data=null;
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  /* что уже видел этот браузер: {d: дата последнего открытия «Обновлений», k: ключи показанных пунктов}; до первого открытия — новое за 14 дней */
+  function store(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){} return o&&o.d?o:null;}
+  function seen(){var o=store();if(o)return o.d;var d=new Date();d.setDate(d.getDate()-14);return iso(d);}
+  function known(){var o=store();return o&&o.k?o.k:null;}
+  var pend=0;
+  function mark(){ if(!upd()){ pend=1; return; } pend=0; try{var c=collect(true);localStorage.setItem(KEY,JSON.stringify({d:iso(new Date()),k:c.keys}));}catch(e){} }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function dmy(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'.'+m[2]:s;}
+  function dayOf(v){v=String(v||'');var m=/(\d{4})-(\d{2})-(\d{2})/.exec(v);if(m)return m[0];m=/(\d{2})\.(\d{2})\.(\d{4})/.exec(v);if(m)return m[3]+'-'+m[2]+'-'+m[1];m=/(\d{2})-(\d{2})-(\d{4})/.exec(v);return m?m[3]+'-'+m[2]+'-'+m[1]:'';}
+  function monday(s){var p=s.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
+  function upd(){
+    if(data) return data;
+    try{ if(typeof PAGES==='undefined'||!PAGES||!PAGES.upd) return null;
+      var m=/const UPD=(\{[\s\S]*?\});\s*const esc/.exec(PAGES.upd); if(!m) return null; data=JSON.parse(m[1]); }catch(e){ return null; }
+    return data;
+  }
+  function askRegs(){
+    if(regsAsked) return; regsAsked=true;
+    fetch(SRC,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+      var d=new DOMParser().parseFromString(t,'text/html'), now=new Date(), L=[];
+      d.querySelectorAll('.it').forEach(function(it){var w=it.querySelector('.w'),h=it.querySelector('h3');if(!w||!h)return;var m=w.textContent.trim().match(/^(\d{2})\.(\d{2})$/);if(!m)return;
+        var x=new Date(now.getFullYear(),+m[2]-1,+m[1]);if(x>now)x.setFullYear(x.getFullYear()-1);L.push({d:iso(x),t:h.textContent.replace(/\s+/g,' ').replace(/^новое\s*/,'').trim()});});
+      L.sort(function(a,b){return a.d<b.d?1:-1;}); regs=L; if(/^#upd/.test(location.hash)) mark(); paint();
+    }).catch(function(){regs=[];paint();});
+  }
+  function collect(all){
+    var U=upd(), s=seen(), K=known(), ks={}, out={s:s,r:{n:0,t:''},h:{n:0,t:''},p:{n:0,t:''},last:'',keys:[]};
+    if(K) K.forEach(function(k){ks[k]=1;});
+    function isNew(key,d){ out.keys.push(key); if(all) return false; return K ? !ks[key] : d>s; }
+    if(regs){ regs.forEach(function(x){ if(isNew('r:'+x.d+':'+x.t,x.d)){ if(!out.r.n) out.r.t=x.t; out.r.n++; } }); if(!out.r.t&&regs[0]) out.r.t=regs[0].t; if(regs[0]&&regs[0].d>out.last) out.last=regs[0].d; }
+    if(U){
+      var W=(U.hub||[]).slice().sort(function(a,b){return a.w<b.w?1:-1;});
+      W.forEach(function(w){ (w.items||[]).forEach(function(i){ if(isNew('h:'+i.t, w.w>=s?'9999':w.w)){ if(!out.h.n) out.h.t=i.t; out.h.n++; } }); });
+      if(!out.h.t) out.h.t=(((W[0]||{}).items||[])[0]||{}).t||''; if(W[0]&&W[0].w>out.last) out.last=W[0].w;
+      var P=(U.pf||[]).map(function(x){return {d:dayOf(x.d),t:x.gt||x.sum||'',g:(x.g!=null&&x.g!=='')?'g'+x.g+':'+(x.gt||''):'k'+x.k};}).sort(function(a,b){return a.d<b.d?1:-1;});
+      var gs={}; P.forEach(function(x){ if(gs[x.g]) return; gs[x.g]=1; if(isNew('p:'+x.g,x.d)){ if(!out.p.n) out.p.t=x.t; out.p.n++; } });
+      if(!out.p.t&&P[0]) out.p.t=P[0].t; if(P[0]&&P[0].d>out.last) out.last=P[0].d;
+    }
+    return out;
+  }
+  function band(){
+    var b=document.getElementById('zg-updband'); if(b) return b;
+    var home=document.querySelector('section.home'); if(!home) return null;
+    b=document.createElement('a'); b.id='zg-updband'; b.href='#upd'; b.setAttribute('aria-label','Обновления: регламенты, хаб, ПланФикс');
+    var hd=home.querySelector(':scope > .hd'); if(hd&&hd.nextSibling) home.insertBefore(b,hd.nextSibling); else home.insertBefore(b,home.firstChild);
+    return b;
+  }
+  function hideBtn(){ var x=document.getElementById('updbtn'); if(x&&!x.dataset.zgHid){ x.dataset.zgHid='1'; x.hidden=true; x.style.setProperty('display','none','important'); } }
+  var sig='';
+  function paint(){
+    hideBtn();
+    var U=upd(); if(!U) return;
+    if(pend&&/^#upd/.test(location.hash)) mark();
+    askRegs();
+    var b=band(); if(!b) return;
+    var c=collect(), tot=c.r.n+c.h.n+c.p.n;
+    var html;
+    if(!tot){
+      html='<span class="ut"><b>Обновления</b><span>всё прочитано'+(c.last?' · последнее '+esc(dmy(c.last)):'')+'</span></span><span class="ug">Открыть →</span>';
+    } else {
+      var col=function(n,k,t){return '<span class="ui'+(n?'':' z')+'"><span class="h"><b>'+(n||'—')+'</b><span>'+k+'</span></span><i>'+esc(n?t:'нового нет')+'</i></span>';};
+      html='<span class="ut"><b>Обновления</b><span>новое с '+esc(dmy(c.s))+' · для вас</span></span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
+    }
+    var s2=html+(tot?'1':'0');
+    if(s2!==sig){ sig=s2; b.innerHTML=html; b.classList.toggle('read',!tot); }
+    b.classList.add('on');
+  }
+  window.addEventListener('hashchange',function(){ if(/^#upd/.test(location.hash)){ mark(); sig=''; setTimeout(paint,50); } });
+  if(/^#upd/.test(location.hash)) mark();
+  paint(); setInterval(paint, 2000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ sig=''; paint(); } });
+})();
+</script>
 </body></html>

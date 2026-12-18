@@ -4251,6 +4251,16 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zg-updband.read .ui{display:none}
 #zg-updband.read .ug{background:transparent;border-left:1px solid #1d1d1b;font-size:16px;padding:0 22px}
 #zg-updband.read:hover .ug{background:#b7cd00}
+#zg-updband{position:relative}
+#zg-updband .ut .q{border-bottom:1px dotted rgba(255,255,255,.6);cursor:help}
+#zg-updband.read .ut .q{border-bottom-color:rgba(29,29,27,.5)}
+#zg-updband .tip{display:none;position:absolute;left:26px;top:calc(100% + 10px);z-index:30;width:340px;max-width:calc(100vw - 60px);background:#fff;color:#1d1d1b;border:1px solid #1d1d1b;padding:14px 16px 16px;box-shadow:6px 6px 0 #1d1d1b;text-transform:none;letter-spacing:0;cursor:default}
+#zg-updband .tip:before{content:"";position:absolute;left:22px;top:-7px;width:12px;height:12px;background:#fff;border-left:1px solid #1d1d1b;border-top:1px solid #1d1d1b;transform:rotate(45deg)}
+#zg-updband .tip .k{font:400 11px "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7;color:#1d1d1b}
+#zg-updband .tip .p{font:400 15px/1.35 "Stratos",sans-serif;margin:8px 0 0;color:#1d1d1b}
+#zg-updband .tip strong{font-weight:600}
+#zg-updband .ut .q:hover~.tip,#zg-updband.tipon .tip{display:block}
+@media (max-width:760px){#zg-updband .tip{left:12px;width:auto;right:12px}}
 @media (max-width:760px){
  #zg-updband{flex-direction:column}
  #zg-updband .ut{padding:16px 18px}
@@ -4313,6 +4323,8 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
     return b;
   }
   function hideBtn(){ var x=document.getElementById('updbtn'); if(x&&!x.dataset.zgHid){ x.dataset.zgHid='1'; x.hidden=true; x.style.setProperty('display','none','important'); } }
+  function tip(c){ var o=store(); return '<div class="tip" role="tooltip"><div class="k">Как считается новое</div>'+(o?'<div class="p">Числа — то, что появилось <strong>после '+esc(dmy(c.s))+'</strong>, когда вы последний раз открывали «Обновления» в этом браузере.</div>':'<div class="p">Вы ещё не открывали «Обновления» в этом браузере, поэтому показываем новое <strong>за последние 2 недели</strong>.</div>')+'<div class="p">Откроете раздел — счётчики обнулятся. Числа обновляются каждые 2 часа в рабочее время и при каждом открытии хаба.</div></div>'; }
+  document.addEventListener('click',function(e){ var q=e.target.closest&&e.target.closest('#zg-updband .q'); var b=document.getElementById('zg-updband'); if(e.target.closest&&e.target.closest('#zg-updband .tip')){ e.preventDefault(); return; } if(q&&b){ e.preventDefault(); e.stopPropagation(); b.classList.toggle('tipon'); return; } if(b&&b.classList.contains('tipon')&&!(e.target.closest&&e.target.closest('#zg-updband .tip'))) b.classList.remove('tipon'); }, true);
   var sig='';
   function paint(){
     hideBtn();
@@ -4323,10 +4335,10 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
     var c=collect(), tot=c.r.n+c.h.n+c.p.n;
     var html;
     if(!tot){
-      html='<span class="ut"><b>Обновления</b><span>всё прочитано'+(c.last?' · последнее '+esc(dmy(c.last)):'')+'</span></span><span class="ug">Открыть →</span>';
+      html='<span class="ut"><b>Обновления</b><span class="q">всё прочитано'+(c.last?' · последнее '+esc(dmy(c.last)):'')+'</span>'+tip(c)+'</span><span class="ug">Открыть →</span>';
     } else {
       var col=function(n,k,t){return '<span class="ui'+(n?'':' z')+'"><span class="h"><b>'+(n||'—')+'</b><span>'+k+'</span></span><i>'+esc(n?t:'нового нет')+'</i></span>';};
-      html='<span class="ut"><b>Обновления</b><span>'+(store()?'новое с '+esc(dmy(c.s))+' — с вашего прошлого захода':'новое за 2 недели')+'</span></span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
+      html='<span class="ut"><b>Обновления</b><span class="q">'+(store()?'новое с '+esc(dmy(c.s)):'новое за 2 недели')+'</span>'+tip(c)+'</span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
     }
     var s2=html+(tot?'1':'0');
     if(s2!==sig){ sig=s2; b.innerHTML=html; b.classList.toggle('read',!tot); }

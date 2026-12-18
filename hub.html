@@ -4232,8 +4232,8 @@ setInterval(()=>scan(document,0),1500);})();
 #zg-updband{display:none;margin:18px 0 6px;color:#fff;text-decoration:none;border-radius:0!important}
 html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zg-updband{background:#1d1d1b;align-items:stretch;min-height:112px;box-sizing:border-box;width:100%;grid-column:1/-1}
-#zg-updband .ut{padding:20px 26px;display:flex;flex-direction:column;justify-content:center;min-width:240px;flex:0 0 auto}
-#zg-updband .ut b{font:400 36px/1 "Zoloto Display","Stratos",sans-serif;color:#b7cd00;letter-spacing:.01em}
+#zg-updband .ut{padding:20px 26px;display:flex;flex-direction:column;justify-content:center;min-width:0;flex:0 1 auto}
+#zg-updband .ut b{font:400 clamp(22px,2.6vw,36px)/1 "Zoloto Display","Stratos",sans-serif;color:#b7cd00;letter-spacing:.01em;white-space:nowrap}
 #zg-updband .ut span{font:400 12px "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;color:#fff;opacity:.75}
 #zg-updband .ui{flex:1 1 0;min-width:0;border-left:1px solid #3a3a38;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
 #zg-updband .ui .h{display:flex;align-items:baseline;gap:10px}
@@ -4326,7 +4326,7 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
       html='<span class="ut"><b>Обновления</b><span>всё прочитано'+(c.last?' · последнее '+esc(dmy(c.last)):'')+'</span></span><span class="ug">Открыть →</span>';
     } else {
       var col=function(n,k,t){return '<span class="ui'+(n?'':' z')+'"><span class="h"><b>'+(n||'—')+'</b><span>'+k+'</span></span><i>'+esc(n?t:'нового нет')+'</i></span>';};
-      html='<span class="ut"><b>Обновления</b><span>новое с '+esc(dmy(c.s))+' · для вас</span></span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
+      html='<span class="ut"><b>Обновления</b><span>'+(store()?'новое с '+esc(dmy(c.s))+' — с вашего прошлого захода':'новое за 2 недели')+'</span></span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
     }
     var s2=html+(tot?'1':'0');
     if(s2!==sig){ sig=s2; b.innerHTML=html; b.classList.toggle('read',!tot); }

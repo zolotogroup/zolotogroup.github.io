@@ -4611,6 +4611,16 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
  var tb=document.createElement("div");tb.id="zgThBtn";tb.setAttribute("role","group");tb.setAttribute("aria-label","Тема хаба");
  tb.innerHTML=TH.map(function(k){return '<button type="button" data-th="'+k+'" title="Тема: '+TN[k]+'" aria-label="Тема: '+TN[k]+'">'+TI[k]+'</button>';}).join("");
  var GB={light:["#f3f3f1","#1d1d1b"],dark:["#1d1d1b","#ecece8"]};
+ /* zg-noflash 19.12.2026: тема, скрытие старых переключателей и шрифты — в HTML раздела ещё до первой отрисовки (не мигает тёмным и другим шрифтом) */
+ (function(){try{var P=HTMLIFrameElement.prototype,D=Object.getOwnPropertyDescriptor(P,"srcdoc");if(!D||!D.set||P.__zgNoFlash)return;P.__zgNoFlash=1;
+  function inj(h){try{h=String(h);if(h.indexOf("zg-noflash")>=0)return h;var e=thEff(),fe=e==="dark"?"dark":"light",g=GB[e]||null;
+   h=h.replace(/font-display\s*:\s*swap/gi,"font-display:block");
+   h=h.replace(/<html([^>]*)>/i,function(m,a){return /data-theme=/.test(a)?m.replace(/data-theme="[^"]*"/,'data-theme="'+fe+'"'):"<html"+a+' data-theme="'+fe+'" style="color-scheme:'+fe+'">';});
+   var css='<style id="zg-noflash">.zg-modebox .zg-mode,.zg-modebox .zg-picks{display:none!important}'+(g?'html,body{background:'+g[0]+'!important;color:'+g[1]+'!important}':'')+'</style>';
+   if(/<head[^>]*>/i.test(h))h=h.replace(/<head([^>]*)>/i,'<head$1>'+css);else h=css+h;return h;}catch(x){return h;}}
+  Object.defineProperty(P,"srcdoc",{configurable:true,enumerable:D.enumerable,get:D.get,set:function(v){return D.set.call(this,inj(v));}});
+  var SA=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(this instanceof HTMLIFrameElement&&String(n).toLowerCase()==="srcdoc")v=inj(v);return SA.call(this,n,v);};
+ }catch(e){}})();
  function thApply(){var m=thGet(),e=thEff(),R=document.documentElement,fe=e==="dark"?"dark":"light";if(R.dataset.zgt!==e)R.dataset.zgt=e;
   [].forEach.call(tb.children,function(b){var on=b.dataset.th===m;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");}});
   (function walk(doc,dep){if(dep>3)return;[].forEach.call(doc.querySelectorAll("iframe"),function(f){try{var x=f.contentDocument,r=x&&x.documentElement;if(!r)return;if(r.getAttribute("data-theme")!==fe){r.setAttribute("data-theme",fe);r.style.colorScheme=fe;}

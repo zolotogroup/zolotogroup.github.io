@@ -4381,6 +4381,15 @@ html.open .top :is(#zgPfBtn,#zgThBtn).inbar:hover{background:var(--on,#1d1d1b);c
 @media(min-width:761px){html.open body .top #zgThBtn.inbar{margin-left:-14px!important}}
 @media(max-width:760px){html.open .top #zgThBtn.inbar.mob{height:44px;min-width:44px;padding:0;font-size:20px;border-width:1px;margin-left:auto!important}html.open .top #zgThBtn.inbar.mob~#zgPfBtn.mob{margin-left:0!important}}
 /* тёмная тема хаба: фон и текст шапки/главной; разделы получают data-theme="dark" */
+html[data-zgt="light"]{--ground:#f3f3f1!important;--on:#1d1d1b!important;color-scheme:light}
+html[data-zgt="light"] body{background:#f3f3f1!important}
+html body #zgThBtn:not(#zg-x){padding:0!important;gap:0;border:1px solid var(--on,#1d1d1b);background:transparent!important;align-items:stretch}
+#zgThBtn button{all:unset;box-sizing:border-box;width:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;line-height:1;color:var(--on,#1d1d1b);border-left:1px solid var(--on,#1d1d1b)}
+#zgThBtn button:first-child{border-left:0}
+#zgThBtn button.on{background:var(--on,#1d1d1b);color:var(--ground,#fff)}
+#zgThBtn button:not(.on):hover{background:rgba(127,127,127,.18)}
+#zgThBtn button:focus-visible{outline:2px solid var(--on,#1d1d1b);outline-offset:-3px}
+@media(max-width:760px){#zgThBtn button{width:30px;font-size:14px}html.open .top #zgThBtn.inbar.mob{min-width:0!important}}
 html[data-zgt="dark"]{--ground:#1d1d1b!important;--on:#fff!important;color-scheme:dark}
 html[data-zgt="dark"] body{background:#1d1d1b!important}
 @media(max-width:760px){html.open body .top>:is(#zgPfBtn,#zgThBtn).inbar.mob:not(#zg-a):not(#zg-b):not(#zg-c){display:inline-flex!important}}
@@ -4484,16 +4493,19 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
  var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
  btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
- var TH=["light","dark","time"],TI={light:"☀",dark:"☾",time:"◐"},TN={light:"Светлая",dark:"Тёмная",time:"По времени"};
- function thGet(){try{var m=localStorage.getItem("zgTheme");return TH.indexOf(m)>=0?m:"light";}catch(e){return "light";}}
+ var TH=["color","light","dark","time"],TI={color:"■",light:"☀",dark:"☾",time:"◐"},TN={color:"Цвет раздела (как раньше)",light:"Белая",dark:"Чёрная",time:"По времени: днём белая, с 20:00 до 08:00 чёрная"};
+ function thGet(){try{var m=localStorage.getItem("zgTheme");return TH.indexOf(m)>=0?m:"color";}catch(e){return "color";}}
  function thEff(){var m=thGet();if(m==="time"){var h=new Date().getHours();return h>=8&&h<20?"light":"dark";}return m;}
- var tb=document.createElement("button");tb.id="zgThBtn";tb.type="button";
- function thApply(){var m=thGet(),e=thEff(),R=document.documentElement;if(R.dataset.zgt!==e)R.dataset.zgt=e;
-  var lab=tb.classList.contains("mob")?TI[m]:TI[m]+" "+TN[m];if(tb.textContent!==lab)tb.textContent=lab;
-  tb.title="Тема хаба: "+TN[m].toLowerCase()+(m==="time"?" — с 08:00 до 20:00 светлая, вечером и ночью тёмная (сейчас "+(e==="dark"?"тёмная":"светлая")+")":"")+". Нажмите, чтобы сменить.";
-  (function walk(doc,dep){if(dep>3)return;[].forEach.call(doc.querySelectorAll("iframe"),function(f){try{var x=f.contentDocument,r=x&&x.documentElement;if(!r)return;if(r.getAttribute("data-theme")!==e){r.setAttribute("data-theme",e);r.style.colorScheme=e;}walk(x,dep+1);}catch(err){}});})(document,0);
+ var tb=document.createElement("div");tb.id="zgThBtn";tb.setAttribute("role","group");tb.setAttribute("aria-label","Тема хаба");
+ tb.innerHTML=TH.map(function(k){return '<button type="button" data-th="'+k+'" title="Тема: '+TN[k]+'" aria-label="Тема: '+TN[k]+'">'+TI[k]+'</button>';}).join("");
+ var GB={light:["#f3f3f1","#1d1d1b"],dark:["#1d1d1b","#ecece8"]};
+ function thApply(){var m=thGet(),e=thEff(),R=document.documentElement,fe=e==="dark"?"dark":"light";if(R.dataset.zgt!==e)R.dataset.zgt=e;
+  [].forEach.call(tb.children,function(b){var on=b.dataset.th===m;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");}});
+  (function walk(doc,dep){if(dep>3)return;[].forEach.call(doc.querySelectorAll("iframe"),function(f){try{var x=f.contentDocument,r=x&&x.documentElement;if(!r)return;if(r.getAttribute("data-theme")!==fe){r.setAttribute("data-theme",fe);r.style.colorScheme=fe;}
+   if(dep===0&&x.body){var g=GB[e]||null,s=g?g.join(","):"";if((x.body.dataset.zgg||"")!==s){x.body.dataset.zgg=s;if(g){x.body.style.setProperty("background",g[0],"important");x.body.style.setProperty("color",g[1],"important");}else{x.body.style.removeProperty("background");x.body.style.removeProperty("color");}}}
+   walk(x,dep+1);}catch(err){}});})(document,0);
  }
- tb.addEventListener("click",function(){var m=TH[(TH.indexOf(thGet())+1)%TH.length];try{localStorage.setItem("zgTheme",m);}catch(e){}thApply();});
+ tb.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("button[data-th]");if(!b)return;try{localStorage.setItem("zgTheme",b.dataset.th);}catch(e){}thApply();});
  function vis(e){return !!e&&getComputedStyle(e).display!=="none"&&!!e.getClientRects().length;}
  function cluster(top,ex,r){var L=r.left,ch=true,els=[].slice.call(top.querySelectorAll("button,a,[role=button]")).filter(function(e){return e!==ex&&e!==btn&&e!==tb&&vis(e);}).map(function(e){return e.getBoundingClientRect();}).filter(function(q){return q.width>4&&q.bottom>r.top+2&&q.top<r.bottom-2;});
   while(ch){ch=false;for(var i=0;i<els.length;i++){var q=els[i];if(q.left<L-1&&q.right<=L+1&&q.right>=L-30){L=q.left;ch=true;}}}return L;}

@@ -4359,6 +4359,9 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zgPfBtn{position:fixed;z-index:40;display:none;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:2px solid #1d1d1b;background:transparent;color:#1d1d1b;font:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}
 #zgPfBtn:hover{background:#1d1d1b;color:#fff}html.open #zgPfBtn{display:flex}
 #zgPfBtn.fx{position:fixed;left:auto;right:12px;bottom:12px;top:auto;height:44px;background:#fff}
+html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;align-self:center;margin:0}
+@media(min-width:761px){html.open body .top #zgPfBtn.inbar{margin-left:-14px!important}}
+@media(max-width:760px){html.open .top #zgPfBtn.inbar.mob{height:44px;padding:0 10px;font-size:15px;border-width:1px;margin-left:auto!important}html.open .top #zgPfBtn.inbar.mob~#menubtn{margin-left:0!important}html.open body .top #headmenu .exitbtn:not(#zg-x){grid-column:1/-1!important}}
 #zgPf{position:fixed;inset:0;z-index:9999;background:rgba(29,29,27,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
 #zgPf.on{display:flex}#zgPf *{box-sizing:border-box}
 #zgPf .md{background:#fff;width:100%;max-width:1180px;border:1px solid #1d1d1b;display:grid;grid-template-columns:1fr 420px;font:300 15px/1.45 Stratos,-apple-system,Arial,sans-serif;color:#1d1d1b}
@@ -4439,6 +4442,8 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
    +'<p class="sm2">Тег пишется по-английски (#'+tag+') — по нему @planfix_bot понимает, что это «'+E(tn(tag))+'». Остальное — по-русски.</p>';
  }
  box.addEventListener("input",build);
+ box.addEventListener("click",function(e){var t=e.target;if(t&&t.type==="date"&&t.showPicker){try{t.showPicker();}catch(x){}}});
+ box.addEventListener("change",function(e){var t=e.target;if(t&&t.type==="date"&&t.value){t.blur();build();}});
  box.addEventListener("click",function(e){
   if(e.target===box||e.target.closest("[data-x]")){box.classList.remove("on");return;}
   var c=e.target.closest(".ch");if(c){tag=c.dataset.t;[].forEach.call(box.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",b===c);});build();return;}
@@ -4451,14 +4456,17 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
  document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
  var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
  btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
+ function vis(e){return !!e&&getComputedStyle(e).display!=="none"&&!!e.getClientRects().length;}
  function place(){
-  var ex=document.getElementById("exitbtn"),r=ex&&ex.getBoundingClientRect();
-  if(!r||!r.width||!r.height){btn.classList.add("fx");btn.style.left=btn.style.top=btn.style.height="";return;}
-  btn.classList.remove("fx");var cs=getComputedStyle(ex);
-  btn.style.height=r.height+"px";btn.style.fontSize=cs.fontSize;btn.style.fontFamily=cs.fontFamily;btn.style.borderWidth=cs.borderTopWidth;
-  btn.style.top=r.top+"px";btn.style.left=(r.left-btn.offsetWidth-10)+"px";
+  var top=document.querySelector(".top"),mb=document.getElementById("menubtn"),ex=document.getElementById("exitbtn"),ref=null,mob=false;
+  if(top&&vis(mb)&&mb.parentNode===top){ref=mb;mob=true;}else if(top&&vis(ex)&&ex.parentNode===top){ref=ex;}
+  if(!ref){btn.classList.remove("inbar");btn.classList.add("fx");btn.style.order="";if(btn.parentNode!==document.body)document.body.appendChild(btn);return;}
+  btn.classList.remove("fx");btn.classList.add("inbar");btn.classList.toggle("mob",mob);
+  if(btn.nextSibling!==ref)ref.parentNode.insertBefore(btn,ref);
+  btn.style.order=getComputedStyle(ref).order;
+  if(!mob){var cs=getComputedStyle(ex);btn.style.height=ex.offsetHeight+"px";btn.style.fontSize=cs.fontSize;btn.style.fontFamily=cs.fontFamily;}else{btn.style.height=btn.style.fontSize=btn.style.fontFamily="";}
  }
- function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);place();setInterval(place,700);window.addEventListener("resize",place);window.addEventListener("scroll",place,{passive:true});}
+ function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);place();setInterval(place,1000);window.addEventListener("resize",place);}
  init();
 })();
 </script>

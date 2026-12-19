@@ -4359,6 +4359,15 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zgPfBtn{position:fixed;z-index:40;display:none;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:2px solid #1d1d1b;background:transparent;color:#1d1d1b;font:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}
 #zgPfBtn:hover{background:#1d1d1b;color:#fff}html.open #zgPfBtn{display:flex}
 #zgPfBtn.fx{position:fixed;left:auto;right:12px;bottom:12px;top:auto;height:44px;background:#fff}
+#zgThBtn{display:none;align-items:center;justify-content:center;box-sizing:border-box;border:2px solid #1d1d1b;background:transparent;color:#1d1d1b;font:inherit;cursor:pointer;padding:0 12px;white-space:nowrap}
+html.open .top #zgThBtn.inbar{display:inline-flex;flex:0 0 auto;align-self:center;margin:0}
+html.open .top :is(#zgPfBtn,#zgThBtn).inbar{border-color:var(--on,#1d1d1b);color:var(--on,#1d1d1b)}
+html.open .top :is(#zgPfBtn,#zgThBtn).inbar:hover{background:var(--on,#1d1d1b);color:var(--ground,#fff)}
+@media(min-width:761px){html.open body .top #zgThBtn.inbar{margin-left:-14px!important}}
+@media(max-width:760px){html.open .top #zgThBtn.inbar.mob{height:44px;min-width:44px;padding:0;font-size:20px;border-width:1px;margin-left:auto!important}html.open .top #zgThBtn.inbar.mob~#zgPfBtn.mob{margin-left:0!important}}
+/* тёмная тема хаба: фон и текст шапки/главной; разделы получают data-theme="dark" */
+html[data-zgt="dark"]{--ground:#1d1d1b!important;--on:#fff!important;color-scheme:dark}
+html[data-zgt="dark"] body{background:#1d1d1b!important}
 html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;align-self:center;margin:0}
 @media(min-width:761px){html.open body .top #zgPfBtn.inbar{margin-left:-14px!important}}
 @media(max-width:760px){html.open .top #zgPfBtn.inbar.mob{height:44px;padding:0 10px;font-size:15px;border-width:1px;margin-left:auto!important}html.open .top #zgPfBtn.inbar.mob~#menubtn{margin-left:0!important}html.open body .top #headmenu .exitbtn:not(#zg-x){grid-column:1/-1!important}}
@@ -4456,17 +4465,28 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
  var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
  btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
+ var TH=["light","dark","time"],TI={light:"☀",dark:"☾",time:"◐"},TN={light:"Светлая",dark:"Тёмная",time:"По времени"};
+ function thGet(){try{var m=localStorage.getItem("zgTheme");return TH.indexOf(m)>=0?m:"light";}catch(e){return "light";}}
+ function thEff(){var m=thGet();if(m==="time"){var h=new Date().getHours();return h>=8&&h<20?"light":"dark";}return m;}
+ var tb=document.createElement("button");tb.id="zgThBtn";tb.type="button";
+ function thApply(){var m=thGet(),e=thEff(),R=document.documentElement;if(R.dataset.zgt!==e)R.dataset.zgt=e;
+  var lab=tb.classList.contains("mob")?TI[m]:TI[m]+" "+TN[m];if(tb.textContent!==lab)tb.textContent=lab;
+  tb.title="Тема хаба: "+TN[m].toLowerCase()+(m==="time"?" — с 08:00 до 20:00 светлая, вечером и ночью тёмная (сейчас "+(e==="dark"?"тёмная":"светлая")+")":"")+". Нажмите, чтобы сменить.";
+  (function walk(doc,dep){if(dep>3)return;[].forEach.call(doc.querySelectorAll("iframe"),function(f){try{var x=f.contentDocument,r=x&&x.documentElement;if(!r)return;if(r.getAttribute("data-theme")!==e){r.setAttribute("data-theme",e);r.style.colorScheme=e;}walk(x,dep+1);}catch(err){}});})(document,0);
+ }
+ tb.addEventListener("click",function(){var m=TH[(TH.indexOf(thGet())+1)%TH.length];try{localStorage.setItem("zgTheme",m);}catch(e){}thApply();});
  function vis(e){return !!e&&getComputedStyle(e).display!=="none"&&!!e.getClientRects().length;}
  function place(){
   var top=document.querySelector(".top"),mb=document.getElementById("menubtn"),ex=document.getElementById("exitbtn"),ref=null,mob=false;
   if(top&&vis(mb)&&mb.parentNode===top){ref=mb;mob=true;}else if(top&&vis(ex)&&ex.parentNode===top){ref=ex;}
-  if(!ref){btn.classList.remove("inbar");btn.classList.add("fx");btn.style.order="";if(btn.parentNode!==document.body)document.body.appendChild(btn);return;}
+  if(!ref){btn.classList.remove("inbar");btn.classList.add("fx");btn.style.order="";if(btn.parentNode!==document.body)document.body.appendChild(btn);tb.classList.remove("inbar");return;}
   btn.classList.remove("fx");btn.classList.add("inbar");btn.classList.toggle("mob",mob);
   if(btn.nextSibling!==ref)ref.parentNode.insertBefore(btn,ref);
   btn.style.order=getComputedStyle(ref).order;
+  tb.classList.add("inbar");tb.classList.toggle("mob",mob);if(tb.nextSibling!==btn)ref.parentNode.insertBefore(tb,btn);tb.style.order=btn.style.order;tb.style.height=btn.style.height;tb.style.fontSize=btn.style.fontSize;tb.style.fontFamily=btn.style.fontFamily;
   if(!mob){var cs=getComputedStyle(ex);btn.style.height=ex.offsetHeight+"px";btn.style.fontSize=cs.fontSize;btn.style.fontFamily=cs.fontFamily;}else{btn.style.height=btn.style.fontSize=btn.style.fontFamily="";}
  }
- function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);place();setInterval(place,1000);window.addEventListener("resize",place);}
+ function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){place();thApply();},1000);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}
  init();
 })();
 </script>

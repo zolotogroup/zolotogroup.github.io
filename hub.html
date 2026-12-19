@@ -4485,6 +4485,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
 #zgPf .pg{display:inline-block;background:#2f7fd6;color:#fff;font-size:11px;padding:1px 7px;margin-right:6px;border-radius:3px}#zgPf .pl{display:inline-block;min-width:88px;color:#6f6f6c;font-size:12px}#zgPf .sm2{font-size:11px;color:#6f6f6c;margin:8px 0 0}
 @media(max-width:860px){#zgPf .md{grid-template-columns:1fr}#zgPf .fm{border-right:0;border-bottom:1px solid #1d1d1b}#zgPf .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#zgPf .st{grid-template-columns:18px 1fr 130px 22px}}
 /* zg-pf-tight 19.12.2026: окно «ПФ» ещё компактнее */
+html body #zgPf .pf2f b.pf2need{color:#e53935}
 html body #zgPf .md{max-width:920px;font-size:13px}
 html body #zgPf .hd{padding:6px 14px!important}html body #zgPf .hd b{font-size:15px!important}
 html body #zgPf .fm,html body #zgPf .rt{padding:8px 12px!important}
@@ -4565,7 +4566,7 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
   if(v==="task"){
    pfHtml=acts+'<div class="pf2bc">'+(ch?E(ch.t)+" · Хроника проекта":"Проект · Хроника проекта, где написано сообщение")+'</div><div class="pf2t">'+E(n||"…")+(dr?' ['+dd(dr)+']':"")+' <span class="pf2star">☆</span></div>'
     +'<div class="pf2s"><span class="pf2st"><i></i>Новая</span>'+(dr?'<span class="pf2dl'+(dr<td?" late":"")+'">'+dd(dr)+', 19:00 <em>'+days(dr).trim()+'</em></span>':"")+'</div>'
-    +'<div class="pf2f"><div><span>Проверяющие</span><b>вы</b></div><div></div><div><span>Исполнители</span><b>вы</b></div><div><span>Участники</span><b>по проекту</b></div><div><span>Факт. время из аналитики</span>0 ч</div><div><span>Теги (new)</span></div></div>'
+    +'<div class="pf2f"><div><span>Проверяющие</span><b class="pf2need">нужно указать, зайдя в ПФ</b></div><div></div><div><span>Исполнители</span><b class="pf2need">нужно указать, зайдя в ПФ</b></div><div><span>Участники</span><b>по проекту</b></div><div><span>Факт. время из аналитики</span>0 ч</div><div><span>Теги (new)</span></div></div>'
     +(subs.length?'<div class="pf2cl"><div class="pf2clh"><i>✓</i>▾ <u>Незавершенные пункты чек-листа</u></div>'+subs.map(function(s){var iso=s[1]?s[1].split(".").reverse().join("-"):"",late=iso&&iso<td;return '<div class="pf2ci"><i></i><b>'+(s[1]?s[1].slice(0,5).replace(".","-"):"")+'</b> <span class="'+(late?"late":"")+'">'+E(s[0])+'</span> <em>вы</em></div>';}).join("")+'<div class="pf2ci add"><i></i>Добавить пункт чек-листа</div></div>':'')
     +'<div class="pf2cm"><span class="pfav">Вы</span>Добавить комментарий</div>';
   }else{

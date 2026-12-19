@@ -4388,6 +4388,7 @@ html.open .top :is(#zgPfBtn,#zgThBtn).inbar:hover{background:var(--on,#1d1d1b);c
 #zgThBtn button svg{display:block}
 html[data-zgt="light"]{--ground:#f3f3f1!important;--on:#1d1d1b!important;color-scheme:light}
 html[data-zgt="light"] body{background:#f3f3f1!important}
+html[data-zgt="light"] .lock #lk{background:#fff!important;color:#1d1d1b!important}
 html body #zgThBtn:not(#zg-x){padding:0!important;gap:0;border:1px solid var(--on,#1d1d1b);background:transparent!important;align-items:stretch}
 #zgThBtn button{all:unset;box-sizing:border-box;width:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;line-height:1;color:var(--on,#1d1d1b);border-left:1px solid var(--on,#1d1d1b)}
 #zgThBtn button:first-child{border-left:0}
@@ -4599,8 +4600,8 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  /* плашка раздела (#zg-stack) — по ширине содержимого страницы: убирает разницу «плашка шире таблиц» */
  function fitStack(x,sec){var st=x.getElementById("zg-stack");if(!st||!x.body||sec==="pult"||window.innerWidth<=760)return;
   st.style.removeProperty("padding-left");st.style.removeProperty("padding-right");var sr=st.getBoundingClientRect();if(sr.width<300)return;
-  var all=x.body.querySelectorAll("table,section,article,main,.card,.wk,.sg,.kpis,.grid,.cards,.panel,.block,.box,.w>div,.wrap>div,.page>div"),best=null;
-  for(var i=0;i<all.length&&i<120;i++){var e=all[i];if(st.contains(e)||e.contains(st))continue;var r=e.getBoundingClientRect();if(!r.width||r.top<sr.bottom-2||r.width<sr.width*0.6)continue;if(!best||r.width>best.width+1)best=r;}
+  var all=x.body.querySelectorAll("table,section,article,main,.card,.wk,.sg,.kpis,.grid,.cards,.panel,.block,.box,.w>div,.wrap>div,.page>div,body>div:not(#zg-stack),body>div>div"),best=null;
+  for(var i=0;i<all.length&&i<120;i++){var e=all[i];if(st.contains(e)||e.contains(st))continue;var r=e.getBoundingClientRect();if(!r.width||r.height<40||r.top<sr.bottom-2||r.width<sr.width*0.6)continue;if(!best||r.width*r.height>best.width*best.height)best=r;}
   if(!best)return;var L=Math.round(best.left-sr.left),R=Math.round(sr.right-best.right);if(L<4&&R<4)return;if(L<0||R<0||L>200||R>200)return;
   st.style.setProperty("padding-left",L+"px","important");st.style.setProperty("padding-right",R+"px","important");}
  function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){alignTop();eqCards();place();thApply();},1000);window.addEventListener("resize",function(){window.__zgEq="";eqCards();});window.addEventListener("resize",function(){alignTop();});var zgRdy=0,qd=0;function soon(){if(qd)return;qd=1;requestAnimationFrame(function(){qd=0;place();});}try{var ro=new ResizeObserver(soon);ro.observe(document.body);var tp=document.querySelector(".top");if(tp)ro.observe(tp);}catch(e){}(function burst(){place();if(++zgRdy<40)setTimeout(burst,75);})();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);window.addEventListener("hashchange",soon);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}

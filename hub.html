@@ -4355,4 +4355,91 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ sig=''; paint(); } });
 })();
 </script>
+<style id="zg-pfrec-css">/* «ПФ ↗» рядом с «Выйти» — запись в ПланФикс по 10 единым тегам (19.12.2026) */
+#zgPfBtn{position:fixed;z-index:40;display:none;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:2px solid #1d1d1b;background:transparent;color:#1d1d1b;font:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}
+#zgPfBtn:hover{background:#1d1d1b;color:#fff}html.open #zgPfBtn{display:flex}
+#zgPfBtn.fx{position:fixed;left:auto;right:12px;bottom:12px;top:auto;height:44px;background:#fff}
+#zgPf{position:fixed;inset:0;z-index:9999;background:rgba(29,29,27,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+#zgPf.on{display:flex}#zgPf *{box-sizing:border-box}
+#zgPf .md{background:#fff;width:100%;max-width:1180px;border:1px solid #1d1d1b;display:grid;grid-template-columns:1fr 420px;font:300 15px/1.45 Stratos,-apple-system,Arial,sans-serif;color:#1d1d1b}
+#zgPf .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #1d1d1b}
+#zgPf .hd b{font:400 22px/1.1 "Zoloto Display",Stratos,sans-serif}#zgPf .k{font:10px/1.4 "Aeroport Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6f6f6c}
+#zgPf .x{all:unset;cursor:pointer;font:11px "Aeroport Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+#zgPf .fm{padding:16px 20px;border-right:1px solid #1d1d1b;min-width:0}
+#zgPf .f{margin:0 0 14px}#zgPf .f>label{display:block;font:10px/1.4 "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6f6f6c;margin-bottom:5px}
+#zgPf input,#zgPf textarea{width:100%;font:15px Stratos,-apple-system,Arial,sans-serif;padding:8px 10px;border:1px solid #1d1d1b;border-radius:0;background:#fff;color:#1d1d1b}
+#zgPf textarea{min-height:90px;resize:vertical}
+#zgPf .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#zgPf .ch{all:unset;cursor:pointer;border:1px solid #1d1d1b;padding:6px 8px;font:13px "Aeroport Mono",monospace;background:#fff;color:#1d1d1b}
+#zgPf .ch i{display:block;font:11px Stratos,sans-serif;font-style:normal;color:#6f6f6c}
+#zgPf .ch[aria-pressed=true]{background:#1d1d1b;color:#fff;box-shadow:inset 5px 0 0 #b7cd00}#zgPf .ch[aria-pressed=true] i{color:#cfcfcf}
+#zgPf .st{display:grid;grid-template-columns:22px 1fr 150px 26px;gap:8px;align-items:center;margin-bottom:6px}#zgPf .st>span{font:12px "Aeroport Mono",monospace;color:#6f6f6c}
+#zgPf .rm{all:unset;cursor:pointer;text-align:center;color:#6f6f6c}
+#zgPf .add{all:unset;cursor:pointer;font:11px "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #1d1d1b;padding:8px 10px}
+#zgPf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#zgPf .rt{background:#f3f3f1;padding:16px 20px;min-width:0}
+#zgPf pre{background:#1d1d1b;color:#fff;font:14px/1.6 "Aeroport Mono",monospace;padding:14px 16px;margin:6px 0 12px;white-space:pre-wrap;word-break:break-word;min-height:80px}
+#zgPf .bt{display:flex;flex-wrap:wrap;gap:8px}#zgPf .bt button{all:unset;cursor:pointer;font:11px/1 "Aeroport Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border:1px solid #1d1d1b;padding:12px 14px;background:#fff}
+#zgPf .bt .go{background:#1d1d1b;color:#fff}#zgPf .bt .go[disabled]{opacity:.35;cursor:not-allowed}
+#zgPf .nt{font-size:13px;margin:10px 0 0;border-left:4px solid #b7cd00;padding:4px 10px;background:#fff}#zgPf .nt.w{border-left-color:#e74310}
+#zgPf [hidden]{display:none!important}
+@media(max-width:860px){#zgPf .md{grid-template-columns:1fr}#zgPf .fm{border-right:0;border-bottom:1px solid #1d1d1b}#zgPf .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#zgPf .st{grid-template-columns:18px 1fr 130px 22px}}
+</style>
+<script id="zg-pfrec-js">
+(function(){
+ if(window.__zgPf)return;window.__zgPf=1;
+ var T=[["internal","Обсуждение внутреннее"],["client","Обсуждение с заказчиком"],["input","Новые вводные"],["materials","Материалы для заказчика"],["task","Задача"],["plan","График"],["delay","Статус по просрочке"],["closing","Статус по закрытию"],["pm","Репорт РП"],["tm","Репорт ТМ"]];
+ function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+ function dm(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+"."+m[2]+"."+m[1]:"";}
+ var tag="task";
+ var box=document.createElement("div");box.id="zgPf";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+ box.innerHTML='<div class="md"><div class="hd"><div><div class="k">ПланФикс · единые теги записей</div><b>Запись в ПланФикс</b></div><button type="button" class="x" data-x>✕ закрыть</button></div>'+
+ '<div class="fm"><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
+ '<div data-v="task"><div class="f"><label>Задача</label><input data-k="name" placeholder="Что сделать"></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div><div class="f"><label>Срок задачи («До:»)</label><input type="date" data-k="due"></div></div>'+
+ '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
+ '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
+ '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-copy>Скопировать</button></div>'+
+ '<p class="nt">Вставьте в чат проекта, связанный с ПланФиксом через @planfix_bot, или комментарием в задачу — запись появится от вашего имени. Хаб сам в ПланФикс не пишет.</p><p class="nt w" data-warn hidden></p></div></div>';
+ function q(s){return box.querySelector(s);}
+ function subRow(t,d){var r=document.createElement("div");r.className="st";r.innerHTML='<span></span><input placeholder="Подзадача"><input type="date"><button type="button" class="rm" title="Убрать">✕</button>';r.children[1].value=t||"";r.children[2].value=d||"";q("[data-sub]").appendChild(r);num();}
+ function num(){[].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r,i){r.firstChild.textContent=i+1;});}
+ function val(k){var e=q('[data-k="'+k+'"]');return e?String(e.value||"").trim():"";}
+ function build(){
+  var v=tag==="task"?"task":tag==="delay"?"delay":"text";
+  [].forEach.call(box.querySelectorAll("[data-v]"),function(e){e.hidden=e.dataset.v!==v;});
+  var out="",warn="";
+  if(v==="task"){
+   var n=val("name");out="#task "+(n||"…");
+   [].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r){var t=r.children[1].value.trim(),d=dm(r.children[2].value);if(t)out+="\n"+t+": "+(d||"ДД.ММ.ГГГГ")+";";if(t&&!d)warn="У подзадачи нет даты.";});
+   var du=dm(val("due"));out+="\nДо: "+(du||"ДД.ММ.ГГГГ");
+   if(!n)warn="Напишите название задачи.";else if(!du)warn="Укажите срок «До:».";
+  }else if(v==="delay"){
+   out="#delay "+(val("what")||"…")+"\nПричина: "+(val("why")||"…")+"\nНовый срок: "+(dm(val("nd"))||"ДД.ММ.ГГГГ");
+   if(!val("why")||!dm(val("nd")))warn="#delay — только с причиной и новым сроком.";
+  }else{out="#"+tag+" "+(val("text")||"…");if(!val("text"))warn="Напишите текст записи.";}
+  q("[data-out]").textContent=out;var w=q("[data-warn]");w.hidden=!warn;w.textContent=warn;q("[data-copy]").disabled=!!warn;
+ }
+ box.addEventListener("input",build);
+ box.addEventListener("click",function(e){
+  if(e.target===box||e.target.closest("[data-x]")){box.classList.remove("on");return;}
+  var c=e.target.closest(".ch");if(c){tag=c.dataset.t;[].forEach.call(box.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",b===c);});build();return;}
+  if(e.target.closest("[data-add]")){subRow();build();return;}
+  var rm=e.target.closest(".rm");if(rm){rm.parentNode.remove();num();build();return;}
+  var cp=e.target.closest("[data-copy]");if(cp&&!cp.disabled){var s=q("[data-out]").textContent;
+   (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(x){}t.remove();}).then(function(){cp.textContent="Скопировано ✓";setTimeout(function(){cp.textContent="Скопировать";},1600);});}
+ });
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
+ var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
+ btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
+ function place(){
+  var ex=document.getElementById("exitbtn"),r=ex&&ex.getBoundingClientRect();
+  if(!r||!r.width||!r.height){btn.classList.add("fx");btn.style.left=btn.style.top=btn.style.height="";return;}
+  btn.classList.remove("fx");var cs=getComputedStyle(ex);
+  btn.style.height=r.height+"px";btn.style.fontSize=cs.fontSize;btn.style.fontFamily=cs.fontFamily;btn.style.borderWidth=cs.borderTopWidth;
+  btn.style.top=r.top+"px";btn.style.left=(r.left-btn.offsetWidth-10)+"px";
+ }
+ function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);place();setInterval(place,700);window.addEventListener("resize",place);window.addEventListener("scroll",place,{passive:true});}
+ init();
+})();
+</script>
 </body></html>

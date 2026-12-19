@@ -4538,7 +4538,8 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
 .home .card.zg-dim{opacity:.5}.home .card.zg-dim:hover{opacity:.85}
 
 /* zg-pf-steps 19.12.2026: окно «ПФ ↗» — крупный заголовок, шаги 1-2-3, главное поле — «Что нужно сделать», превью мельче */
-html body #zgPf .hd{padding:14px 20px!important;align-items:flex-end}html body #zgPf .hd b{font-size:30px!important;line-height:1.05!important;display:block;margin-top:3px}
+html body #zgPf .hd{padding:14px 20px!important;align-items:flex-end}html body #zgPf .hd>div:first-child>b{font-size:30px!important;line-height:1.05!important;display:block;margin-top:3px}html body #zgPf .rrb b{font-size:inherit!important}
+html.open body #zgPfBtn:hover,html.open body #zgPfBtn:focus-visible{background:#1d1d1b!important;color:#fff!important}html[data-zgt="dark"].open body #zgPfBtn:hover,html[data-zgt="dark"].open body #zgPfBtn:focus-visible{background:#fff!important;color:#1d1d1b!important}
 html body #zgPf .fm{counter-reset:zgs;padding:14px 18px 18px!important}
 html body #zgPf .fm>.f>label{counter-increment:zgs;display:flex!important;align-items:center;gap:10px;color:#1d1d1b!important;margin-bottom:6px!important}
 html body #zgPf .fm>.f>label::before{content:counter(zgs);flex:none;width:24px;height:24px;box-sizing:border-box;border:1px solid #1d1d1b;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
@@ -4562,7 +4563,7 @@ html body #zgPf .pvr{opacity:.92}html body #zgPf .pvc{padding:7px 14px 10px!impo
 html body #zgPf .pvc>.k,html body #zgPf [data-pv] .k{font-size:10px!important;color:#6f6f6c!important;border-left:0!important;padding-left:0!important;margin:0 0 4px!important;font-weight:400!important}
 html body #zgPf .tgw{font-size:12.5px!important}html body #zgPf .tgh{padding:4px 8px!important}html body #zgPf .tga{width:24px!important;height:24px!important;font-size:11px}html body #zgPf .tgh b{font-size:12.5px!important}html body #zgPf .tgh i{font-size:11px!important}
 html body #zgPf .pfw{font-size:12px!important;padding:6px 9px!important}html body #zgPf .pft,html body #zgPf .pf2t{font-size:13.5px!important}html body #zgPf .pfbc{font-size:10px!important}
-@media(max-width:560px){html body #zgPf .hd b{font-size:22px!important}html body #zgPf .fm>.f>:not(label){margin-left:0;max-width:100%}html body #zgPf .fm>[data-v]{margin-left:0;border-left-width:6px;padding:12px}html body #zgPf .fm>[data-v]::before{left:-9px}html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what]){font-size:22px!important}}
+@media(max-width:560px){html body #zgPf .hd>div:first-child>b{font-size:22px!important}html body #zgPf .fm>.f>:not(label){margin-left:0;max-width:100%}html body #zgPf .fm>[data-v]{margin-left:0;border-left-width:6px;padding:12px}html body #zgPf .fm>[data-v]::before{left:-9px}html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what]){font-size:22px!important}}
 @media(max-width:560px){html body #zgPf .hd{flex-wrap:wrap;gap:8px;align-items:center}html body #zgPf .hd>div:first-child{flex:1 1 100%}html body #zgPf .fm>[data-v]{margin-right:0;max-width:100%}html body #zgPf .fm>[data-v] input[type=date]{width:100%!important}html body #zgPf .fm>[data-v]::before{content:"3   Что нужно сделать"}}
 /* zg-pf-compact 19.12.2026: теги в одну-две строки, подпись выбранного тега под ними; «Суть задачи» компактнее */
 html body #zgPf .chips.grp{display:flex!important;flex-wrap:wrap;gap:8px 16px;grid-template-columns:none!important}

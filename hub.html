@@ -4536,6 +4536,34 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
 /* главная: дата у карточек без метрики; «Свод навигации» — последним и полупрозрачным */
 .home .card .zg-mdate{font:10px/1.3 "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
 .home .card.zg-dim{opacity:.5}.home .card.zg-dim:hover{opacity:.85}
+
+/* zg-pf-steps 19.12.2026: окно «ПФ ↗» — крупный заголовок, шаги 1-2-3, главное поле — «Что нужно сделать», превью мельче */
+html body #zgPf .hd{padding:14px 20px!important;align-items:flex-end}html body #zgPf .hd b{font-size:30px!important;line-height:1.05!important;display:block;margin-top:3px}
+html body #zgPf .fm{counter-reset:zgs;padding:14px 18px 18px!important}
+html body #zgPf .fm>.f>label{counter-increment:zgs;display:flex!important;align-items:center;gap:10px;color:#1d1d1b!important;margin-bottom:6px!important}
+html body #zgPf .fm>.f>label::before{content:counter(zgs);flex:none;width:24px;height:24px;box-sizing:border-box;border:1px solid #1d1d1b;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+html body #zgPf .fm>.f{margin:0 0 14px!important}html body #zgPf .fm>.f>:not(label){margin-left:34px;max-width:calc(100% - 34px)}
+html body #zgPf .fm>[data-v]{position:relative;margin:42px 0 0 34px;border:3px solid #1d1d1b;border-left:10px solid #b7cd00;background:#fbfcf3;padding:14px 18px 12px}
+html body #zgPf .fm>[data-v]::before{position:absolute;left:-44px;top:-38px;height:28px;display:flex;align-items:center;white-space:pre;font:13px/1 "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#1d1d1b;background:linear-gradient(90deg,#b7cd00 0 28px,transparent 28px);content:"3    Что нужно сделать";padding-left:10px}
+html body #zgPf .fm>[data-v=delay]::before{content:"3    Просрочка — что и почему"}html body #zgPf .fm>[data-v=text]::before{content:"3    Текст записи"}
+html body #zgPf .fm>[data-v] .tw{grid-template-columns:1fr!important;gap:0!important}
+html body #zgPf .fm>[data-v] .tw>.f:first-child>label,html body #zgPf .fm>[data-v=text] .f>label{display:none}
+html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what],textarea[data-k=text]){font:300 30px/1.2 Stratos,-apple-system,Arial,sans-serif!important;padding:6px 2px 12px!important;border:0!important;border-bottom:1px solid #d9d9d6!important;background:transparent!important;outline:0}
+html body #zgPf .fm>[data-v] textarea[data-k=text]{min-height:120px!important;font-size:24px!important}
+html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what],textarea[data-k=text]):focus{border-bottom-color:#1d1d1b!important}
+html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what],textarea)::placeholder{color:#a3a39f}
+html body #zgPf .fm>[data-v] input[data-k=why]{font-size:18px!important;padding:6px 8px!important}
+html body #zgPf .fm>[data-v] .tw>.f:nth-child(2){display:flex;align-items:center;gap:12px;margin:10px 0 6px!important}
+html body #zgPf .fm>[data-v] .tw>.f:nth-child(2)>label{margin:0!important;font-size:12px!important;white-space:nowrap}
+html body #zgPf .fm>[data-v] input[type=date]{width:190px!important;font-size:17px!important;padding:6px 10px!important;display:block}
+html body #zgPf .fm>[data-v] .f{margin-bottom:6px!important}
+html body #zgPf .bt .go{flex:1 1 100%;text-align:center;padding:15px 12px!important;font-size:12px!important;box-shadow:inset 0 -4px 0 #b7cd00}html body #zgPf .bt button:not(.go){flex:1 1 0;text-align:center}
+html body #zgPf .pvr{opacity:.92}html body #zgPf .pvc{padding:7px 14px 10px!important}
+html body #zgPf .pvc>.k,html body #zgPf [data-pv] .k{font-size:10px!important;color:#6f6f6c!important;border-left:0!important;padding-left:0!important;margin:0 0 4px!important;font-weight:400!important}
+html body #zgPf .tgw{font-size:12.5px!important}html body #zgPf .tgh{padding:4px 8px!important}html body #zgPf .tga{width:24px!important;height:24px!important;font-size:11px}html body #zgPf .tgh b{font-size:12.5px!important}html body #zgPf .tgh i{font-size:11px!important}
+html body #zgPf .pfw{font-size:12px!important;padding:6px 9px!important}html body #zgPf .pft,html body #zgPf .pf2t{font-size:13.5px!important}html body #zgPf .pfbc{font-size:10px!important}
+@media(max-width:560px){html body #zgPf .hd b{font-size:22px!important}html body #zgPf .fm>.f>:not(label){margin-left:0;max-width:100%}html body #zgPf .fm>[data-v]{margin-left:0;border-left-width:6px;padding:12px}html body #zgPf .fm>[data-v]::before{left:-9px}html body #zgPf .fm>[data-v] :is(input[data-k=name],input[data-k=what]){font-size:22px!important}}
+@media(max-width:560px){html body #zgPf .hd{flex-wrap:wrap;gap:8px;align-items:center}html body #zgPf .hd>div:first-child{flex:1 1 100%}html body #zgPf .fm>[data-v]{margin-right:0;max-width:100%}html body #zgPf .fm>[data-v] input[type=date]{width:100%!important}html body #zgPf .fm>[data-v]::before{content:"3   Что нужно сделать"}}
 </style>
 <script id="zg-pfrec-js">
 (function(){
@@ -4547,7 +4575,7 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
  var box=document.createElement("div");box.id="zgPf";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
  box.innerHTML='<div class="md"><div class="hd"><div><div class="k">ПланФикс · единые теги записей</div><b>Запись в ПланФикс</b></div><button type="button" class="x" data-x>✕ закрыть</button></div>'+
  '<div class="fm"><div class="f"><label>Чат — куда отправить</label><div class="cset" data-cset hidden><button type="button" data-cs="p" aria-pressed="true">Проекты</button><button type="button" data-cs="i" aria-pressed="false">Внутренние ZG</button></div><input data-k="chat" list="zgPfChats" placeholder="Номер или название МП, например 290" autocomplete="off"><datalist id="zgPfChats"></datalist><div class="chn" data-chn></div></div><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
- '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Название задачи"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи — по желанию</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
+ '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Название задачи — коротко"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи — по желанию</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
  '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
  '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
  '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-tg>Отправить в Telegram ↗</button><button type="button" data-open hidden>Открыть чат</button><button type="button" data-copy>Скопировать</button></div>'+

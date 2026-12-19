@@ -4383,6 +4383,13 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zgPf .bt .go{background:#1d1d1b;color:#fff}#zgPf .bt .go[disabled]{opacity:.35;cursor:not-allowed}
 #zgPf .nt{font-size:13px;margin:10px 0 0;border-left:4px solid #b7cd00;padding:4px 10px;background:#fff}#zgPf .nt.w{border-left-color:#e74310}
 #zgPf [hidden]{display:none!important}
+#zgPf{padding:16px 12px}#zgPf .md{max-width:1000px;grid-template-columns:1fr 340px;font-size:14px}
+#zgPf .hd{padding:10px 16px}#zgPf .hd b{font-size:18px}#zgPf .fm,#zgPf .rt{padding:12px 16px}#zgPf .f{margin:0 0 10px}#zgPf .f>label{margin-bottom:3px}
+#zgPf input,#zgPf textarea{font-size:14px;padding:5px 8px}#zgPf textarea{min-height:70px}
+#zgPf .chips{gap:4px}#zgPf .ch{padding:4px 7px;font-size:12px}#zgPf .ch i{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zgPf .st{grid-template-columns:18px 1fr 140px 20px;gap:6px;margin-bottom:4px}#zgPf .tw{grid-template-columns:1fr 160px;gap:8px}
+#zgPf .add{padding:5px 8px;font-size:10px}#zgPf pre{font-size:13px;padding:10px 12px;min-height:60px;margin:4px 0 10px}
+#zgPf .bt{gap:6px}#zgPf .bt button{padding:9px 11px;font-size:10px}#zgPf .bt button[disabled]{opacity:.35;cursor:not-allowed}#zgPf .nt{font-size:12px;margin-top:8px}
 @media(max-width:860px){#zgPf .md{grid-template-columns:1fr}#zgPf .fm{border-right:0;border-bottom:1px solid #1d1d1b}#zgPf .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#zgPf .st{grid-template-columns:18px 1fr 130px 22px}}
 </style>
 <script id="zg-pfrec-js">
@@ -4395,11 +4402,11 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
  var box=document.createElement("div");box.id="zgPf";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
  box.innerHTML='<div class="md"><div class="hd"><div><div class="k">ПланФикс · единые теги записей</div><b>Запись в ПланФикс</b></div><button type="button" class="x" data-x>✕ закрыть</button></div>'+
  '<div class="fm"><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
- '<div data-v="task"><div class="f"><label>Задача</label><input data-k="name" placeholder="Что сделать"></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div><div class="f"><label>Срок задачи («До:»)</label><input type="date" data-k="due"></div></div>'+
+ '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Что сделать"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
  '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
  '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
- '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-copy>Скопировать</button></div>'+
- '<p class="nt">Вставьте в чат проекта, связанный с ПланФиксом через @planfix_bot, или комментарием в задачу — запись появится от вашего имени. Хаб сам в ПланФикс не пишет.</p><p class="nt w" data-warn hidden></p></div></div>';
+ '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-tg>Отправить в Telegram ↗</button><button type="button" data-copy>Скопировать</button></div>'+
+ '<p class="nt">«Отправить» откроет Telegram с готовым текстом — выберите чат проекта, где есть @planfix_bot, и отправьте. Сообщение уйдёт от вашего имени и попадёт в ПланФикс. Можно и скопировать в комментарий задачи.</p><p class="nt w" data-warn hidden></p></div></div>';
  function q(s){return box.querySelector(s);}
  function subRow(t,d){var r=document.createElement("div");r.className="st";r.innerHTML='<span></span><input placeholder="Подзадача"><input type="date"><button type="button" class="rm" title="Убрать">✕</button>';r.children[1].value=t||"";r.children[2].value=d||"";q("[data-sub]").appendChild(r);num();}
  function num(){[].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r,i){r.firstChild.textContent=i+1;});}
@@ -4417,7 +4424,7 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
    out="#delay "+(val("what")||"…")+"\nПричина: "+(val("why")||"…")+"\nНовый срок: "+(dm(val("nd"))||"ДД.ММ.ГГГГ");
    if(!val("why")||!dm(val("nd")))warn="#delay — только с причиной и новым сроком.";
   }else{out="#"+tag+" "+(val("text")||"…");if(!val("text"))warn="Напишите текст записи.";}
-  q("[data-out]").textContent=out;var w=q("[data-warn]");w.hidden=!warn;w.textContent=warn;q("[data-copy]").disabled=!!warn;
+  q("[data-out]").textContent=out;var w=q("[data-warn]");w.hidden=!warn;w.textContent=warn;q("[data-copy]").disabled=!!warn;q("[data-tg]").disabled=!!warn;
  }
  box.addEventListener("input",build);
  box.addEventListener("click",function(e){
@@ -4425,12 +4432,13 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
   var c=e.target.closest(".ch");if(c){tag=c.dataset.t;[].forEach.call(box.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",b===c);});build();return;}
   if(e.target.closest("[data-add]")){subRow();build();return;}
   var rm=e.target.closest(".rm");if(rm){rm.parentNode.remove();num();build();return;}
+  var tg=e.target.closest("[data-tg]");if(tg){if(!tg.disabled)window.open("https://t.me/share/url?url="+encodeURIComponent(q("[data-out]").textContent),"_blank","noopener");return;}
   var cp=e.target.closest("[data-copy]");if(cp&&!cp.disabled){var s=q("[data-out]").textContent;
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(x){}t.remove();}).then(function(){cp.textContent="Скопировано ✓";setTimeout(function(){cp.textContent="Скопировать";},1600);});}
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
  var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
- btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
+ btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
  function place(){
   var ex=document.getElementById("exitbtn"),r=ex&&ex.getBoundingClientRect();
   if(!r||!r.width||!r.height){btn.classList.add("fx");btn.style.left=btn.style.top=btn.style.height="";return;}

@@ -4386,10 +4386,13 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zgPf{padding:16px 12px}#zgPf .md{max-width:1000px;grid-template-columns:1fr 340px;font-size:14px}
 #zgPf .hd{padding:10px 16px}#zgPf .hd b{font-size:18px}#zgPf .fm,#zgPf .rt{padding:12px 16px}#zgPf .f{margin:0 0 10px}#zgPf .f>label{margin-bottom:3px}
 #zgPf input,#zgPf textarea{font-size:14px;padding:5px 8px}#zgPf textarea{min-height:70px}
-#zgPf .chips{gap:4px}#zgPf .ch{padding:4px 7px;font-size:12px}#zgPf .ch i{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zgPf .chips{gap:4px}#zgPf .ch{padding:4px 7px;font-size:12px}#zgPf .ch i{font-size:11px;line-height:1.25;white-space:normal}
 #zgPf .st{grid-template-columns:18px 1fr 140px 20px;gap:6px;margin-bottom:4px}#zgPf .tw{grid-template-columns:1fr 160px;gap:8px}
 #zgPf .add{padding:5px 8px;font-size:10px}#zgPf pre{font-size:13px;padding:10px 12px;min-height:60px;margin:4px 0 10px}
 #zgPf .bt{gap:6px}#zgPf .bt button{padding:9px 11px;font-size:10px}#zgPf .bt button[disabled]{opacity:.35;cursor:not-allowed}#zgPf .nt{font-size:12px;margin-top:8px}
+#zgPf [data-pv] .k{margin:14px 0 5px}#zgPf .tgb{background:#effdde;border-radius:12px 12px 4px 12px;padding:7px 10px 18px;font-size:14px;line-height:1.4;position:relative;margin-left:24px;box-shadow:0 1px 1px rgba(0,0,0,.12)}#zgPf .tgn{font-weight:600;color:#3a8a3a;font-size:13px}#zgPf .tgt{position:absolute;right:9px;bottom:3px;font-size:11px;color:#5fa75f}
+#zgPf .pfc{background:#fff;border:1px solid #d6d6d2;border-left:4px solid #2f7fd6;padding:8px 10px;font-size:13px}#zgPf .pfh2{font-size:11px;color:#6f6f6c;margin-bottom:6px}#zgPf .pfr{margin:3px 0}#zgPf .pfr ol{margin:2px 0 0;padding-left:18px}#zgPf .pfr i{font-style:normal;color:#6f6f6c}
+#zgPf .pg{display:inline-block;background:#2f7fd6;color:#fff;font-size:11px;padding:1px 7px;margin-right:6px;border-radius:3px}#zgPf .pl{display:inline-block;min-width:88px;color:#6f6f6c;font-size:12px}#zgPf .sm2{font-size:11px;color:#6f6f6c;margin:8px 0 0}
 @media(max-width:860px){#zgPf .md{grid-template-columns:1fr}#zgPf .fm{border-right:0;border-bottom:1px solid #1d1d1b}#zgPf .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#zgPf .st{grid-template-columns:18px 1fr 130px 22px}}
 </style>
 <script id="zg-pfrec-js">
@@ -4406,25 +4409,34 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
  '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
  '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
  '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-tg>Отправить в Telegram ↗</button><button type="button" data-copy>Скопировать</button></div>'+
- '<p class="nt">«Отправить» откроет Telegram с готовым текстом — выберите чат проекта, где есть @planfix_bot, и отправьте. Сообщение уйдёт от вашего имени и попадёт в ПланФикс. Можно и скопировать в комментарий задачи.</p><p class="nt w" data-warn hidden></p></div></div>';
+ '<p class="nt">«Отправить» откроет Telegram с готовым текстом — выберите чат проекта, где есть @planfix_bot, и отправьте. Сообщение уйдёт от вашего имени и попадёт в ПланФикс. Можно и скопировать в комментарий задачи.</p><p class="nt w" data-warn hidden></p><div data-pv></div></div></div>';
  function q(s){return box.querySelector(s);}
  function subRow(t,d){var r=document.createElement("div");r.className="st";r.innerHTML='<span></span><input placeholder="Подзадача"><input type="date"><button type="button" class="rm" title="Убрать">✕</button>';r.children[1].value=t||"";r.children[2].value=d||"";q("[data-sub]").appendChild(r);num();}
  function num(){[].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r,i){r.firstChild.textContent=i+1;});}
  function val(k){var e=q('[data-k="'+k+'"]');return e?String(e.value||"").trim():"";}
+ function today(){var x=new Date();return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+ function tn(k){for(var i=0;i<T.length;i++)if(T[i][0]===k)return T[i][1];return k;}
  function build(){
   var v=tag==="task"?"task":tag==="delay"?"delay":"text";
   [].forEach.call(box.querySelectorAll("[data-v]"),function(e){e.hidden=e.dataset.v!==v;});
-  var out="",warn="";
+  var out="",hard="",soft="",pf="",td=today();
   if(v==="task"){
-   var n=val("name");out="#task "+(n||"…");
-   [].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r){var t=r.children[1].value.trim(),d=dm(r.children[2].value);if(t)out+="\n"+t+": "+(d||"ДД.ММ.ГГГГ")+";";if(t&&!d)warn="У подзадачи нет даты.";});
-   var du=dm(val("due"));out+="\nДо: "+(du||"ДД.ММ.ГГГГ");
-   if(!n)warn="Напишите название задачи.";else if(!du)warn="Укажите срок «До:».";
+   var n=val("name"),dr=val("due"),du=dm(dr),subs=[];out="#task "+(n||"…");
+   [].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r){var t=r.children[1].value.trim(),dv=r.children[2].value,d=dm(dv);if(!t)return;subs.push([t,d]);out+="\n"+t+": "+(d||"ДД.ММ.ГГГГ")+";";if(!d)hard=hard||"У подзадачи «"+t+"» нет даты.";else if(dr&&dv>dr)soft=soft||"Подзадача «"+t+"» позже срока задачи.";else if(dv<td)soft=soft||"Срок подзадачи «"+t+"» уже прошёл.";});
+   out+="\nДо: "+(du||"ДД.ММ.ГГГГ");
+   if(!n)hard="Напишите, что нужно сделать.";else if(!du)hard=hard||"Укажите срок задачи.";
+   if(dr&&dr<td)soft="Срок задачи уже прошёл — проверьте дату.";
+   pf='<div class="pfr"><span class="pg">Задача</span><b>'+E(n||"…")+'</b></div><div class="pfr"><span class="pl">Срок</span>'+(du||"—")+'</div>'+(subs.length?'<div class="pfr"><span class="pl">Подзадачи</span><ol>'+subs.map(function(s){return '<li>'+E(s[0])+' <i>до '+(s[1]||"—")+'</i></li>';}).join("")+'</ol></div>':'')+'<div class="pfr"><span class="pl">Исполнитель</span>вы · постановщик — вы</div>';
   }else if(v==="delay"){
    out="#delay "+(val("what")||"…")+"\nПричина: "+(val("why")||"…")+"\nНовый срок: "+(dm(val("nd"))||"ДД.ММ.ГГГГ");
-   if(!val("why")||!dm(val("nd")))warn="#delay — только с причиной и новым сроком.";
-  }else{out="#"+tag+" "+(val("text")||"…");if(!val("text"))warn="Напишите текст записи.";}
-  q("[data-out]").textContent=out;var w=q("[data-warn]");w.hidden=!warn;w.textContent=warn;q("[data-copy]").disabled=!!warn;q("[data-tg]").disabled=!!warn;
+   if(!val("what"))hard="Напишите, что просрочено.";else if(!val("why"))hard="Укажите причину.";else if(!dm(val("nd")))hard="Укажите новый срок.";else if(val("nd")<td)soft="Новый срок уже в прошлом.";
+   pf='<div class="pfr"><span class="pg">Статус по просрочке</span><b>'+E(val("what")||"…")+'</b></div><div class="pfr"><span class="pl">Причина</span>'+E(val("why")||"—")+'</div><div class="pfr"><span class="pl">Новый срок</span>'+(dm(val("nd"))||"—")+'</div>';
+  }else{out="#"+tag+" "+(val("text")||"…");if(!val("text"))hard="Напишите текст записи.";
+   pf='<div class="pfr"><span class="pg">'+E(tn(tag))+'</span></div><div class="pfr">'+E(val("text")||"…").replace(/\n/g,"<br>")+'</div>';}
+  q("[data-out]").textContent=out;var w=q("[data-warn]"),wt=hard||soft;w.hidden=!wt;w.textContent=wt;q("[data-copy]").disabled=!!hard;q("[data-tg]").disabled=!!hard;
+  q("[data-pv]").innerHTML='<div class="k">Так будет в чате проекта</div><div class="tgb"><div class="tgn">Вы</div>'+E(out).replace(/\n/g,"<br>")+'<span class="tgt">'+new Date().toTimeString().slice(0,5)+' ✓✓</span></div>'
+   +'<div class="k">Так появится в ПланФиксе</div><div class="pfc"><div class="pfh2">Запись в проекте · '+dm(td)+' · автор — вы</div>'+pf+'</div>'
+   +'<p class="sm2">Тег пишется по-английски (#'+tag+') — по нему @planfix_bot понимает, что это «'+E(tn(tag))+'». Остальное — по-русски.</p>';
  }
  box.addEventListener("input",build);
  box.addEventListener("click",function(e){

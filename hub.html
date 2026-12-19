@@ -4463,6 +4463,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
 #zgPf .pfl>span{display:block;font-size:11px;color:#8a8f99;margin:4px 0 3px}#zgPf .pfi{display:flex;gap:7px;align-items:flex-start;padding:2px 0}#zgPf .pfi i{flex:none;width:13px;height:13px;border:1.5px solid #b5bac2;border-radius:3px;margin-top:2px}
 @media(max-width:860px){#zgPf .pvr{grid-template-columns:1fr}#zgPf .pvc+.pvc{border-left:0;border-top:1px solid #1d1d1b}}
 #zgPf [data-pv] .k{margin:0 0 6px}
+#zgPf .pfw,#zgPf .tgw{max-width:560px}
 /* окно целиком на экране: высота по окну, длинное листается внутри; превью компактнее */
 #zgPf{align-items:center!important;padding:12px!important}#zgPf .md{max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}
 #zgPf .hd{padding:8px 16px!important}#zgPf .hd b{font-size:17px!important}#zgPf .fm,#zgPf .rt{padding:10px 14px!important}#zgPf .ch{padding:3px 7px!important}#zgPf .f{margin:0 0 8px!important}#zgPf .nt{margin-top:6px!important;padding:3px 8px!important}#zgPf pre{min-height:0!important;padding:8px 10px!important;margin:3px 0 8px!important}
@@ -4492,13 +4493,16 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  var box=document.createElement("div");box.id="zgPf";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
  box.innerHTML='<div class="md"><div class="hd"><div><div class="k">ПланФикс · единые теги записей</div><b>Запись в ПланФикс</b></div><button type="button" class="x" data-x>✕ закрыть</button></div>'+
  '<div class="fm"><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
- '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Что сделать"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
+ '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Название задачи"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
  '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
  '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
  '</div><div class="rt"><div class="k">Готовое сообщение</div><pre data-out></pre><div class="bt"><button type="button" class="go" data-tg>Отправить в Telegram ↗</button><button type="button" data-copy>Скопировать</button></div>'+
  '<p class="nt">«Отправить» откроет Telegram с готовым текстом — выберите чат проекта, где есть @planfix_bot, и отправьте. Сообщение уйдёт от вашего имени и попадёт в ПланФикс. Можно и скопировать в комментарий задачи.</p><p class="nt w" data-warn hidden></p></div><div class="pvr" data-pv></div></div>';
  function q(s){return box.querySelector(s);}
- function subRow(t,d){var r=document.createElement("div");r.className="st";r.innerHTML='<span></span><input placeholder="Подзадача"><input type="date"><button type="button" class="rm" title="Убрать">✕</button>';r.children[1].value=t||"";r.children[2].value=d||"";q("[data-sub]").appendChild(r);num();}
+ function isoD(x){return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+ function tomorrow(){var x=new Date();x.setDate(x.getDate()+1);return isoD(x);}
+ function weekEnd(){var x=new Date(),g=x.getDay(),add=(5-g+7)%7;if(g===6||g===0)add=(5-g+7)%7;x.setDate(x.getDate()+add);return isoD(x);}
+ function subRow(t,d){var r=document.createElement("div");r.className="st";var k=q("[data-sub]").children.length+1;r.innerHTML='<span></span><input placeholder="Подзадача '+k+'"><input type="date"><button type="button" class="rm" title="Убрать">✕</button>';r.children[1].value=t||"";r.children[2].value=d||tomorrow();q("[data-sub]").appendChild(r);num();}
  function num(){[].forEach.call(box.querySelectorAll("[data-sub] .st"),function(r,i){r.firstChild.textContent=i+1;});}
  function val(k){var e=q('[data-k="'+k+'"]');return e?String(e.value||"").trim():"";}
  function today(){var x=new Date();return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
@@ -4553,7 +4557,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("on");});
  var btn=document.createElement("button");btn.id="zgPfBtn";btn.type="button";btn.title="Запись в ПланФикс по единым тегам";btn.textContent="ПФ ↗";
- btn.addEventListener("click",function(){if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
+ btn.addEventListener("click",function(){var du=q('[data-k="due"]');if(du&&!du.value)du.value=weekEnd();if(!box.querySelector("[data-sub] .st")){subRow();}build();box.classList.add("on");var i=q('[data-k="name"]');if(i)setTimeout(function(){i.focus();},30);});
  var TH=["color","light"],TI={color:'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3" fill="#fff"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>',dark:'<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10.5 1.5a6.5 6.5 0 1 0 4 11.6A6 6 0 0 1 10.5 1.5z" fill="currentColor"/></svg>',time:'<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>'},TN={color:"Цвет раздела (как раньше)",light:"Белая"};
  function thGet(){try{var m=localStorage.getItem("zgTheme");return TH.indexOf(m)>=0?m:"color";}catch(e){return "color";}}
  function thEff(){return thGet();}

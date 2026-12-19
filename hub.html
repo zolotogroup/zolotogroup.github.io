@@ -4395,6 +4395,7 @@ html[data-zgt="dark"] body{background:#1d1d1b!important}
 @media(max-width:760px){html.open body .top>:is(#zgPfBtn,#zgThBtn).inbar.mob:not(#zg-a):not(#zg-b):not(#zg-c){display:inline-flex!important}}
 /* zg-textbtn-hidden 19.12.2026: «Текст ↗» не виден людям, но остаётся в странице для ботов и чтения с экрана */
 html body .top #zg-sec-tools:not(#zg-x),html body .top #zg-sec-tools button:not(#zg-x){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;border:0!important;white-space:nowrap!important}
+html :is(#zgPfBtn,#zgThBtn):not(.rdy){visibility:hidden!important}html :is(#zgPfBtn,#zgThBtn).rdy{animation:zgFadeIn .18s ease-out}@keyframes zgFadeIn{from{opacity:0}to{opacity:1}}
 html.open :is(#zgPfBtn,#zgThBtn).abs{position:absolute!important;z-index:40;margin:0;border-color:var(--on,#1d1d1b);color:var(--on,#1d1d1b);border-width:1px}html.open :is(#zgPfBtn,#zgThBtn).abs:hover{background:var(--on,#1d1d1b);color:var(--ground,#fff)}html:not(.open) :is(#zgPfBtn,#zgThBtn){display:none!important}
 html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;align-self:center;margin:0}
 @media(min-width:761px){html.open body .top #zgPfBtn.inbar{margin-left:-14px!important}}
@@ -4514,16 +4515,16 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
   if(top&&vis(mb)&&mb.parentNode===top){
    btn.classList.remove("fx","abs");tb.classList.remove("abs");btn.classList.add("inbar","mob");tb.classList.add("inbar","mob");
    if(btn.nextSibling!==mb)top.insertBefore(btn,mb);if(tb.nextSibling!==btn)top.insertBefore(tb,btn);
-   btn.style.cssText="";tb.style.cssText="";btn.style.order=tb.style.order=getComputedStyle(mb).order;return;}
+   btn.style.cssText="";tb.style.cssText="";btn.style.order=tb.style.order=getComputedStyle(mb).order;btn.classList.add("rdy");tb.classList.add("rdy");return;}
   btn.classList.remove("inbar","mob");tb.classList.remove("inbar","mob");
-  if(!top||!vis(ex)){btn.classList.remove("abs");btn.classList.add("fx");btn.style.cssText="";tb.style.display="none";if(btn.parentNode!==document.body)document.body.appendChild(btn);return;}
+  if(!top||!vis(ex)){btn.classList.remove("abs","fx","rdy");tb.classList.remove("abs","rdy");btn.style.cssText="";tb.style.display="none";return;}
   btn.classList.remove("fx");btn.classList.add("abs");tb.classList.add("abs");
   if(btn.parentNode!==document.body)document.body.appendChild(btn);if(tb.parentNode!==document.body)document.body.appendChild(tb);
   var r=ex.getBoundingClientRect(),cs=getComputedStyle(ex),L=cluster(top,ex,r),sx=window.scrollX||0,sy=window.scrollY||0;
   [btn,tb].forEach(function(e){e.style.display="flex";e.style.height=r.height+"px";e.style.fontSize=cs.fontSize;e.style.fontFamily=cs.fontFamily;e.style.top=(r.top+sy)+"px";});
-  btn.style.left=(L-btn.offsetWidth-8+sx)+"px";tb.style.left=(L-btn.offsetWidth-8-tb.offsetWidth-8+sx)+"px";
+  btn.style.left=(L-btn.offsetWidth-8+sx)+"px";tb.style.left=(L-btn.offsetWidth-8-tb.offsetWidth-8+sx)+"px";btn.classList.add("rdy");tb.classList.add("rdy");
  }
- function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){place();thApply();},1000);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}
+ function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){place();thApply();},1000);var zgRdy=0,qd=0;function soon(){if(qd)return;qd=1;requestAnimationFrame(function(){qd=0;place();});}try{var ro=new ResizeObserver(soon);ro.observe(document.body);var tp=document.querySelector(".top");if(tp)ro.observe(tp);}catch(e){}(function burst(){place();if(++zgRdy<40)setTimeout(burst,75);})();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);window.addEventListener("hashchange",soon);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}
  init();
 })();
 </script>

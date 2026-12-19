@@ -4463,6 +4463,10 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
 #zgPf .pfl>span{display:block;font-size:11px;color:#8a8f99;margin:4px 0 3px}#zgPf .pfi{display:flex;gap:7px;align-items:flex-start;padding:2px 0}#zgPf .pfi i{flex:none;width:13px;height:13px;border:1.5px solid #b5bac2;border-radius:3px;margin-top:2px}
 @media(max-width:860px){#zgPf .pvr{grid-template-columns:1fr}#zgPf .pvc+.pvc{border-left:0;border-top:1px solid #1d1d1b}}
 #zgPf [data-pv] .k{margin:0 0 6px}
+/* окно целиком на экране: высота по окну, длинное листается внутри; превью компактнее */
+#zgPf{align-items:center!important;padding:12px!important}#zgPf .md{max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}
+#zgPf .hd{padding:8px 16px!important}#zgPf .hd b{font-size:17px!important}#zgPf .fm,#zgPf .rt{padding:10px 14px!important}#zgPf .ch{padding:3px 7px!important}#zgPf .f{margin:0 0 8px!important}#zgPf .nt{margin-top:6px!important;padding:3px 8px!important}#zgPf pre{min-height:0!important;padding:8px 10px!important;margin:3px 0 8px!important}
+#zgPf .pvc{padding:8px 14px!important}#zgPf .pf2btn{display:none!important}#zgPf .pfw{padding:8px 10px!important}#zgPf .pf2t{font-size:15px!important}#zgPf .pf2s{margin:5px 0 4px!important;padding-bottom:5px!important}#zgPf .pf2f>div{padding:3px 0!important}#zgPf .pf2cm{margin-top:6px!important;padding:4px 8px!important}#zgPf .tgm{padding:8px 10px 10px 30px!important}#zgPf .tgh{padding:5px 10px!important}#zgPf .sm2{margin:4px 0 0!important}
 #zgPf .pfw{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:12px 14px;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#212121}
 #zgPf .pf2btn{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}#zgPf .pf2btn span{background:#8bcf9b;color:#fff;border-radius:6px;padding:4px 9px;font-size:11.5px}
 #zgPf .pf2bc{color:#8a8a8a;font-size:11px;margin-bottom:2px}#zgPf .pf2t{font-size:18px;line-height:1.25;color:#212121}#zgPf .pf2star{color:#9e9e9e;font-size:14px}
@@ -4587,6 +4591,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  /* шапка (лого и кнопки) по ширине плашки открытого раздела; Пульт ПланФикса — во всю ширину */
  function alignTop(){var top=document.querySelector(".top");if(!top)return;var pl=null;
   if(window.innerWidth>760&&document.documentElement.classList.contains("open")){var fs=document.querySelectorAll("iframe[data-sec]");for(var i=0;i<fs.length;i++){var f=fs[i];if(f.hidden||!f.offsetParent||f.dataset.sec==="pult")continue;try{var p=f.contentDocument&&f.contentDocument.querySelector("#zg-stack .zg-plaque, .zg-plaque");if(p){var fr=f.getBoundingClientRect(),pr=p.getBoundingClientRect();if(pr.width>200)pl=[fr.left+pr.left,fr.left+pr.right];}}catch(e){}break;}}
+  if(!pl&&window.innerWidth>760&&document.documentElement.classList.contains("open")&&document.documentElement.dataset.mode==="home"){var hs=["#zg-updband.on",".home"];for(var j=0;j<hs.length&&!pl;j++){var he=document.querySelector(hs[j]);if(he&&he.offsetParent!==null){var hr=he.getBoundingClientRect();if(hr.width>300)pl=[hr.left,hr.right];}}}
   if(!pl){if(top.dataset.zgal){top.style.removeProperty("padding-left");top.style.removeProperty("padding-right");delete top.dataset.zgal;}return;}
   var cs=getComputedStyle(top),tr=top.getBoundingClientRect(),bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,L=Math.max(0,Math.round(pl[0]-tr.left-bl)),R=Math.max(0,Math.round(tr.right-br-pl[1])),k=L+"|"+R;
   if(top.dataset.zgal!==k){top.style.setProperty("padding-left",L+"px","important");top.style.setProperty("padding-right",R+"px","important");top.dataset.zgal=k;}}

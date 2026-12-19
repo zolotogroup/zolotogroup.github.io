@@ -4279,7 +4279,8 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
 #zg-updband .ui .h span::before{content:"новых · "}
 @media (max-width:760px){
  html.open[data-mode="home"] #zg-updband.on:not(.read){flex-direction:row;flex-wrap:wrap;min-height:0;margin:10px 0 4px}
- #zg-updband:not(.read) .ut{flex:1 0 100%;flex-direction:row;align-items:baseline;gap:10px;padding:10px 14px}
+ #zg-updband:not(.read) .ut{flex:1 0 100%;flex-direction:row;align-items:baseline;justify-content:flex-start!important;text-align:left!important;gap:10px;padding:10px 14px}
+ #zg-updband .ut{justify-content:flex-start;text-align:left}
  #zg-updband:not(.read) .ut b{font-size:20px}
  #zg-updband:not(.read) .ut span{font-size:10px;margin:0}
  #zg-updband:not(.read) .ui{flex:1 1 0;border-top:1px solid #3a3a38;border-left:1px solid #3a3a38;padding:8px 10px}
@@ -4359,7 +4360,7 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
       html='<span class="ut"><b>Обновления</b><span class="q">всё прочитано'+(c.last?' · последнее '+esc(dmy(c.last)):'')+'</span>'+tip(c)+'</span><span class="ug">Открыть →</span>';
     } else {
       var col=function(n,k,t){return '<span class="ui'+(n?'':' z')+'"><span class="h"><b>'+(n||'—')+'</b><span>'+k+'</span></span><i>'+esc(n?t:'нового нет')+'</i></span>';};
-      html='<span class="ut"><b>Обновления</b><span class="q">'+(store()?'новое с '+esc(dmy(c.s)):'новое за 2 недели')+'</span>'+tip(c)+'</span>'+col(c.r.n,'Регламенты',c.r.t)+col(c.h.n,'Хаб',c.h.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
+      html='<span class="ut"><b>Обновления</b><span class="q">'+(store()?'новое с '+esc(dmy(c.s)):'новое за 2 недели')+'</span>'+tip(c)+'</span>'+col(c.h.n,'Хаб',c.h.t)+col(c.r.n,'Регламенты',c.r.t)+col(c.p.n,'ПланФикс',c.p.t)+'<span class="ug">Открыть →</span>';
     }
     var s2=html+(tot?'1':'0');
     if(s2!==sig){ sig=s2; b.innerHTML=html; b.classList.toggle('read',!tot); }
@@ -4485,6 +4486,11 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
 #zgPf .pg{display:inline-block;background:#2f7fd6;color:#fff;font-size:11px;padding:1px 7px;margin-right:6px;border-radius:3px}#zgPf .pl{display:inline-block;min-width:88px;color:#6f6f6c;font-size:12px}#zgPf .sm2{font-size:11px;color:#6f6f6c;margin:8px 0 0}
 @media(max-width:860px){#zgPf .md{grid-template-columns:1fr}#zgPf .fm{border-right:0;border-bottom:1px solid #1d1d1b}#zgPf .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#zgPf .st{grid-template-columns:18px 1fr 130px 22px}}
 /* zg-pf-tight 19.12.2026: окно «ПФ» ещё компактнее */
+#zgPfTip{position:fixed;z-index:9000;width:min(340px,calc(100vw - 24px));background:#1d1d1b;color:#fff;border-top:4px solid #b7cd00;padding:12px 14px 12px;box-shadow:0 12px 30px rgba(0,0,0,.25);font:14px/1.4 Stratos,-apple-system,Arial,sans-serif;animation:zgFadeIn .2s ease-out}#zgPfTip[hidden]{display:none}
+#zgPfTip:before{content:"";position:absolute;top:-12px;right:calc(var(--ax,40px) - 8px);border:8px solid transparent;border-bottom-color:#b7cd00}
+#zgPfTip .tk{display:block;font:10px/1.4 "Aeroport Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#b7cd00;margin-bottom:4px}#zgPfTip b{display:block;font-weight:500;font-size:16px;margin-bottom:4px}#zgPfTip p{margin:0 0 10px;color:#d8d8d4;font-size:13px}
+#zgPfTip .ta{display:flex;gap:8px}#zgPfTip .ta button{all:unset;cursor:pointer;padding:7px 12px;font:11px/1 "Aeroport Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #fff}#zgPfTip .ta [data-go]{background:#b7cd00;border-color:#b7cd00;color:#1d1d1b}
+#zgPfTip.mob{left:12px;right:12px!important;bottom:12px;top:auto!important;width:auto}#zgPfTip.mob:before{display:none}
 html.zg-all body .home .card .t{-webkit-hyphens:manual!important;hyphens:manual!important;word-break:normal!important;overflow-wrap:normal!important}
 html body #zgPf .chips.grp{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 10px}html body #zgPf .cg{grid-column:span 1;border-top:2px solid #1d1d1b;padding-top:3px;min-width:0}html body #zgPf .cg:nth-child(2){grid-column:span 2}html body #zgPf .cg.me{border-top-color:#b7cd00}html body #zgPf .cgh b,html body #zgPf .cgh span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}html body #zgPf .cgh span{text-transform:none;letter-spacing:0;font:11px/1.3 Stratos,-apple-system,Arial,sans-serif;color:#8a8a86}html body #zgPf .cgh{margin:0 0 4px;min-height:0;font:9px/1.3 "Aeroport Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6f6f6c}html body #zgPf .cg.me .cgh{color:#1d1d1b}html body #zgPf .cgh i{font-style:normal;background:#b7cd00;color:#1d1d1b;padding:0 4px}html body #zgPf .cgb{display:grid;gap:3px}html body #zgPf .cg:nth-child(2) .cgb{grid-template-columns:1fr 1fr}html body #zgPf .cgb .ch{display:block}
 @media(max-width:860px){html body #zgPf .chips.grp{grid-template-columns:1fr 1fr}html body #zgPf .cg:nth-child(2){grid-column:1/-1}}
@@ -4691,6 +4697,17 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
   inp.addEventListener("blur",function(){setTimeout(function(){dd.hidden=true;},150);});
   dd.addEventListener("mousedown",function(e){var b=e.target.closest("[data-ci]");e.preventDefault();if(b)pick(+b.dataset.ci);});
  }catch(e){}}
+ function pfTip(){try{var R=document.documentElement,b=document.getElementById("zgPfBtn"),tp=document.getElementById("zgPfTip");
+  var end=new Date(2026,11,27).getTime(),gone=false;try{gone=localStorage.getItem("zgPfTip")==="1";}catch(e){}
+  var show=!gone&&Date.now()<end&&R.classList.contains("open")&&b&&b.classList.contains("rdy")&&b.offsetParent&&!box.classList.contains("on");
+  if(!show){if(tp)tp.hidden=true;return;}
+  if(!tp){tp=document.createElement("div");tp.id="zgPfTip";tp.setAttribute("role","dialog");tp.setAttribute("aria-label","Новое: кнопка ПФ");
+   tp.innerHTML='<span class="tk">Новое на неделе</span><b>Запись в ПланФикс — прямо из хаба</b><p>Кнопка «ПФ ↗» собирает сообщение для @planfix_bot: выберите чат проекта, тег и срок — текст готов, превью показывает, как будет в Telegram и в ПланФиксе. Отправка — в один клик.</p><div class="ta"><button type="button" data-go>Попробовать</button><button type="button" data-no>Понятно</button></div>';
+   document.body.appendChild(tp);
+   tp.addEventListener("click",function(e){if(e.target.closest("[data-go]")){try{localStorage.setItem("zgPfTip","1");}catch(x){}tp.hidden=true;b.click();}else if(e.target.closest("[data-no]")){try{localStorage.setItem("zgPfTip","1");}catch(x){}tp.hidden=true;}});}
+  var r=b.getBoundingClientRect(),mob=window.innerWidth<=760;tp.classList.toggle("mob",mob);
+  if(!mob){tp.style.top=Math.round(r.bottom+12)+"px";tp.style.right=Math.max(12,Math.round(window.innerWidth-r.right))+"px";tp.style.setProperty("--ax",Math.round(r.width/2)+"px");}else{tp.style.top="";tp.style.right="";}
+  tp.hidden=false;}catch(e){}}
  function eqCards(){var R=document.documentElement,on=R.classList.contains("open")&&R.classList.contains("zg-all")&&R.classList.contains("zg-ov-cols")&&R.dataset.mode==="home"&&window.innerWidth>760;
   if(!on){if(window.__zgEq){[].forEach.call(document.querySelectorAll(".home .card[data-zgeq]"),function(c){c.style.minHeight="";c.removeAttribute("data-zgeq");});window.__zgEq="";}return;}
   var cs=[].filter.call(document.querySelectorAll(".home .card"),function(c){return c.offsetParent!==null;});if(!cs.length)return;
@@ -4704,7 +4721,7 @@ html body #zgPf .pf2cm{padding:3px 8px!important;font-size:12px;margin-top:6px}
   for(var i=0;i<all.length&&i<120;i++){var e=all[i];if(st.contains(e)||e.contains(st))continue;var r=e.getBoundingClientRect();if(!r.width||r.height<40||r.top<sr.bottom-2||r.width<sr.width*0.6)continue;if(!best||r.width*r.height>best.width*best.height)best=r;}
   if(!best)return;var L=Math.round(best.left-sr.left),R=Math.round(sr.right-best.right);if(L<4&&R<4)return;if(L<0||R<0||L>200||R>200)return;
   st.style.setProperty("padding-left",L+"px","important");st.style.setProperty("padding-right",R+"px","important");}
- function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){alignTop();homeFix();roleChips();rrPanel();cddInit();eqCards();place();thApply();},1000);window.addEventListener("resize",function(){window.__zgEq="";eqCards();});window.addEventListener("resize",function(){alignTop();});var zgRdy=0,qd=0;function soon(){if(qd)return;qd=1;requestAnimationFrame(function(){qd=0;place();});}try{var ro=new ResizeObserver(soon);ro.observe(document.body);var tp=document.querySelector(".top");if(tp)ro.observe(tp);}catch(e){}(function burst(){place();if(++zgRdy<40)setTimeout(burst,75);})();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);window.addEventListener("hashchange",soon);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}
+ function init(){if(!document.body)return setTimeout(init,50);document.body.appendChild(box);document.body.appendChild(btn);thApply();place();setInterval(function(){alignTop();homeFix();roleChips();rrPanel();cddInit();pfTip();eqCards();place();thApply();},1000);window.addEventListener("resize",function(){window.__zgEq="";eqCards();});window.addEventListener("resize",function(){alignTop();});var zgRdy=0,qd=0;function soon(){if(qd)return;qd=1;requestAnimationFrame(function(){qd=0;place();});}try{var ro=new ResizeObserver(soon);ro.observe(document.body);var tp=document.querySelector(".top");if(tp)ro.observe(tp);}catch(e){}(function burst(){place();if(++zgRdy<40)setTimeout(burst,75);})();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);window.addEventListener("hashchange",soon);document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IFRAME")thApply();},true);window.addEventListener("resize",place);}
  init();
 })();
 </script>

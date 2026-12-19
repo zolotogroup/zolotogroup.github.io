@@ -4463,6 +4463,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
 #zgPf .pfl>span{display:block;font-size:11px;color:#8a8f99;margin:4px 0 3px}#zgPf .pfi{display:flex;gap:7px;align-items:flex-start;padding:2px 0}#zgPf .pfi i{flex:none;width:13px;height:13px;border:1.5px solid #b5bac2;border-radius:3px;margin-top:2px}
 @media(max-width:860px){#zgPf .pvr{grid-template-columns:1fr}#zgPf .pvc+.pvc{border-left:0;border-top:1px solid #1d1d1b}}
 #zgPf [data-pv] .k{margin:0 0 6px}
+#zgPf .cset{display:inline-flex;border:1px solid #1d1d1b;margin:0 0 5px}#zgPf .cset[hidden]{display:none}#zgPf .cset button{all:unset;cursor:pointer;padding:3px 10px;font-size:12px;background:#fff}#zgPf .cset button[aria-pressed=true]{background:#1d1d1b;color:#fff}
 #zgPf .chn{font-size:12px;color:#6f6f6c;margin-top:3px;min-height:0}
 #zgPf .pfw,#zgPf .tgw{max-width:560px}
 /* окно целиком на экране: высота по окну, длинное листается внутри; превью компактнее */
@@ -4493,7 +4494,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  var tag="task";
  var box=document.createElement("div");box.id="zgPf";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
  box.innerHTML='<div class="md"><div class="hd"><div><div class="k">ПланФикс · единые теги записей</div><b>Запись в ПланФикс</b></div><button type="button" class="x" data-x>✕ закрыть</button></div>'+
- '<div class="fm"><div class="f"><label>Чат проекта — куда отправить</label><input data-k="chat" list="zgPfChats" placeholder="Номер или название МП, например 290" autocomplete="off"><datalist id="zgPfChats"></datalist><div class="chn" data-chn></div></div><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
+ '<div class="fm"><div class="f"><label>Чат — куда отправить</label><div class="cset" data-cset hidden><button type="button" data-cs="p" aria-pressed="true">Проекты</button><button type="button" data-cs="i" aria-pressed="false">Внутренние ZG</button></div><input data-k="chat" list="zgPfChats" placeholder="Номер или название МП, например 290" autocomplete="off"><datalist id="zgPfChats"></datalist><div class="chn" data-chn></div></div><div class="f"><label>Тег — только из 10 единых</label><div class="chips">'+T.map(function(t){return '<button type="button" class="ch" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tag)+'">#'+t[0]+'<i>'+E(t[1])+'</i></button>';}).join("")+'</div></div>'+
  '<div data-v="task"><div class="two tw"><div class="f"><label>Задача</label><input data-k="name" placeholder="Название задачи"></div><div class="f"><label>Срок («До:»)</label><input type="date" data-k="due"></div></div><div class="f"><label>Подзадачи</label><div data-sub></div><button type="button" class="add" data-add>+ подзадача</button></div></div>'+
  '<div data-v="delay" hidden><div class="f"><label>Что просрочено</label><input data-k="what" placeholder="Этап, документ или задача"></div><div class="f"><label>Причина</label><input data-k="why" placeholder="Почему сдвинулось"></div><div class="f"><label>Новый срок</label><input type="date" data-k="nd"></div></div>'+
  '<div data-v="text" hidden><div class="f"><label>Текст записи</label><textarea data-k="text" placeholder="Коротко и по делу"></textarea></div></div>'+
@@ -4512,9 +4513,10 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  function dh(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3])+" "+MN[+m[2]-1]:"";}
  function dd(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+"-"+m[2]+"-"+m[1]:"";}
  function days(v){var t=today();if(!v)return "";var n=Math.round((Date.parse(v)-Date.parse(t))/864e5);return n<0?" ("+n+" д)":n===0?" (сегодня)":" (+"+n+" д)";}
- function chats(){var m=window.__zgM&&window.__zgM._tgchats;return (m&&m.list)||[];}
+ var cset="p";function topRole(){var r=(window.__zgRoleId||"")+"|"+(window.__zgHubG||"");return /(^|\|)(gd|share)(\||$)/.test(r);}
+ function chats(){var m=window.__zgM&&window.__zgM._tgchats;if(!m)return [];return (cset==="i"&&topRole()?m.inner:m.list)||[];}
  function curChat(){var s=val("chat").toLowerCase();if(!s)return null;var L=chats(),i;for(i=0;i<L.length;i++)if(L[i].t.toLowerCase()===s)return L[i];for(i=0;i<L.length;i++)if(L[i].n===s||L[i].t.toLowerCase().indexOf(s)===0)return L[i];return null;}
- function fillChats(){var dl=q("#zgPfChats");if(!dl||dl.childNodes.length)return;var L=chats();dl.innerHTML=L.map(function(c){return '<option value="'+E(c.t)+'"></option>';}).join("");var inp=q('[data-k="chat"]');if(inp&&!L.length)inp.placeholder="Список чатов появится после ближайшего обновления";}
+ function fillChats(force){var cs=q("[data-cset]");if(cs)cs.hidden=!topRole();var dl=q("#zgPfChats");if(!dl||(dl.childNodes.length&&!force))return;var L=chats();dl.innerHTML=L.map(function(c){return '<option value="'+E(c.t)+'"></option>';}).join("");var inp=q('[data-k="chat"]');if(inp&&!L.length)inp.placeholder="Список чатов появится после ближайшего обновления";}
  function build(){
   var v=tag==="task"?"task":tag==="delay"?"delay":"text";var ch=curChat();var chn=q("[data-chn]");if(chn)chn.textContent=val("chat")?(ch?(ch.c?"Чат найден: кнопка откроет его в Telegram":"Чат найден, но это старая группа без ссылки — выберите его в Telegram вручную"):"Чат не найден — проверьте номер МП"):"";
   [].forEach.call(box.querySelectorAll("[data-v]"),function(e){e.hidden=e.dataset.v!==v;});
@@ -4554,6 +4556,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
   if(e.target===box||e.target.closest("[data-x]")){box.classList.remove("on");return;}
   var c=e.target.closest(".ch");if(c){tag=c.dataset.t;[].forEach.call(box.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",b===c);});build();return;}
   if(e.target.closest("[data-add]")){subRow();build();return;}
+  var csb=e.target.closest("[data-cs]");if(csb){cset=csb.dataset.cs;[].forEach.call(box.querySelectorAll("[data-cs]"),function(b){b.setAttribute("aria-pressed",b===csb);});var ci=q('[data-k="chat"]');if(ci){ci.value="";ci.placeholder=cset==="i"?"Название чата, например ZG_РП":"Номер или название МП, например 290";}fillChats(true);build();return;}
   var rm=e.target.closest(".rm");if(rm){rm.parentNode.remove();num();build();return;}
   var tg=e.target.closest("[data-tg]");if(tg){if(tg.disabled)return;var txt=q("[data-out]").textContent,cc=curChat();if(cc&&cc.c){try{navigator.clipboard.writeText(txt);}catch(x){}var w=q("[data-warn]");w.hidden=false;w.textContent="Текст скопирован. В открывшемся чате «"+cc.t+"» вставьте его (Cmd+V) и нажмите «Отправить».";window.open("https://t.me/c/"+cc.c+"/999999999","_blank","noopener");}else window.open("https://t.me/share/url?url="+encodeURIComponent(txt),"_blank","noopener");return;}
   var cp=e.target.closest("[data-copy]");if(cp&&!cp.disabled){var s=q("[data-out]").textContent;

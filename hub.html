@@ -4384,6 +4384,8 @@ html.open .top :is(#zgPfBtn,#zgThBtn).inbar:hover{background:var(--on,#1d1d1b);c
 html[data-zgt="dark"]{--ground:#1d1d1b!important;--on:#fff!important;color-scheme:dark}
 html[data-zgt="dark"] body{background:#1d1d1b!important}
 @media(max-width:760px){html.open body .top>:is(#zgPfBtn,#zgThBtn).inbar.mob:not(#zg-a):not(#zg-b):not(#zg-c){display:inline-flex!important}}
+/* zg-textbtn-hidden 19.12.2026: «Текст ↗» не виден людям, но остаётся в странице для ботов и чтения с экрана */
+html body .top #zg-sec-tools button[data-a="open"]:not(#zg-x){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;border:0!important;white-space:nowrap!important}
 html.open :is(#zgPfBtn,#zgThBtn).abs{position:absolute!important;z-index:40;margin:0;border-color:var(--on,#1d1d1b);color:var(--on,#1d1d1b);border-width:1px}html.open :is(#zgPfBtn,#zgThBtn).abs:hover{background:var(--on,#1d1d1b);color:var(--ground,#fff)}html:not(.open) :is(#zgPfBtn,#zgThBtn){display:none!important}
 html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;align-self:center;margin:0}
 @media(min-width:761px){html.open body .top #zgPfBtn.inbar{margin-left:-14px!important}}
@@ -4493,7 +4495,7 @@ html.open .top #zgPfBtn.inbar{position:static;display:inline-flex;flex:0 0 auto;
  }
  tb.addEventListener("click",function(){var m=TH[(TH.indexOf(thGet())+1)%TH.length];try{localStorage.setItem("zgTheme",m);}catch(e){}thApply();});
  function vis(e){return !!e&&getComputedStyle(e).display!=="none"&&!!e.getClientRects().length;}
- function cluster(top,ex,r){var L=r.left,ch=true,els=[].slice.call(top.querySelectorAll("button,a,[role=button]")).filter(function(e){return e!==ex&&e!==btn&&e!==tb&&vis(e);}).map(function(e){return e.getBoundingClientRect();}).filter(function(q){return q.width&&q.bottom>r.top+2&&q.top<r.bottom-2;});
+ function cluster(top,ex,r){var L=r.left,ch=true,els=[].slice.call(top.querySelectorAll("button,a,[role=button]")).filter(function(e){return e!==ex&&e!==btn&&e!==tb&&vis(e);}).map(function(e){return e.getBoundingClientRect();}).filter(function(q){return q.width>4&&q.bottom>r.top+2&&q.top<r.bottom-2;});
   while(ch){ch=false;for(var i=0;i<els.length;i++){var q=els[i];if(q.left<L-1&&q.right<=L+1&&q.right>=L-30){L=q.left;ch=true;}}}return L;}
  function place(){
   var top=document.querySelector(".top"),mb=document.getElementById("menubtn"),ex=document.getElementById("exitbtn");

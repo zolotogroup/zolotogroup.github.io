@@ -1377,6 +1377,8 @@ async function mpShow(doc, tab){
    mpFit(fr); mpPinWatch(fr);
    try{ const w=fr.contentWindow; w.addEventListener('hashchange',()=>setTimeout(()=>{ mpFit(fr); if(/^#mp-/.test(w.location.hash)){ try{ fr.scrollIntoView({block:'start'}); }catch(e){} } },60)); new w.ResizeObserver(()=>mpFit(fr)).observe(fr.contentDocument.body); }catch(e){}
    if(file==='main'&&doc.__zgRpTab&&doc.__zgRpTab!=='pay'){ try{ fr.contentWindow.location.hash='#'+doc.__zgRpTab; }catch(e){} }
+   /* ссылка из напоминания: hub.html?mp=<id ПФ>#rp — сразу карточка МП (19.12.2026) */
+   if(file==='main'&&!window.__zgMpDeep){ try{ const q=(location.search.match(/[?&]mp=(\d+)/)||[])[1]; if(q){ window.__zgMpDeep=1; setTimeout(()=>{ try{ fr.contentWindow.location.hash='#mp-'+q; }catch(e){} },200); } }catch(e){} }
   });
  }else if(file==='main'){
   /* хеш ставим только при смене вкладки — переходы внутри МП (#mp-…) не сбиваем */

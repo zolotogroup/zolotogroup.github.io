@@ -1380,6 +1380,10 @@ async function mpShow(doc, tab){
    if(file==='main'&&doc.__zgRpTab&&doc.__zgRpTab!=='pay'){ try{ fr.contentWindow.location.hash='#'+doc.__zgRpTab; }catch(e){} }
    /* ссылка из напоминания: hub.html?mp=<id ПФ>#rp — сразу карточка МП (19.12.2026) */
    if(file==='main'&&!window.__zgMpDeep){ try{ const q=(location.search.match(/[?&]mp=(\d+)/)||[])[1]; if(q){ window.__zgMpDeep=1; setTimeout(()=>{ try{ fr.contentWindow.location.hash='#mp-'+q; }catch(e){} },200); } }catch(e){} }
+   /* ссылка из сводки документов: hub.html?rp=<фамилия>#rp — строка этого РП в «Нагрузке РП» (20.12.2026) */
+   if(file==='main'&&!window.__zgRpDeep){ try{ const r=(location.search.match(/[?&]rp=([^&#]+)/)||[])[1]; if(r){ window.__zgRpDeep=1; const nm=decodeURIComponent(r).toLowerCase(); let k=0;
+    const tm=setInterval(()=>{ try{ const d=fr.contentDocument; const L=d?[...d.querySelectorAll('tr,li,.row,[data-rp]')].filter(e=>e.offsetParent&&e.textContent.toLowerCase().indexOf(nm)>=0&&e.textContent.length<600):[];
+     if(L.length||++k>60){ clearInterval(tm); const e=L[0]; if(e){ const b=[...e.querySelectorAll('button,a,[role=button]')].find(x=>/неполн/i.test(x.textContent)); e.scrollIntoView({block:'center'}); e.style.outline='3px solid #b7cd00'; e.style.outlineOffset='2px'; if(b) b.click(); } } }catch(x){} },300); } }catch(e){} }
   });
  }else if(file==='main'){
   /* хеш ставим только при смене вкладки — переходы внутри МП (#mp-…) не сбиваем */

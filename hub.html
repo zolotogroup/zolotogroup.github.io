@@ -2012,6 +2012,7 @@ if((frame&&frame.dataset.sec)==='subs') css+='html body .tabs{flex-wrap:wrap!imp
  css+='/*zg-m22*/html body h2:not(.clps):not(.grp):not([class*=lab]){font-size:23px!important;line-height:1.15!important}@media (max-width:760px){html body h2:not(.clps):not(.grp):not([class*=lab]){font-size:21px!important}html body table.hp-tasks{width:100%!important;min-width:0!important;table-layout:fixed!important}html body table.hp-tasks td,html body table.hp-tasks th{overflow-wrap:anywhere!important;padding-left:4px!important;padding-right:4px!important}html body dl.abbr dd,html body dl.abbr>div{min-width:0!important;overflow-wrap:anywhere!important}}';
  css+='/*zg-m23 стандарт*/html{scrollbar-gutter:stable}html body{--muted:#6f6f6c}html body h3:not(.clps):not(.grp):not([class*=lab]):not([class*=cap]){font-family:"Zoloto Display","Stratos",sans-serif!important;font-size:16.5px!important;line-height:1.2!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.02em!important}html body table th{font-family:"Aeroport Mono",monospace!important;font-size:11px!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.06em!important}html body td{font-variant-numeric:tabular-nums}html body .card,html body .tile,html body .panel,html body article.card{border-radius:0!important}html body #strip.strip:empty{min-height:94px}html body #lead.lead:empty{min-height:3.2em}@media (max-width:760px){html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{font-size:16px!important}html body #strip.strip:empty{min-height:188px}}';
  css+='/*zg-m24*/html body .tile .n{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;column-gap:6px!important;row-gap:0!important;font-size:clamp(34px,3.6vw,56px)!important;min-width:0!important}html body .tile .n small{margin-left:0!important;white-space:normal!important;min-width:0}html body .tw table.mx{background:#fff}';
+ css+='/*zg-m25*/html body button.btn,html body a.btn{font-family:"Aeroport Mono",monospace!important;font-size:11px!important;font-weight:400!important;letter-spacing:.1em!important;text-transform:uppercase!important;min-height:34px;border-radius:0!important}html body .eyebrow,html body p.cap,html body span.cap,html body td.cap{font-family:"Aeroport Mono",monospace!important;font-size:11px!important;letter-spacing:.1em!important;text-transform:uppercase!important}html body main a:not([class]),html body .wrap a:not([class]),html body section a:not([class]){text-decoration-thickness:1px;text-underline-offset:2px}';
  if(st.textContent!==css) st.textContent=css;
  if(window.liftSmall) liftSmall(doc);
  if(!st.isConnected) (doc.head||doc.documentElement).appendChild(st);
@@ -3315,6 +3316,13 @@ function show(k){
      try{ if(f.contentWindow&&f.contentWindow.__zgAddWeeks) f.contentWindow.__zgAddWeeks(arch); }catch(e){}
     });
    }
+   /* zg-veil 21.12.2026: раздел показываем, когда он оформлен и шрифты загружены, — без скачков при загрузке */
+   try{ if(!document.getElementById('zg-veil-css')){ const s=document.createElement('style'); s.id='zg-veil-css'; s.textContent='iframe.zg-veil{opacity:0!important}iframe{transition:opacity .16s ease}'; document.head.appendChild(s); }
+    f.classList.add('zg-veil'); clearTimeout(f.__zgVeilT);
+    const unveil=()=>{ clearTimeout(f.__zgVeilT); f.classList.remove('zg-veil'); };
+    f.__zgVeilT=setTimeout(unveil,2500);
+    f.addEventListener('load',function zgVeil(){ f.removeEventListener('load',zgVeil); const fin=()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(unveil)),500); let d=null; try{ d=f.contentDocument; }catch(e){} try{ (d&&d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(fin,fin); }catch(e){ fin(); } });
+   }catch(e){}
    f.srcdoc=html;}
   document.getElementById('swn').textContent=NOTE[k]||'';
   zgRpHead(k);

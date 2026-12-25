@@ -221,7 +221,9 @@
   add('lessons', '.lesson-card{border-radius:0;border:1px solid ' + INK + ';background:#fff}'); add('route', '.offcard{border:1px solid ' + INK + ';background:#fff}');
   add('kp', 'select{text-overflow:ellipsis;padding-right:34px}');
   add('hroniki', '', '.zleg>button{flex-direction:column;align-items:flex-start;height:auto;gap:3px;padding:2px 4px 2px 7px}.zleg>button span{width:auto;max-width:100%;overflow:visible;white-space:normal;line-height:1.25;align-items:flex-start}');
-  add('navsum', '', '#projectSelect{width:calc(100vw - 32px);max-width:none}.project-select{width:auto;max-width:none}');
+  add('navsum', '', '#projectSelect{width:calc(100vw - 32px);max-width:none}.project-select{width:auto;max-width:none}.top-stats-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:hidden}.top-stats-row .stat{border:0;margin:0;box-shadow:none;padding:11px 14px;background:none;min-width:0}.top-stats-row .stat:nth-child(even){border-left:1px solid ' + INK + '}.top-stats-row .stat:nth-child(n+3){border-top:1px solid ' + INK + '}.top-stats-row .contract-action{grid-column:1/-1;border:0;border-top:1px solid ' + INK + ';margin:0;padding:10px 14px;box-shadow:none}.top-stats-row .stat .l{white-space:normal;overflow:visible;text-overflow:clip;font-size:13px;line-height:1.3}');
+  S.navsum = (S.navsum || []).concat([['.top-stats-row .stat .l', '13px']]);
+  add('rp', '', '.mpl>li.s2|.mpl>li.s2>div{min-width:0}.mpl>li.s2{grid-template-columns:minmax(0,1fr)}.mpl .cg{flex-wrap:wrap}.mpl span.tag{white-space:normal;height:auto;max-width:100%;box-sizing:border-box}');
   ['orgdoc', 'kp', 'lessons'].forEach(function (k) { add(k, '', '#zg-stack nav.zg-sub{' + ONE + '}#zg-stack nav.zg-sub>button|#zg-stack nav.zg-sub>a{flex:0 0 auto;white-space:nowrap;width:auto}'); });
   function kind(s) { return FIN.indexOf(s) >= 0 ? 'fin' : s; }
   function into(d, k) {

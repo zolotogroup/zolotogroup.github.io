@@ -105,6 +105,28 @@
   C.ofis = C.ten = C.fin.slice(C.fin.indexOf('.tiles{'));
   ['srcdata', 'names', 'contacts', 'lessons'].forEach(function (k) { C[k] = C[k] || ''; });
   Object.keys(A).forEach(function (k) { if (k !== 'hroniki') C[k] = (C[k] || '') + '#zg-stack nav.zg-sub|#zg-stack .zg-rp-top|#zg-stack .zg-sub .subtabs{' + ONE + '}#zg-stack nav.zg-sub>button|#zg-stack nav.zg-sub>a|#zg-stack .zg-rp-top>button|#zg-stack .zg-sub .subtabs>button{flex:0 0 auto;white-space:nowrap;width:auto}'; });
+  /* ---------- шаг 3: читаемый текст и одинаковые таблицы ---------- */
+  var COM = 'thead th|thead th button{font-family:' + MO + ';font-size:12px;font-weight:400;line-height:1.35;letter-spacing:0;text-transform:none;color:' + GR + '}';
+  A.plan = BT('.pbar .fb', 36) + '.pbar .fb{padding:0 12px;font-size:14px}' + act('.pbar .fb', 'background:' + LIME + ';color:' + INK) + '#prange{background:#fff;color:' + INK + '}#pgrid .pdh{font:400 13px/1.4 ' + ST + ';letter-spacing:0;text-transform:none}#pgrid .pg{font:400 12px/1.5 ' + MO + ';letter-spacing:0;text-transform:none}#pgrid .pw i{font:400 13px/1.4 ' + ST + '}#pgrid .pwk{font:400 13px/1.4 ' + ST + ';letter-spacing:0;text-transform:none}#pgrid .pmt{font:400 12px/16px ' + ST + ';height:16px}#pgrid .pmt::before{top:5px}#pgrid .pb em{font:400 12px/1.4 ' + ST + ';letter-spacing:0;text-transform:none}';
+  A.contacts += '.tbl td{font-size:14px}.tbl tr.f input|.tbl tr.f select{height:32px;border:1px solid #b9b9b5;font:400 13px/1.2 ' + ST + ';border-radius:0}.src{font:400 12px/1.3 ' + ST + '}';
+  A.navsum += '#tableHead .th-label{font:400 12px/1.35 ' + MO + ';letter-spacing:0;text-transform:none;color:' + GR + '}#itemsBody .small-text{font:400 13px/1.4 ' + ST + '}#itemsBody .pill{font:400 13px/1.3 ' + ST + ';letter-spacing:0;text-transform:none;background:#fff;color:' + INK + ';border:1px solid ' + INK + ';border-radius:0}#itemsBody .pill .dot{display:none}#itemsBody .nm{font-size:14px}';
+  A.tasks += '.lay .cap{letter-spacing:0}';
+  A.graf += '.lc .mt|.lc .mt *{font-family:' + ST + ';letter-spacing:0;text-transform:none}'; S.graf = [['.lc .mt', L12], ['.lc .mt b', L12]];
+  A.sdacha += '#lcol .e.soon|#lcol .e.soon *{color:' + INK + '}';
+  A.hroniki += '.zrt small{white-space:nowrap}';
+  A.navsum += '.tablewrap{overflow-x:auto;max-width:100%}';
+  A.contacts += '.tbl td a{font-family:' + ST + ';font-size:14px}';
+  S.contacts = [['.tbl td', '14px'], ['.tbl .nmt', '14px'], ['.tbl .src', '12px']]; S.plan = [['#pgrid .pw i', T13], ['#pgrid .pwk', T13], ['#pgrid .pg', L12], ['#pgrid .pmt', L12]];
+  var DENSE = '.lc,#lcol,.hc,.gr,.tl,.tlh,.w>.rc,svg,canvas,.zfh,.spine,.shelf,.thumb,.zleg';
+  // всё, что мельче 12 пикселей, поднимаем до 12; если строка перестала помещаться — оставляем как было
+  function small(d, root) {
+    var W = d.defaultView, seen = d.__zgSm = d.__zgSm || new W.WeakSet(), w = d.createTreeWalker(root || d.body, 4), n, L = [];
+    while ((n = w.nextNode())) { var e = n.parentElement; if (!e || seen.has(e) || !n.data.trim() || !e.getClientRects().length) continue; seen.add(e); if (/^(SCRIPT|STYLE|OPTION)$/.test(e.tagName) || e.closest(DENSE)) continue; if (parseFloat(W.getComputedStyle(e).fontSize) < 11.9) L.push(e); }
+    var box = L.map(function (e) { var c = e.closest('td,th,button,a,label,div') || e; for (var p = e, q = 0; p && q < 4; p = p.parentElement, q++) if (/hidden|clip/.test(W.getComputedStyle(p).overflowX)) { c = p; break; } return [c, c.scrollWidth - c.clientWidth, c.scrollHeight - c.clientHeight, e.style.fontSize, e.style.getPropertyPriority('font-size')]; });
+    L.forEach(function (e) { e.style.setProperty('font-size', '12px', 'important'); });
+    var bad = L.map(function (e, i) { var c = box[i][0]; return c.scrollWidth - c.clientWidth > Math.max(1, box[i][1] + 1) || c.scrollHeight - c.clientHeight > Math.max(3, box[i][2] + 3); });
+    L.forEach(function (e, i) { if (bad[i]) { if (box[i][3]) e.style.setProperty('font-size', box[i][3], box[i][4]); else e.style.removeProperty('font-size'); } });
+  }
   function sizes(d, k) { (S[k] || []).forEach(function (p) { each(d, p[0], function (e) { if (e.style.getPropertyPriority('font-size') === 'important') setI(e, 'font-size', p[1]); }); }); }
   var RD = { sdacha: '#strip>.ov .v', rp: '.pstrip>.rd .v', pult: '.kpi.bad .v', hroniki: '.kpi.bad .v', tasks: '#kp>.r b' };
   function reds(d, k) { if (RD[k]) each(d, RD[k], function (e) { setI(e, 'color', /[1-9]/.test(e.textContent) ? 'rgb(196, 10, 17)' : 'rgb(29, 29, 27)'); }); }
@@ -156,10 +178,10 @@
   };
   function kind(s) { return FIN.indexOf(s) >= 0 ? 'fin' : s; }
   function into(d, k) {
-    if ((C[k] === undefined && !A[k]) || !d || !d.body || !d.head) return; var st = d.getElementById('zg-kit');
+    if (!k || k === 'prompts' || !d || !d.body || !d.head) return; var st = d.getElementById('zg-kit');
     if (!st) {
-      st = d.createElement('style'); st.id = 'zg-kit'; st.textContent = css(A[k] || '') + '@media ' + PH + '{' + css(C[k] || '') + '}'; d.head.appendChild(st);
-      var W = d.defaultView, t = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (F[k] && W.matchMedia(PH).matches) F[k](d); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
+      st = d.createElement('style'); st.id = 'zg-kit'; st.textContent = css(COM + (A[k] || '')) + '@media ' + PH + '{' + css(C[k] || '') + '}'; d.head.appendChild(st);
+      var W = d.defaultView, t = 0, sm = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (k === 'navsum') each(d, '.tablewrap', function (e) { setI(e, 'overflow-x', W.matchMedia(PH).matches ? 'visible' : 'auto'); }); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (F[k] && W.matchMedia(PH).matches) F[k](d); if (!sm) sm = W.setTimeout(function () { sm = 0; try { small(d); } catch (e) {} }, 500); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
       new W.MutationObserver(q).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', q); go();
     }
   }

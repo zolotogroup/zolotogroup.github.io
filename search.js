@@ -1,9 +1,10 @@
 /* Поиск по всему хабу (24.12.2026). Работает в браузере по уже расшифрованным разделам (PAGES): ничего не хранит и не отправляет.
-   Пока только для входа ГД: в «Калькуляторе» и «Пульте» часть вкладок скрыта от ролей лишь на экране, поиск бы их показал. */
+   25.12.2026: для всех паролей. Ищем только в том, что открыл этот пароль. Где часть вкладок скрыта от роли лишь на экране
+   (Калькулятор, Пульт, Финансы, Оргструктура), в поиск попадает только название раздела, без текста. */
 (function(){
  if(window.__zgFind)return;
- var ROLE=['gd'],MAX=60,idx={},pop,inp,list,side,st,sec='',res=[],sel=0,built=0,tm=0,run=0;
- function on(){try{return ROLE.indexOf(window.__zgRoleId||'')>=0&&document.documentElement.classList.contains('open')&&!document.documentElement.classList.contains('guest')&&!!PAGES}catch(e){return false}}
+ var MAX=60,idx={},pop,inp,list,side,st,sec='',res=[],sel=0,built=0,tm=0,run=0;
+ function on(){try{return document.documentElement.classList.contains('open')&&secs().length>0}catch(e){return false}}
  function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[\u00a0\u202f\u2009\s]/g,' ').replace(/[\u00ad\u200b\u2060]/g,'')}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var CY=/[А-Яа-яЁё]{3}/,ENTS={nbsp:' ',amp:'&',lt:'<',gt:'>',quot:'"',laquo:'«',raquo:'»',mdash:'—',ndash:'–',hellip:'…',thinsp:' ',shy:'',times:'×',rarr:'→',middot:'·'};
@@ -40,16 +41,18 @@
  }
  function secs(){
   var o=[];try{Object.keys(PAGES).forEach(function(k){
-   if(k==='prompts'&&PAGES.prompts_test)return; if(k==='week'||!PAGES[k])return; if(k==='subs'&&!window.__zgSubsOK)return;
-   try{if(typeof LVLSEC!=='undefined'&&LVLSEC[k]&&MAXLVL&&MAXLVL.indexOf(LVLSEC[k])<0)return}catch(e){}
+   if(k==='prompts'&&PAGES.prompts_test)return; if(k==='week'||k==='hro2'||!PAGES[k])return; if(window.__zgFinTabs&&FIN.indexOf(k)>=0&&k!=='lic')return; if(k==='subs'&&!window.__zgSubsOK)return;
+   try{if(!/^(regs|prompts|names)$/.test(k)&&typeof LVLSEC!=='undefined'&&LVLSEC[k]&&MAXLVL&&MAXLVL.indexOf(LVLSEC[k])<0)return}catch(e){}
    o.push(k)})}catch(e){}return o}
+ var FIN=['fin','fot','kassa','taxi','lic','org','paycal'];
+ function part(k){try{if(k==='kp')return !!window.__zgKpTabs;if(k==='pult')return !!window.__zgPultTabs;if(k==='lic')return !!window.__zgFinTabs;if(k==='orgdoc')return !!MAXLVL&&[7,8,9].some(function(n){return MAXLVL.indexOf(n)<0})}catch(e){return true}return false}
  function name(k){try{return k==='prompts_test'?'Реестр промптов':(TITLES[k]||k)}catch(e){return k}}
  function when(k){try{return zgStampWhen(k)||''}catch(e){return ''}}
  function build(done){
   var q=secs().filter(function(k){return !idx[k]||idx[k].p!==PAGES[k]}),my=++built,all=q.length;
   (function next(){if(my!==built)return;var k=q.shift();if(!k){st.textContent='';done();return}
    st.textContent='Читаю разделы: '+(all-q.length)+' из '+all;
-   setTimeout(function(){var u=[];try{u=extract(PAGES[k],0)}catch(e){}idx[k]={p:PAGES[k],u:u};done(1);next()},15)})();
+   setTimeout(function(){var u=[];try{if(!part(k))u=extract(PAGES[k],0)}catch(e){}idx[k]={p:PAGES[k],u:u};done(1);next()},15)})();
  }
  function stem(w){return w.length>7?w.slice(0,-3):w.length>5?w.slice(0,-2):w.length>4?w.slice(0,-1):w}
  function find(q){

@@ -199,7 +199,45 @@ html.zg-hd.open[data-mode="home"] body .top:not(#zg-x) #viewsw button,html.zg-hd
 @media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #updbtn:not(#zg-x){grid-column: -2 / -1 !important; justify-self: end !important; width: auto !important; height: 40px !important; padding: 0px 14px !important; margin-right: var(--exw,84px) !important;}}
 @media (min-width: 1101px){html.zg-hd.open[data-mode="home"] body .top #pfbtn:not(#zg-x){margin-left: 66px !important;}}
 @media (min-width:1101px){html.zg-hd.open[data-mode="home"] body .top :is(#grpbtn,#animbtn):not(#zg-x){grid-row:1;grid-column:3/-1!important;justify-self:start!important;align-self:center!important;height:40px!important;margin:0 0 0 calc(var(--vsw,240px) + 12px)!important;padding:0 14px!important;box-sizing:border-box!important;order:0!important}html.zg-hd.open[data-mode="home"] body .top #animbtn:not(#zg-x){margin-left:calc(var(--vsw,240px) + var(--grw,0px) + 20px)!important}}
-</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style></head><body>
+</style><style>/* список разделов: название карточки в одну строку (без переноса «Моя<br>сводка») */html.zg-list .home .card .t br{display:none}</style><style>/* zg-head-mob 25.12.2026: шапка на телефоне. Размеры логотипа и кнопок заданы сразу, а не вместе с лупой (search.js), чтобы ничего не прыгало;
+   пока лупы нет, под неё оставлено место слева от меню */
+@media(max-width:760px){
+ html.open .top #zgFindBtn.ic:not([hidden]):not(#zg-x):not(#zg-y):not(#zg-z){display:inline-flex!important;order:4;flex:0 0 44px!important;width:44px!important;height:44px;margin:0!important}
+ html.open .top #zgFindBtn.ic svg{width:17px;height:17px}
+ html.open .top :is(#zgThBtn,#zgPfBtn){order:3!important}
+ html.open .top #menubtn:not(#zg-x):not(#zg-y){order:5}
+ html.open .top:not(:has(#zgFindBtn:not([hidden]))) #menubtn:not(#zg-x):not(#zg-y){margin-left:52px!important}
+ html.open .top #zgThBtn.inbar.mob:not(#zg-x){flex:0 0 88px!important;width:88px!important;min-width:0!important}
+ html.open .top #zgThBtn.inbar.mob:not(#zg-x)>button{flex:1 1 0!important;width:auto!important;min-width:0!important;padding:0!important}
+}
+@media(max-width:480px){
+ html .top a.logo:not(#zg-x){flex:0 0 auto!important;width:94px;overflow:hidden}
+ html .top a.logo:not(#zg-x) img{max-width:none!important;width:auto!important;height:44px!important}
+}
+@media(min-width:405px) and (max-width:480px){
+ html .top a.logo:not(#zg-x){width:98px}
+ html .top a.logo:not(#zg-x) img{height:46px!important}
+}
+@media(max-width:385px){
+ html.open .top #zgThBtn.inbar.mob:not(#zg-x){flex-basis:80px!important;width:80px!important}
+ html.open .top #zgPfBtn.inbar.mob:not(#zg-x){width:50px!important;padding:0!important}
+ html.open .top #zgFindBtn.ic:not([hidden]):not(#zg-x):not(#zg-y):not(#zg-z),html.open .top #menubtn:not(#zg-x):not(#zg-y){flex:0 0 40px!important;width:40px!important;min-width:0!important}
+ html.open .top:not(:has(#zgFindBtn:not([hidden]))) #menubtn:not(#zg-x):not(#zg-y){margin-left:48px!important}
+}
+@media(max-width:369px){
+ html .top a.logo:not(#zg-x){width:86px}
+ html .top a.logo:not(#zg-x) img{height:40px!important}
+}
+@media(max-width:355px){
+ html.open .top{gap:6px!important}
+ html .top a.logo:not(#zg-x){width:50px}
+ html .top a.logo:not(#zg-x) img{height:24px!important}
+ html.open .top #zgThBtn.inbar.mob:not(#zg-x){flex-basis:68px!important;width:68px!important}
+ html.open .top #zgPfBtn.inbar.mob:not(#zg-x){width:46px!important;font-size:13px!important}
+ html.open .top #zgFindBtn.ic:not([hidden]):not(#zg-x):not(#zg-y):not(#zg-z),html.open .top #menubtn:not(#zg-x):not(#zg-y){flex-basis:34px!important;width:34px!important}
+ html.open .top:not(:has(#zgFindBtn:not([hidden]))) #menubtn:not(#zg-x):not(#zg-y){margin-left:40px!important}
+}
+</style></head><body>
 <title>Пульт ЗОЛОТОГРУПП</title>
 <meta name="description" content="Регламенты, реестр промптов и названия файлов ЗОЛОТОГРУПП. Остальные разделы открываются по паролю.">
 <style>

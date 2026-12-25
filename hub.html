@@ -4363,6 +4363,9 @@ html.open[data-mode="home"] #zg-updband.on{display:flex}
  #zg-updband:not(.read) .ui i{display:none}
  #zg-updband:not(.read) .ug{flex:1 0 100%;box-sizing:border-box;max-width:100%;padding:9px 14px;font-size:15px}
  #zg-updband{max-width:100%;overflow:hidden}
+ /* 25.12.2026: отступ до первого заголовка как у остальных; подпись всегда в две строки, цифры на одной линии */
+ html.open[data-mode="home"] #zg-updband.on:not(#zg-x){margin-bottom:16px}
+ #zg-updband:not(.read) .ui .h span::before{content:"новых";display:block}
 }
 </style>
 <script id="zg-updband-js">

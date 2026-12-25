@@ -101,7 +101,7 @@
   A.lessons = BT('.lesson-open-btn');
   // на телефоне показатели в две колонки, длинные — списком
   ['subs', 'hroniki', 'prod', 'pult', 'prem', 'sdacha', 'tasks', 'rp', 'prompts_test'].forEach(function (k) { C[k] = (C[k] || '') + '.lcgrid|.kpis|#strip|#kp|.pstrip|#stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcstep|.kpi|#strip>div|#kp>div|.pstrip>div|#stats>div{padding:12px 14px}'; });
-  C.graf = '#gsw{padding-top:8px}'; C.upd = 'body>.w{overflow:hidden}'; C.svodka = '.nav2 .seg{max-width:100%}';
+  C.graf = '#gsw{padding-top:8px}.links{flex-wrap:wrap;gap:8px}.links>a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;height:44px;padding:0 6px;box-sizing:border-box;font:400 15px/1 ' + ST + ';letter-spacing:0;text-transform:none;white-space:nowrap}'; C.upd = 'body>.w{overflow:hidden}'; C.svodka = '.nav2 .seg{max-width:100%}';
   C.ofis = C.ten = C.fin.slice(C.fin.indexOf('.tiles{'));
   ['srcdata', 'names', 'contacts', 'lessons'].forEach(function (k) { C[k] = C[k] || ''; });
   Object.keys(A).forEach(function (k) { if (k !== 'hroniki') C[k] = (C[k] || '') + '#zg-stack nav.zg-sub|#zg-stack .zg-rp-top|#zg-stack .zg-sub .subtabs{' + ONE + '}#zg-stack nav.zg-sub>button|#zg-stack nav.zg-sub>a|#zg-stack .zg-rp-top>button|#zg-stack .zg-sub .subtabs>button{flex:0 0 auto;white-space:nowrap;width:auto}'; });
@@ -117,6 +117,30 @@
   A.navsum += '.tablewrap{overflow-x:auto;max-width:100%}';
   A.contacts += '.tbl td a{font-family:' + ST + ';font-size:14px}';
   S.contacts = [['.tbl td', '14px'], ['.tbl .nmt', '14px'], ['.tbl .src', '12px']]; S.plan = [['#pgrid .pw i', T13], ['#pgrid .pwk', T13], ['#pgrid .pg', L12], ['#pgrid .pmt', L12]];
+  /* ---------- шаг 4: лишние цвета, длинные страницы на телефоне ---------- */
+  var DC = '.tree .dc .bar{background:#c9c9c5}';
+  A.orgdoc = DC; A.fin += DC + T1('#gr', '#gr>button'); S.fin = S.fin.concat([['#gr>button', '15px']]);
+  A.prem += '.acch i.dot{background:' + INK + '}.acch .chip.ok{color:' + INK + ';border-color:' + INK + ';background:#fff}.intro{border-left-color:' + INK + '}';
+  A.kp = '.eyebrow::after{background:' + INK + '}'; A.upd += '.hb .k::before{background:' + INK + '}';
+  A.fonts = T1('.fontview', '.fontview>button');
+  C.prem = (C.prem || '') + 'button.acch{grid-template-columns:16px minmax(0,1fr)}.acch>.right{grid-column:2;justify-self:start;margin-top:6px}';
+  C.fin += '#kpiNote .txt{flex:0 1 auto;height:auto;min-height:0}#kpiNote{height:auto;min-height:0}';
+  var MORE = { contacts: ['#tb>tr', 40], hroniki: ['#list .mtable>.mrow', 10], fonts: ['.fonts>.font', 30], tasks: ['#grid>section.t', 8] };
+  function more(d, k) {
+    if (!MORE[k]) return; var sel = MORE[k][0], step = MORE[k][1], P = [];
+    each(d, sel, function (r) { if (P.indexOf(r.parentElement) < 0) P.push(r.parentElement); });
+    P.forEach(function (p) {
+      var R = [].filter.call(p.children, function (r) { return r.matches(sel) && r.style.display !== 'none' && !r.hidden; }), key = R[0]; if (p.__zgF !== key || p.__zgL !== R.length) { p.__zgF = key; p.__zgL = R.length; p.__zgN = step; }
+      R.forEach(function (r, i) { r.classList.toggle('zgk-hid', i >= p.__zgN); });
+      var host = p.closest('table') || p, b = p.__zgB, left = R.length - p.__zgN; if (left > 0 && (!b || !b.isConnected)) { b = p.__zgB = d.createElement('button'); b.type = 'button'; b.className = 'zgk-btn'; b.onclick = function () { p.__zgN += step; more(d, k); }; host.after(b); }
+      if (b) { b.hidden = left <= 0; var t = 'Показать ещё ' + Math.min(step, left) + ' · осталось ' + left; if (left > 0 && b.textContent !== t) b.textContent = t; }
+    });
+  }
+  Object.keys(MORE).forEach(function (k) { C[k] = (C[k] || '') + '.zgk-hid{display:none}.zgk-btn{display:block;width:100%;min-height:44px;margin:8px 0 16px;border:1px solid ' + INK + ';background:#fff;color:' + INK + ';font:400 15px/1.2 ' + ST + ';border-radius:0}.zgk-btn[hidden]{display:none}'; });
+  // «Оргструктура» одна: из вкладок финансов открываем отдельный раздел
+  function orgLink(d) {
+    each(d, 'nav.zg-fin button[data-s=org]', function (b) { if (b.__zgO) return; b.__zgO = 1; b.addEventListener('click', function (e) { var c = document.querySelector('.home .card[data-go=orgdoc]'); if (!c || c.style.display === 'none' || !window.zgShow) return; e.stopImmediatePropagation(); e.preventDefault(); location.hash = '#orgdoc'; }, true); });
+  }
   var DENSE = '.lc,#lcol,.hc,.gr,.tl,.tlh,.w>.rc,svg,canvas,.zfh,.spine,.shelf,.thumb,.zleg';
   // всё, что мельче 12 пикселей, поднимаем до 12; если строка перестала помещаться — оставляем как было
   function small(d, root) {
@@ -181,11 +205,12 @@
     if (!k || k === 'prompts' || !d || !d.body || !d.head) return; var st = d.getElementById('zg-kit');
     if (!st) {
       st = d.createElement('style'); st.id = 'zg-kit'; st.textContent = css(COM + (A[k] || '')) + '@media ' + PH + '{' + css(C[k] || '') + '}'; d.head.appendChild(st);
-      var W = d.defaultView, t = 0, sm = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (k === 'navsum') each(d, '.tablewrap', function (e) { setI(e, 'overflow-x', W.matchMedia(PH).matches ? 'visible' : 'auto'); }); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (F[k] && W.matchMedia(PH).matches) F[k](d); if (!sm) sm = W.setTimeout(function () { sm = 0; try { small(d); } catch (e) {} }, 500); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
-      new W.MutationObserver(q).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', q); go();
+      var W = d.defaultView, t = 0, sm = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (k === 'navsum') each(d, '.tablewrap', function (e) { setI(e, 'overflow-x', W.matchMedia(PH).matches ? 'visible' : 'auto'); }); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (k === 'fin') orgLink(d); if (W.matchMedia(PH).matches) { if (F[k]) F[k](d); more(d, k); } if (!sm) sm = W.setTimeout(function () { sm = 0; try { small(d); } catch (e) {} }, 500); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
+      new W.MutationObserver(q).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', q); d.addEventListener('input', q); go();
     }
   }
   function dress(f) { try { into(f.contentDocument, kind(f.dataset.sec)); } catch (e) {} }
   function scan() { [].forEach.call(document.querySelectorAll('#fr>iframe'), dress); }
+  var ts = document.createElement('style'); ts.id = 'zg-kit-top'; ts.textContent = '@media ' + PH + '{html.open:not([data-mode="home"]) body .top' + K + '{padding-left:16px!important;padding-right:16px!important;margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box!important}html.open:not([data-mode="home"]) body .top[style*="margin-left: 0px"]{border-left:16px solid transparent!important}html.open:not([data-mode="home"]) body .top[style*="margin-right: 0px"]{border-right:16px solid transparent!important}}'; document.head.appendChild(ts);
   scan(); setInterval(scan, 700); document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IFRAME') scan(); }, true);
 })();

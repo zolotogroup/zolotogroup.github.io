@@ -200,12 +200,35 @@
     each(d, 'nav.zg-fin,#tabs.tabs', function (n) { setI(n, 'overflow-x', 'auto'); setI(n, 'max-width', '100%'); roll(n); });
     each(d, '.tiles .tile .k', function (e) { setI(e, 'font-size', '13px'); }); each(d, 'p.how,p.sub', function (e) { setI(e, 'font-size', '15px'); }); each(d, '.tiles .tile .d', function (e) { setI(e, 'font-size', '13px'); setI(e, 'line-height', '1.4'); });
   };
+  /* ---------- шаг 5: один ритм отступов (25.12.2026) ----------
+     шапка → вкладки 12 (на телефоне 8), вкладки → содержимое 14, поля слева и справа 16 */
+  function add(k, all, ph) { if (all) A[k] = (A[k] || '') + all; if (ph) C[k] = (C[k] || '') + ph; }
+  COM += '.zg-corner>#theme.thsw{display:none}';
+  add('graf', '#gsw{padding-top:0;padding-bottom:14px}#gsw-s{padding-top:0;margin-top:0}#gsw-f{margin-top:0}', '#gsw{padding-top:0}');
+  add('rp', '#zg-rp-mp{margin-top:0}main#view.wrap>header.phead{margin-top:0;padding-top:12px}');
+  var TREE = 'section.page{margin:0;padding:0;border:0;width:auto;max-width:calc(100vw - 32px)}section.page>.wrap{margin:0;padding:0;border:0;max-width:none;width:auto}section.page .tree{margin:0;padding:0}.tree>.br:first-child{border-top:0;padding-top:0}.tree::before{display:none}';
+  add('orgdoc', TREE + 'section.page{margin-left:-16px;margin-right:-16px}'); add('fin', TREE + 'section:has(>#wh){border-top:0;padding-top:0;margin-top:0}#wh{margin-top:0}', '#wb.bars|#wl.bl{grid-auto-columns:minmax(66px,1fr)}');
+  add('prod', 'section.doc{margin-left:-4px;margin-right:-4px}');
+  add('pult', '#zg-stack{margin-top:0}body>div.wrap{padding:0 16px}.periodbar{margin-top:0;padding-top:0}');
+  add('subs', 'section.doc{padding-top:0;margin-top:0}#lockcontent{padding-top:0;margin-top:0}#lockcontent>.tabs{margin-top:0}');
+  add('upd', 'body>.w{padding-top:0;margin-top:0}.w>.top{padding-top:0;margin-top:0}');
+  add('pamyatka', 'nav.toc{margin-top:0;padding-top:0}' + BT('button.foldall') + 'button.foldall{margin-top:12px}');
+  add('prompts_test', '.topl{margin-top:0;padding-top:0}');
+  add('prem', 'main.wrap:not(:has(#zg-stack))|main.wrap:not(:has(#zg-stack))>#view{margin:0;padding:0;max-width:none;width:auto}');
+  add('tests', 'section.quizsec{border-top:0;padding-top:0;margin-top:0}section.quizsec>.wrap{border-top:0;padding-top:0;margin-top:0}');
+  add('regs', '.side .zg-tabdate{margin-left:7px}', '.wrap{padding-left:16px;padding-right:16px}');
+  add('contacts', '.tbl td.nm{padding-left:41px;text-indent:-32px}.tbl td.nm .av{text-indent:0}', '.tbl td.nm{padding-left:0;text-indent:0}.tbl tbody tr:not(.more){border:1px solid ' + INK + '}');
+  add('lessons', '.lesson-card{border-radius:0;border:1px solid ' + INK + ';background:#fff}'); add('route', '.offcard{border:1px solid ' + INK + ';background:#fff}');
+  add('kp', 'select{text-overflow:ellipsis;padding-right:34px}');
+  add('hroniki', '', '.zleg>button{flex-direction:column;align-items:flex-start;height:auto;gap:3px;padding:2px 4px 2px 7px}.zleg>button span{width:auto;max-width:100%;overflow:visible;white-space:normal;line-height:1.25;align-items:flex-start}');
+  add('navsum', '', '#projectSelect{width:calc(100vw - 32px);max-width:none}.project-select{width:auto;max-width:none}');
+  ['orgdoc', 'kp', 'lessons'].forEach(function (k) { add(k, '', '#zg-stack nav.zg-sub{' + ONE + '}#zg-stack nav.zg-sub>button|#zg-stack nav.zg-sub>a{flex:0 0 auto;white-space:nowrap;width:auto}'); });
   function kind(s) { return FIN.indexOf(s) >= 0 ? 'fin' : s; }
   function into(d, k) {
     if (!k || k === 'prompts' || !d || !d.body || !d.head) return; var st = d.getElementById('zg-kit');
     if (!st) {
       st = d.createElement('style'); st.id = 'zg-kit'; st.textContent = css(COM + (A[k] || '')) + '@media ' + PH + '{' + css(C[k] || '') + '}'; d.head.appendChild(st);
-      var W = d.defaultView, t = 0, sm = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (k === 'navsum') each(d, '.tablewrap', function (e) { setI(e, 'overflow-x', W.matchMedia(PH).matches ? 'visible' : 'auto'); }); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (k === 'fin') orgLink(d); if (W.matchMedia(PH).matches) { if (F[k]) F[k](d); more(d, k); } if (!sm) sm = W.setTimeout(function () { sm = 0; try { small(d); } catch (e) {} }, 500); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
+      var W = d.defaultView, t = 0, sm = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (k === 'navsum') each(d, '.tablewrap', function (e) { setI(e, 'overflow-x', W.matchMedia(PH).matches ? 'visible' : 'auto'); }); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); if (n.style.flexWrap === 'wrap') setI(n, 'flex-wrap', 'nowrap'); roll(n); }); if (k === 'fin') orgLink(d); if (W.matchMedia(PH).matches) { if (F[k]) F[k](d); more(d, k); } if (!sm) sm = W.setTimeout(function () { sm = 0; try { small(d); } catch (e) {} }, 500); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
       new W.MutationObserver(q).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', q); d.addEventListener('input', q); go();
     }
   }

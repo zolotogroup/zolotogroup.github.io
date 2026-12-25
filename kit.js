@@ -1,4 +1,4 @@
-/* Единый набор хаба, шаг 1 — телефон (25.12.2026). Один файл на все разделы: стили и мелкие доделки поверх страниц.
+/* Единый набор хаба: шаг 1 — телефон, шаг 2 — вкладки, кнопки, фильтры, показатели, дата (25.12.2026). Один файл на все разделы: стили и мелкие доделки поверх страниц.
    Сами разделы и их данные не меняются. Отключить: убрать строку с kit.js в hub.html. */
 (function () {
   if (window.__zgKit) return; window.__zgKit = 1;
@@ -7,7 +7,7 @@
   // запись «селектор{свойства}» → каждое свойство с !important, селектору добавлен вес
   function css(t) {
     return t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/([^{}]+)\{([^{}]*)\}/g, function (_, s, b) {
-      return s.split('|').map(function (x) { x = x.trim(); var m = /^(.*?)(::[a-z-]+)$/.exec(x); return 'html body ' + (m ? m[1] + K + m[2] : x + K); }).join(',') + '{' + b.split(';').filter(function (p) { return p.trim(); }).map(function (p) { return p.trim() + '!important'; }).join(';') + '}\n';
+      return s.split('|').map(function (x) { x = x.trim(); var m = /^(.*?)(::[a-z-]+)$/.exec(x); return (/^body\b/.test(x) ? 'html ' : 'html body ') + (m ? m[1] + K + m[2] : x + K); }).join(',') + '{' + b.split(';').filter(function (p) { return p.trim(); }).map(function (p) { return p.trim() + '!important'; }).join(';') + '}\n';
     });
   }
   var ONE = 'display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%';
@@ -36,8 +36,7 @@
     '.quizsec tr th{grid-column:1/-1;font-size:15px;line-height:1.35;color:' + INK + '}.quizsec tr.tgl .sw{display:none}.quizsec tr.dr:not(.tgl){border-width:0;background:none;padding:18px 0 8px}.quizsec tr.dr:not(.tgl) th{font:400 17px/1.25 ' + ZD + '}.quizsec tr.dr:not(.tgl) .sw{display:none}.quizsec tr.dr:not(.tgl)+tr{border-top-width:1px}' +
     '.quizsec tr.dr td[data-zgl]::before{content:attr(data-zgl) " ";color:' + GR + '}.quizsec tr:not(.dr) td{width:calc(100vw - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid ' + INK + ';border-top-width:0;background:#fff;color:' + INK + ';overflow-wrap:anywhere}.quizsec tr:not(.dr) td *{white-space:normal}.quizsec .mini{font:400 13px/1.4 ' + ST + ';letter-spacing:0;text-transform:none}';
   C.navsum =
-    '#app{display:flex;flex-direction:column}#app>main{display:contents}#app>main>*{margin-left:16px;margin-right:16px;box-sizing:border-box;max-width:calc(100vw - 32px)}#zg-stack{order:-2;margin:0 16px 8px;width:auto}#app>header.top{order:-1;border:0;background:none;padding:0 16px}#app>header.top .header-inner-sub{padding:0;border:0;margin:0;width:100%;display:block}' +
-    '.project-row{padding:0;border:0;margin:0 0 8px;background:none}.project-select{width:100%;padding:0;border:0}#projectSelect{width:100%;max-width:none;box-sizing:border-box;margin:0;height:44px;font:400 15px/1.2 ' + ST + ';border:1px solid ' + INK + ';background-color:#fff;padding:0 12px}' +
+    '#app>header.top .header-inner-sub{display:block}.project-row{padding:0;border:0;margin:0 0 8px;background:none}.project-select{width:100%;padding:0;border:0}#projectSelect{width:100%;max-width:none;box-sizing:border-box;margin:0;height:44px;font:400 15px/1.2 ' + ST + ';border:1px solid ' + INK + ';background-color:#fff;padding:0 12px}' +
     '#app .tabs{' + ONE + ';border:1px solid ' + INK + ';padding:2px;gap:0;margin:0 0 12px;background:none;box-sizing:border-box}#app .tabs .tab{flex:1 0 auto;height:40px;border:0;background:none;font:400 15px/1 ' + ST + ';color:' + GR + ';padding:0 14px}#app .tabs .tab.active{background:' + LIME + ';color:' + INK + '}' +
     '#view-table>*{min-width:0;max-width:100%}#viewModeGroup{' + ONE + ';border:0;border-bottom:1px solid #c9c9c5;padding:0;gap:22px;background:none}#viewModeGroup .view-mode-label{display:none}#viewModeGroup .view-mode-btn{flex:0 0 auto;border:0;background:none;padding:0;height:44px;font:400 15px/44px ' + ST + ';color:' + GR + ';letter-spacing:0;text-transform:none}#viewModeGroup .view-mode-btn.active{color:' + INK + ';box-shadow:inset 0 -3px 0 ' + INK + '}' +
     '.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar .search{flex:1 1 100%;height:44px;background:#fff;border:1px solid ' + INK + '}.toolbar .search input{font:400 15px/1.2 ' + ST + ';height:40px}.preview-zoom{display:none}.expand-collapse-group{display:flex;width:100%;gap:8px}.expand-collapse-group button{flex:1 1 auto;height:44px;padding:0 8px;font:400 15px/1 ' + ST + ';letter-spacing:0;text-transform:none;background:#fff;border:1px solid ' + INK + '}' +
@@ -63,6 +62,58 @@
     each(d, bs, function (tr) { if (tr.cells.length !== h.length) return; [].forEach.call(tr.cells, function (c, i) { if (h[i] && c.getAttribute('data-zgl') !== h[i]) c.setAttribute('data-zgl', h[i]); }); });
   }
   function roll(n) { if (!n) return; var a = n.querySelector('.active,.on,[aria-selected=true],[aria-current]'); if (!a || n.__zgA === a) return; n.__zgA = a; n.scrollLeft = Math.max(0, a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2); }
+  /* ---------- шаг 2: одинаковые элементы во всех разделах, на компьютере и телефоне ---------- */
+  function act(b, st) { return ['.on', '.active', '[aria-selected=true]', '[aria-current=true]', '[aria-current=page]', '[aria-pressed=true]', '[aria-checked=true]'].map(function (x) { return b + x; }).join('|') + '{' + st + '}'; }
+  var BTN = 'font:400 15px/1.15 ' + ST + ';letter-spacing:0;text-transform:none;border-radius:0;box-sizing:border-box';
+  function T1(box, b, h) { return box + '{display:inline-flex;flex-wrap:nowrap;width:auto;max-width:100%;height:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border:1px solid ' + INK + ';padding:2px;gap:0;background:#f3f3f1;box-sizing:border-box;border-radius:0;grid-template-columns:none}' + b + '{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:' + (h || 34) + 'px;min-height:0;width:auto;min-width:0;border:0;background:none;box-shadow:none;padding:0 16px;margin:0;color:#4a4a47;white-space:nowrap;' + BTN + '}' + act(b, 'background:' + LIME + ';color:' + INK); }
+  function T2(box, b) { return box + '{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border:0;border-bottom:1px solid #c9c9c5;padding:0;gap:26px;background:none;box-sizing:border-box;grid-template-columns:none}' + b + '{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:38px;min-height:0;width:auto;border:0;background:none;box-shadow:none;padding:0;margin:0;color:' + GR + ';white-space:nowrap;' + BTN + '}' + act(b, 'background:none;color:' + INK + ';box-shadow:inset 0 -3px 0 ' + INK); }
+  function BT(b, h) { return b + '{height:auto;min-height:' + (h || 40) + 'px;padding:0 16px;border:1px solid ' + INK + ';background:#fff;color:' + INK + ';' + BTN + '}'; }
+  function IN(b) { return b + '{height:40px;border:1px solid ' + INK + ';border-radius:0;background-color:#fff;font:400 15px/1.2 ' + ST + ';letter-spacing:0;text-transform:none;box-sizing:border-box;color:' + INK + '}'; }
+  function KP(box, cell, l, n, t) {
+    var a = function (x) { return x.split('|').map(function (y) { return cell + ' ' + y; }).join('|'); };
+    return box + '{gap:0;padding:0;border:1px solid ' + INK + ';background:#fff;overflow:hidden;border-radius:0}' + cell + '{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:14px 18px 15px;margin:-1px 0 0 -1px;border:0;border-left:1px solid ' + INK + ';border-top:1px solid ' + INK + ';background:#fff;color:' + INK + ';box-shadow:0 1px 0 ' + INK + ',1px 0 0 ' + INK + ';border-radius:0;min-width:0;min-height:0;height:auto}' + cell + '::before|' + cell + '::after{display:none}' +
+      a(l) + '{order:0;display:block;height:auto;font:400 12px/1.35 ' + MO + ';letter-spacing:0;text-transform:none;color:' + GR + ';margin:0;padding:0;background:none}' + a(n) + '{order:1;height:auto;font:400 24px/1.15 ' + ZD + ';color:' + INK + ';margin:9px 0 0;padding:0;letter-spacing:0;background:none}' + (t ? a(t) + '{order:2;height:auto;font:400 13px/1.35 ' + ST + ';color:' + GR + ';margin:6px 0 0;padding:0;letter-spacing:0;text-transform:none;white-space:normal;overflow:visible;background:none}' : '') +
+'';
+  }
+  var A = {}, S = {}, L12 = '12px', N24 = '24px', T13 = '13px';
+  A.graf = T1('.gsw-b', '.gsw-b button') + T1('.ctl .sw', '.ctl .sw button') + BT('.ctl>button.btn') + IN('.ctl select') + '.ctl{align-items:center;flex-wrap:wrap}';
+  A.upd = T1('.w>.sw', '.w>.sw>button') + 'body>.w{max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}'; S.upd = [['.w>.sw>button', '15px']];
+  A.subs = T1('#lockcontent>.tabs', '#lockcontent>.tabs .tab') + '.lcgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.lcgrid', '.lcstep', '.lcn', 'b', '.rtxt') + '#usdrate{height:40px;border:1px solid ' + INK + ';font:400 15px/1.2 ' + ST + '}'; S.subs = [['#lockcontent>.tabs .tab', '15px'], ['.lcstep .lcn', L12], ['.lcstep b', N24], ['.lcstep .rtxt', T13]];
+  A.hroniki = T1('.hpart', '.hpart>button') + T2('.hsubs', '.hsubs>button') + '#tabs{height:auto;border:0;background:none;padding:0}.hsubs{margin-top:8px}.hsubs .tn{display:none}' + '.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.kpis', '.kpi', '.l', '.v', '.d'); S.hroniki = [['.kpi .l', L12], ['.kpi .v', N24], ['.kpi .d', T13]];
+  A.srcdata = T1('div.tabs[role=tablist]', 'div.tabs[role=tablist]>.tab') + '.tab .tab-title{font:400 15px/1 ' + ST + ';color:inherit}.tab .tab-sub{display:none}' + BT('button.foldbtn'); S.srcdata = [['.tab .tab-title', '15px']];
+  A.names = T1('.seg-ctl', '.seg-ctl>button') + 'button.btn|label.btn{min-height:40px;' + BTN + '}' + IN('.field select|.field input'); S.names = [['.seg-ctl>button', '15px']];
+  A.svodka = T1('#pri', '#pri>a') + '#pri>a b{font:400 12px/1 ' + MO + '}' + T1('.nav2 .seg', '.nav2 .seg>button', 34) + IN('.nav2 input|.nav2 select') + T2('nav#tabs', 'nav#tabs a') + 'nav#tabs{flex-direction:row}nav#tabs .tgrp{display:inline-flex;flex-flow:row nowrap;width:auto;margin:0;align-items:center;gap:18px;border:0;background:none;padding:0;height:auto;flex:0 0 auto}nav#tabs .tgrp>i{display:inline-block;height:auto;border:0;padding:0;background:none;font:400 12px/1 ' + MO + ';letter-spacing:0;text-transform:none;color:' + GR + '}nav#tabs a b{font:400 12px/1 ' + MO + '}' + BT('#rpBtn') + '#rpBtn{height:40px}';
+  A.prod = '.lcgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.lcgrid', '.lcstep', '.lcn', 'b', '.rtxt') + T1('.pview', '.pview>button') + BT('button.pexp') + IN('#pq') + BT('button.pfilt|button.pvol', 36) + act('button.pfilt', 'background:' + LIME) + act('button.pvol', 'background:' + LIME) + 'section.doc{margin-left:16px;margin-right:16px;padding-left:0;padding-right:0;max-width:none;width:auto}'; S.prod = [['.lcstep .lcn', L12], ['.lcstep b', N24], ['.lcstep .rtxt', T13]];
+  A.pult = T1('#period', '#period>button') + '.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.kpis', '.kpi', '.l', '.v', '.d') + '.kpicap .h{font:400 17px/1.3 ' + ZD + ';letter-spacing:0;text-transform:none}'; S.pult = [['#period>button', '15px'], ['.kpi .l', L12], ['.kpi .v', N24], ['.kpi .d', T13], ['.kpicap .h', '17px']];
+  A.pult += 'body{display:flex;flex-direction:column}body>main.wrap{display:contents}#zg-stack{order:-3;margin:16px 16px 0;width:auto}body>div.wrap{order:-2;margin:0;padding-top:12px;padding-bottom:4px;width:100%;box-sizing:border-box}#view{margin:8px 16px 0}';
+  A.prem = '.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.kpis', '.kpi', '.l', '.v', '.d') + '#zg-stack nav#tabs button{-webkit-text-fill-color:' + INK + '}' + '.perbox .seg button{font-size:15px;height:34px}' + BT('button.accall'); S.prem = [['.kpi .l', L12], ['.kpi .v', N24], ['.kpi .d', T13], ['.perbox .seg button', '15px']];
+  A.sdacha = KP('#strip', '#strip>div', '.l', '.v', '.s') + BT('.ctrl button.btn') + '.ctrl{align-items:center}'; S.sdacha = [['#strip .l', L12], ['#strip .v', N24], ['#strip .s', T13]];
+  A.tasks = KP('#kp', '#kp>div', '.cap', 'b', '') + BT('.bar button.fb') + IN('.bar input|#qwho') + '#rail .rb.on{background:' + LIME + ';color:' + INK + '}#rail .rb.on *{color:' + INK + '}'; S.tasks = [];
+  A.rp = '.pstrip{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}' + KP('.pstrip', '.pstrip>div', '.l', '.v', '.s') + '.pstrip>div.on{background:' + LIME + ';outline:0;border-width:1px}.pstrip>div.on .l|.pstrip>div.on .s{color:' + INK + '}.pstrip>div{cursor:pointer}' + T1('.ctrl .seg', '.ctrl .seg>button', 30) + '.ctrl .seg>button{padding:0 11px;font-size:14px}.ctrl label{font:400 13px/1.2 ' + ST + ';letter-spacing:0;text-transform:none;height:36px}.ctrl select{height:36px;border:1px solid ' + INK + ';font:400 14px/1.2 ' + ST + ';letter-spacing:0;text-transform:none}.ctrl{align-items:center;gap:8px;flex-wrap:wrap}';
+  A.ofis = KP('.tiles', '.tiles>.tile', '.k', '.n', '.d') + '.tiles>.tile .n small{font:400 15px/1 ' + ST + ';margin-left:5px}' + IN('.fbox select|.fbox input') + BT('.fbox .reset'); S.ofis = S.ten = S.fin = [['.tiles .tile .k', L12], ['.tiles .tile .d', T13], ['.tiles .tile .n', N24]];
+  A.ten = A.ofis;
+  A.fin = A.ofis + T2('main nav.zg-fin~nav#tabs.tabs', 'main nav.zg-fin~nav#tabs.tabs>button');
+  A.tests = KP('.quizsec .strip', '.quizsec .strip>div', '.l', '.v', '') + BT('.quizsec .tb button') + '.quizsec th|.quizsec td{font:400 15px/1.35 ' + ST + ';letter-spacing:0;text-transform:none}.quizsec thead th{font:400 12px/1.3 ' + MO + ';color:' + GR + '}.quizsec tr.dr:not(.tgl) th{font:400 17px/1.25 ' + ZD + '}.quizsec tr .sw{display:none}'; S.tests = [['.quizsec .strip .l', L12], ['.quizsec .strip .v', N24]];
+  A.prompts_test = KP('#stats', '#stats>div', '.cap', '.v', '') + act('.fl button.f', 'background:' + LIME + ';color:' + INK) + BT('.fl button.f', 34) + act('.fl button.f', 'background:' + LIME + ';color:' + INK);
+  A.navsum = T1('#app header.top #tabs', '#app header.top #tabs>.tab') + T2('#viewModeGroup', '#viewModeGroup>.view-mode-btn') + '#viewModeGroup .view-mode-label{display:none}' + IN('#projectSelect') + BT('button.preview-toggle|button.filter-btn', 38);
+  A.navsum += '#app{display:flex;flex-direction:column}#app>main{display:contents}#app>main>*{margin-left:16px;margin-right:16px;box-sizing:border-box;max-width:calc(100vw - 32px)}#zg-stack{order:-2;margin:0 16px 8px;width:auto}#app>header.top{order:-1;border:0;background:none;padding:0 16px;position:static;height:auto}#app>header.top .header-inner-sub{padding:0;border:0;margin:0;width:100%;max-width:none;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}';
+  A.contacts = IN('input#q') + '.av{background:#e4e4e0;color:' + INK + ';border-radius:0}.tb a.dot{color:inherit}';
+  A.lessons = BT('.lesson-open-btn');
+  // на телефоне показатели в две колонки, длинные — списком
+  ['subs', 'hroniki', 'prod', 'pult', 'prem', 'sdacha', 'tasks', 'rp', 'prompts_test'].forEach(function (k) { C[k] = (C[k] || '') + '.lcgrid|.kpis|#strip|#kp|.pstrip|#stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcstep|.kpi|#strip>div|#kp>div|.pstrip>div|#stats>div{padding:12px 14px}'; });
+  C.graf = '#gsw{padding-top:8px}'; C.upd = 'body>.w{overflow:hidden}'; C.svodka = '.nav2 .seg{max-width:100%}';
+  C.ofis = C.ten = C.fin.slice(C.fin.indexOf('.tiles{'));
+  ['srcdata', 'names', 'contacts', 'lessons'].forEach(function (k) { C[k] = C[k] || ''; });
+  Object.keys(A).forEach(function (k) { if (k !== 'hroniki') C[k] = (C[k] || '') + '#zg-stack nav.zg-sub|#zg-stack .zg-rp-top|#zg-stack .zg-sub .subtabs{' + ONE + '}#zg-stack nav.zg-sub>button|#zg-stack nav.zg-sub>a|#zg-stack .zg-rp-top>button|#zg-stack .zg-sub .subtabs>button{flex:0 0 auto;white-space:nowrap;width:auto}'; });
+  function sizes(d, k) { (S[k] || []).forEach(function (p) { each(d, p[0], function (e) { if (e.style.getPropertyPriority('font-size') === 'important') setI(e, 'font-size', p[1]); }); }); }
+  var RD = { sdacha: '#strip>.ov .v', rp: '.pstrip>.rd .v', pult: '.kpi.bad .v', hroniki: '.kpi.bad .v', tasks: '#kp>.r b' };
+  function reds(d, k) { if (RD[k]) each(d, RD[k], function (e) { setI(e, 'color', /[1-9]/.test(e.textContent) ? 'rgb(196, 10, 17)' : 'rgb(29, 29, 27)'); }); }
+  function stamp(d, k) { // дата данных в шапке там, где её не было
+    if (['contacts', 'navsum', 'prompts_test', 'tests'].indexOf(k) < 0) return; var b = d.querySelector('.zg-plaque'); if (!b) return; var h = b.querySelector('.zg-stamp'), m = b.querySelector('.zgk-st'), w = '';
+    try { w = String(window.hubTabWhen(k) || ''); } catch (e) {} if (!/\d\d\.\d\d/.test(w)) w = ''; if (h && txt(h) || !w) { if (m) m.remove(); return; }
+    var t = 'Обновлено ' + w + (/\d:\d\d/.test(w) ? ' МСК' : ''); if (!m) { m = d.createElement('p'); m.className = 'zgk-st'; m.style.cssText = 'grid-column:1;margin:8px 0 0;font:400 12px/1.4 "Aeroport Mono",ui-monospace,monospace;color:#1d1d1b'; (b.querySelector('.lead') || b.lastElementChild).after(m); } if (m.textContent !== t) m.textContent = t;
+  }
+  var TOP = '#zg-stack nav.zg-sub:not(.hron),#zg-stack .zg-rp-top,#zg-stack .zg-sub .subtabs';
   var F = {};
   F.plan = function (d) {
     var bar = d.querySelector('.pbar'), play = d.getElementById('play'), g = d.getElementById('pgrid'); if (!bar || !play || !g) return;
@@ -104,13 +155,15 @@
     each(d, '.tiles .tile .k', function (e) { setI(e, 'font-size', '13px'); }); each(d, 'p.how,p.sub', function (e) { setI(e, 'font-size', '15px'); }); each(d, '.tiles .tile .d', function (e) { setI(e, 'font-size', '13px'); setI(e, 'line-height', '1.4'); });
   };
   function kind(s) { return FIN.indexOf(s) >= 0 ? 'fin' : s; }
-  function dress(f) {
-    var k = kind(f.dataset.sec), d; try { d = f.contentDocument; } catch (e) { return; }
-    if (!C[k] || !d || !d.body || !d.head || d.__zgKit === k && d.getElementById('zg-kit')) return; d.__zgKit = k;
-    var s = d.createElement('style'); s.id = 'zg-kit'; s.textContent = '@media ' + PH + '{' + css(C[k]) + '}'; d.head.appendChild(s);
-    var W = d.defaultView, t = 0, go = function () { t = 0; if (!W.matchMedia(PH).matches) return; try { F[k](d); } catch (e) { console.warn('kit', k, e && e.message); } };
-    new W.MutationObserver(function () { if (!t) t = W.setTimeout(go, 60); }).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', function () { if (!t) t = W.setTimeout(go, 60); }); go();
+  function into(d, k) {
+    if ((C[k] === undefined && !A[k]) || !d || !d.body || !d.head) return; var st = d.getElementById('zg-kit');
+    if (!st) {
+      st = d.createElement('style'); st.id = 'zg-kit'; st.textContent = css(A[k] || '') + '@media ' + PH + '{' + css(C[k] || '') + '}'; d.head.appendChild(st);
+      var W = d.defaultView, t = 0, go = function () { t = 0; try { sizes(d, k); reds(d, k); stamp(d, k); if (W.matchMedia(PH).matches) each(d, TOP, function (n) { setI(n, 'overflow-x', 'auto'); roll(n); }); if (F[k] && W.matchMedia(PH).matches) F[k](d); each(d, 'iframe', function (x) { if (!x.__zgK) { x.__zgK = 1; x.addEventListener('load', function () { try { into(x.contentDocument, k); } catch (e) {} }); } try { into(x.contentDocument, k); } catch (e) {} }); } catch (e) { console.warn('kit', k, e && e.message); } }, q = function () { if (!t) t = W.setTimeout(go, 60); };
+      new W.MutationObserver(q).observe(d.body, { childList: true, subtree: true }); W.addEventListener('resize', q); go();
+    }
   }
+  function dress(f) { try { into(f.contentDocument, kind(f.dataset.sec)); } catch (e) {} }
   function scan() { [].forEach.call(document.querySelectorAll('#fr>iframe'), dress); }
   scan(); setInterval(scan, 700); document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IFRAME') scan(); }, true);
 })();
